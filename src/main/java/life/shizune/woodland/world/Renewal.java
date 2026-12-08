@@ -1,0 +1,60 @@
+package life.shizune.woodland.world;
+
+import life.shizune.woodland.state.Valley;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+
+/**
+ * What changes in a valley after it is made: the two buildings that grow, and what later versions of the mod have added
+ * to the land, which a valley from before gets the next time it is opened.
+ */
+public final class Renewal {
+	private static final int G = ValleyShape.GROUND;
+
+	private Renewal() {
+	}
+
+	public static void init() {
+		ServerLifecycleEvents.SERVER_STARTED.register(Renewal::renew);
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % 20 == 0 && valley(server)) {
+				House.SITE.work(server.overworld());
+				Store.SITE.work(server.overworld());
+			}
+		});
+	}
+
+	/** Whether the world is a valley at all: the mod may also be on a server whose world is another. */
+	static boolean valley(final MinecraftServer server) {
+		return server.overworld().getChunkSource().getGenerator() instanceof ValleyGenerator;
+	}
+
+	private static void renew(final MinecraftServer server) {
+		if (valley(server) && !Valley.of(server).has("renewed/2")) {
+			ServerLevel level = server.overworld();
+			furniture(level);
+			Valley.change(server, l -> l.with("renewed/2"));
+		}
+	}
+
+	/** The bed, the chest and the lamp in the first room are the traveller's own, and the lamp has a beam to hang from. */
+	private static void furniture(final ServerLevel level) {
+		for (int x = 14; x <= 18; x++) {
+			BlockPos beam = new BlockPos(x, G + 5, -12);
+			if (!Keepsafe.placed(level, beam) && (level.getBlockState(beam).isAir() || level.getBlockState(beam).is(Blocks.SPRUCE_FENCE))) {
+				level.setBlock(beam, House.plan(0).get(beam), Block.UPDATE_ALL);
+			}
+		}
+		BlockPos bed = new BlockPos(14, G + 2, -13);
+		for (BlockPos pos : new BlockPos[] {bed, bed.north(), new BlockPos(18, G + 2, -14), new BlockPos(16, G + 4, -12)}) {
+			if (!level.getBlockState(pos).isAir()) {
+				Keepsafe.mark(level, pos, true);
+			}
+		}
+	}
+}

@@ -25,12 +25,13 @@ public final class NotebookScreen extends Screen {
 
 	/** What the book keeps. */
 	public enum Tab {
-		WORDS, MAP, PEOPLE;
+		WORDS, MAP, HOME, PEOPLE;
 
 		private Page page() {
 			return switch (this) {
 				case WORDS -> new WordsPage();
 				case MAP -> new MapPage();
+				case HOME -> new HomePage();
 				case PEOPLE -> new PeoplePage();
 			};
 		}
@@ -38,6 +39,7 @@ public final class NotebookScreen extends Screen {
 
 	private Tab tab;
 	private Page page;
+	private int seen;
 
 	public NotebookScreen() {
 		this(last);
@@ -82,6 +84,14 @@ public final class NotebookScreen extends Screen {
 	}
 
 	@Override
+	public void tick() {
+		if (this.page.state() != this.seen) {
+			this.seen = this.page.state();
+			this.rebuildWidgets();
+		}
+	}
+
+	@Override
 	public boolean isPauseScreen() {
 		return false;
 	}
@@ -97,7 +107,14 @@ public final class NotebookScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(final MouseButtonEvent event, final boolean doubleClick) {
-		return super.mouseClicked(event, doubleClick) || this.page.click();
+		if (super.mouseClicked(event, doubleClick)) {
+			return true;
+		}
+		if (this.page.click()) {
+			this.rebuildWidgets();
+			return true;
+		}
+		return false;
 	}
 
 	@Override

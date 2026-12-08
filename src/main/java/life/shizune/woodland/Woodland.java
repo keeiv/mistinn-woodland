@@ -12,6 +12,7 @@ import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.world.FogEdge;
 import life.shizune.woodland.world.Keepsafe;
+import life.shizune.woodland.world.Renewal;
 import life.shizune.woodland.world.ValleyBiomes;
 import life.shizune.woodland.world.ValleyGenerator;
 import net.fabricmc.api.ModInitializer;
@@ -42,6 +43,7 @@ public final class Woodland implements ModInitializer {
 		Almanac.init();
 		Keepsafe.init();
 		FogEdge.init();
+		Renewal.init();
 		Nature.init();
 		Errands.init();
 		Rounds.init();

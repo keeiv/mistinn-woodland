@@ -7,6 +7,7 @@ import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.world.Places;
+import life.shizune.woodland.world.Store;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
@@ -92,10 +93,15 @@ public final class Rounds {
 		if (hour >= 11.5 && hour < 14.0 && kind != GuestKind.NIGHTPOST && kind != GuestKind.WHORL) {
 			GuestKind host = GuestKind.values()[Math.floorMod(Almanac.day(level) * 3 + kind.ordinal() * 5, GuestKind.values().length)];
 			if (host != kind && host.here(valley)) {
-				return host.place.offset(kind.ordinal() % 2 == 0 ? 1 : -1, 0, 1);
+				return home(host, valley).offset(kind.ordinal() % 2 == 0 ? 1 : -1, 0, host == GuestKind.BURR ? -2 : 1);
 			}
 		}
-		return kind.place;
+		return home(kind, valley);
+	}
+
+	/** Where a guest spends its day: for the shopkeeper, behind whatever counter there is now. */
+	private static BlockPos home(final GuestKind kind, final Ledger valley) {
+		return kind == GuestKind.BURR ? Store.keeper(valley) : kind.place;
 	}
 
 	/** A place in the ring round the fire; the stool at the south side is left for whoever comes to listen. */

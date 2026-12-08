@@ -27,7 +27,10 @@
     "many": "names:60",
     "snow": "season:winter",
     "autumn": "season:autumn",
-    "snow_2": "snow"
+    "snow_2": "snow",
+    "hall": "once hall:1",
+    "hallall": "once hall:3",
+    "mistling": "once mistling"
   },
   "burr": {
     "first": "once",
@@ -55,7 +58,9 @@
     "shop": "once shop:2",
     "bridge": "work:gate",
     "spring": "season:spring",
-    "winter": "season:winter"
+    "winter": "season:winter",
+    "hall": "once hall:1",
+    "mistling": "once mistling"
   },
   "ringlet": {
     "first": "once",
@@ -83,7 +88,9 @@
     "lookout": "once work:lookout",
     "windmill": "once work:windmill",
     "summer": "season:summer",
-    "winter": "season:winter"
+    "winter": "season:winter",
+    "hall": "once hall:1",
+    "mistling": "once mistling"
   },
   "longreed": {
     "first": "once",
@@ -111,7 +118,9 @@
     "pier": "once work:pier",
     "house": "house:1",
     "summer": "season:summer",
-    "winter_2": "season:winter"
+    "winter_2": "season:winter",
+    "hall": "once hall:1",
+    "mistling": "once mistling"
   },
   "frond": {
     "first": "once",
@@ -139,7 +148,9 @@
     "well": "once work:well",
     "house": "once house:4",
     "spring_2": "season:spring",
-    "autumn_2": "season:autumn"
+    "autumn_2": "season:autumn",
+    "hall": "once hall:1",
+    "mistling": "once mistling"
   },
   "kettle": {
     "first": "once",
@@ -167,7 +178,9 @@
     "house": "once house:2",
     "summer": "season:summer",
     "winter_2": "season:winter",
-    "snow": "snow"
+    "snow": "snow",
+    "hall": "once hall:1",
+    "mistling": "once mistling"
   },
   "nightpost": {
     "first": "once",
@@ -195,7 +208,9 @@
     "windmill": "once work:windmill",
     "house": "house:5",
     "summer": "season:summer",
-    "autumn_2": "season:autumn"
+    "autumn_2": "season:autumn",
+    "hall": "once hall:1",
+    "mistling": "once mistling"
   },
   "patter": {
     "first": "once",
@@ -223,7 +238,10 @@
     "house": "once house:2",
     "spring": "season:spring",
     "winter": "season:winter",
-    "snow": "snow"
+    "snow": "snow",
+    "hall": "once hall:1",
+    "mistling": "once mistling",
+    "hum": "rain"
   },
   "harmony": {
     "first": "once",
@@ -246,6 +264,8 @@
     "summer": "season:summer",
     "autumn": "season:autumn",
     "winter_2": "season:winter",
-    "snow": "snow"
+    "snow": "snow",
+    "hall": "once hall:1",
+    "mistling": "once mistling"
   }
 }

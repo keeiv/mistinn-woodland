@@ -1,0 +1,30 @@
+{
+  "textures": {
+    "t": "minecraft:block/bricks",
+    "particle": "minecraft:block/bricks"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#t",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#t",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

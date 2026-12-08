@@ -39,16 +39,16 @@ public final class GuestRenderer extends MobRenderer<ValleyFolk, GuestState, Gue
 	}
 
 	public static void layers() {
-		for (String id : ALL) {
+		for (String id : Stream.concat(ALL.stream(), Stream.of("mistling")).toList()) {
 			ModelLayerRegistry.registerModelLayer(layer(id), () -> GuestSpec.read(id));
 		}
 	}
 
-	private static ModelLayerLocation layer(final String id) {
+	static ModelLayerLocation layer(final String id) {
 		return new ModelLayerLocation(Woodland.id("guest_" + id), "main");
 	}
 
-	private static List<String> names(final String id) {
+	static List<String> names(final String id) {
 		try (InputStream in = GuestRenderer.class.getResourceAsStream("/assets/woodland/guests/" + id + ".json")) {
 			JsonObject spec = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
 			List<String> names = new ArrayList<>();

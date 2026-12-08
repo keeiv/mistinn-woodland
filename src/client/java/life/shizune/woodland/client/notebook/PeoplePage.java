@@ -2,7 +2,9 @@ package life.shizune.woodland.client.notebook;
 
 import java.util.ArrayList;
 import java.util.List;
+import life.shizune.woodland.Woodland;
 import life.shizune.woodland.guest.GuestKind;
+import life.shizune.woodland.guest.NameDays;
 import life.shizune.woodland.guest.Story;
 import life.shizune.woodland.guest.Work;
 import life.shizune.woodland.net.Ask;
@@ -12,6 +14,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.permissions.Permissions;
 
@@ -42,6 +45,9 @@ final class PeoplePage extends Page {
 			g.text(font(), here ? Component.translatable("guest.woodland." + kind.id()) : Component.literal("……"), x, row, here ? INK : FAINT, false);
 			if (here) {
 				g.text(font(), "♣".repeat(Math.min(6, person.count("friend/" + kind.id()) / 3)), x + 72, row, GREEN, false);
+				if (NameDays.open(mc.level, person, kind)) {
+					g.blit(RenderPipelines.GUI_TEXTURED, Woodland.id("textures/item/birthday_cake.png"), x + 113, row - 2, 0.0F, 0.0F, 12, 12, 16, 16, 16, 16);
+				}
 				if (valley.has("note/" + kind.id())) {
 					g.text(font(), "♪", x + 128, row, RUST, false);
 				}

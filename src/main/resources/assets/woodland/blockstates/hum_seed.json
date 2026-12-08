@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,watered=false": {
+      "model": "woodland:block/hum_seed"
+    },
+    "facing=north,watered=true": {
+      "model": "woodland:block/hum_seed"
+    },
+    "facing=east,watered=false": {
+      "model": "woodland:block/hum_seed",
+      "y": 90
+    },
+    "facing=east,watered=true": {
+      "model": "woodland:block/hum_seed",
+      "y": 90
+    },
+    "facing=south,watered=false": {
+      "model": "woodland:block/hum_seed",
+      "y": 180
+    },
+    "facing=south,watered=true": {
+      "model": "woodland:block/hum_seed",
+      "y": 180
+    },
+    "facing=west,watered=false": {
+      "model": "woodland:block/hum_seed",
+      "y": 270
+    },
+    "facing=west,watered=true": {
+      "model": "woodland:block/hum_seed",
+      "y": 270
+    }
+  }
+}

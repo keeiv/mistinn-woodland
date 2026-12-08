@@ -105,7 +105,7 @@ public final class Store {
 
 	/** Four walls and an open front; the large one has rooms over it and one to the side for the furniture. */
 	private static void shop(final Blueprint b, final boolean large) {
-		Carpentry.Look look = new Carpentry.Look(Blocks.STRIPPED_OAK_WOOD, Blocks.DARK_OAK_LOG, Blocks.COBBLESTONE, Blocks.SPRUCE_PLANKS, Blocks.DARK_OAK_STAIRS, Blocks.DARK_OAK_SLAB);
+		Carpentry.Look look = new Carpentry.Look(Blocks.STRIPPED_OAK_WOOD, Blocks.DARK_OAK_LOG, Blocks.COBBLESTONE, Blocks.SPRUCE_PLANKS, Blocks.DARK_OAK_STAIRS, Blocks.DARK_OAK_SLAB, 0);
 		List<Carpentry.Wing> wings = new ArrayList<>(List.of(new Carpentry.Wing(-18, 12, -10, 18, large ? G + 7 : G + 3, true)));
 		if (large) {
 			wings.add(new Carpentry.Wing(-10, 12, -5, 17, G + 3, true));

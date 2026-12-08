@@ -2,10 +2,12 @@ package life.shizune.woodland.client.notebook;
 
 import java.util.ArrayList;
 import java.util.List;
+import life.shizune.woodland.Woodland;
 import life.shizune.woodland.guest.GuestEntity;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.Homestead;
 import life.shizune.woodland.net.Ask;
+import life.shizune.woodland.registry.Wallpapers;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.world.House;
@@ -13,6 +15,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -22,7 +25,7 @@ final class HomePage extends Page {
 	private static final int[][] ROOMS = {{13, -15, 19, -10, 0, 0}, {13, -17, 21, -10, 1, 9}, {14, -24, 20, -17, 2, 9}, {21, -17, 26, -11, 3, 9}, {20, -24, 26, -17, 4, 9}};
 	private static final int SCALE = 5;
 	private static final int CELL = 17;
-	private static final int ROW = 32;
+	private static final int ROW = 27;
 	private static final int FEW = 100;
 
 	private int chosen = Valley.of(Minecraft.getInstance().level).count(House.SITE.wanted());
@@ -152,22 +155,30 @@ final class HomePage extends Page {
 		heading(g, Component.translatable("screen.woodland.home.looks"), x, y);
 		this.over = -1;
 		for (int part = 0; part < House.PARTS.size(); part++) {
-			int row = y + 15 + part * ROW;
+			int row = y + 13 + part * ROW;
+			int many = House.choices(part);
+			int cell = many > 8 ? CELL - 2 : CELL;
 			g.text(font(), Component.translatable("screen.woodland.home." + House.PARTS.get(part)), x, row + 1, SOFT, false);
-			for (int i = 0; i < House.choices(part).size(); i++) {
-				int cx = x + i * CELL;
-				int cy = row + 11;
-				boolean lit = mouseX >= cx && mouseX < cx + CELL && mouseY >= cy && mouseY < cy + CELL;
+			for (int i = 0; i < many; i++) {
+				int cx = x + i * cell;
+				int cy = row + 10;
+				boolean lit = mouseX >= cx && mouseX < cx + cell && mouseY >= cy && mouseY < cy + CELL;
 				if (lit) {
 					this.over = House.with(this.chosen, part, i);
 				}
 				if (House.choice(this.chosen, part) == i) {
-					g.fill(cx, cy, cx + CELL, cy + CELL, 0x6097431F);
-					g.outline(cx, cy, CELL, CELL, RUST);
+					g.fill(cx, cy, cx + cell, cy + CELL, 0x6097431F);
+					g.outline(cx, cy, cell, CELL, RUST);
 				} else if (lit) {
-					g.fill(cx, cy, cx + CELL, cy + CELL, 0x306E4A30);
+					g.fill(cx, cy, cx + cell, cy + CELL, 0x306E4A30);
 				}
-				g.item(new ItemStack(House.choices(part).get(i)), cx, cy);
+				if (many == 8) {
+					g.item(new ItemStack(House.shown(part, i)), cx, cy);
+				} else if (i == 0) {
+					g.fill(cx + 4, cy + 8, cx + cell - 4, cy + 9, SOFT);
+				} else {
+					g.blit(RenderPipelines.GUI_TEXTURED, Woodland.id("textures/block/wallpaper_" + Wallpapers.ALL.get(i - 1) + ".png"), cx + 2, cy + 3, 0.0F, 0.0F, 11, 11, 16, 16, 16, 16);
+				}
 			}
 		}
 	}

@@ -11,6 +11,7 @@ import life.shizune.woodland.guest.Evening;
 import life.shizune.woodland.item.BottleItem;
 import life.shizune.woodland.item.EveningItem;
 import life.shizune.woodland.item.FluteItem;
+import life.shizune.woodland.item.PresentItem;
 import life.shizune.woodland.item.ReedRodItem;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.nature.Species;
@@ -64,6 +65,10 @@ public final class WoodlandItems {
 	/** 照片: from one of those evenings. */
 	public static final Item PHOTOGRAPH = register("photograph", Item::new, new Item.Properties().stacksTo(1));
 
+	/** 禮物: wrapped, with something in it. */
+	public static final Item PRESENT = register("present", PresentItem::new, new Item.Properties());
+	/** 霧糖: what a mistling cannot say no to. */
+	public static final Item MIST_CANDY = register("mist_candy", Item::new, about(new Item.Properties(), "mist_candy"));
 	/** 蘆笛. */
 	public static final Item FLUTE = register("flute", FluteItem::new, about(new Item.Properties().stacksTo(1), "flute"));
 	/** Small things to be proud of, by their ids. */
@@ -80,6 +85,10 @@ public final class WoodlandItems {
 	/** Things for the head, by their ids. */
 	public static final Map<String, Item> HATS = each(List.of("straw_hat", "lily_hat", "knitted_cap", "flower_crown", "acorn_cap", "mushroom_hat", "ticket_cap", "night_cap"),
 		id -> new Item.Properties().stacksTo(1).equippable(EquipmentSlot.HEAD));
+
+	/** Things for the back, by their ids. */
+	public static final Map<String, Item> BACKS = each(List.of("back_wicker", "back_roll", "back_leaf", "back_shell", "back_wings", "back_star"),
+		id -> new Item.Properties().stacksTo(1).equippable(EquipmentSlot.CHEST));
 
 	/** Umbrellas, by their ids. */
 	public static final Map<String, Item> UMBRELLAS = each(List.of("umbrella_leaf", "umbrella_indigo", "umbrella_rust", "umbrella_petal", "umbrella_star"),
@@ -116,7 +125,10 @@ public final class WoodlandItems {
 		Furniture.all().forEach(output::accept);
 		HATS.values().forEach(output::accept);
 		UMBRELLAS.values().forEach(output::accept);
+		BACKS.values().forEach(output::accept);
 		output.accept(FLUTE);
+		output.accept(MIST_CANDY);
+		output.accept(PRESENT);
 		MEDALS.values().forEach(output::accept);
 		output.accept(WATERING_CAN);
 		Plants.flowers().forEach(output::accept);

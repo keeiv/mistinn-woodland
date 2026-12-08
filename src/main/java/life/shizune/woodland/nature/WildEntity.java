@@ -17,6 +17,8 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -66,6 +68,16 @@ public final class WildEntity extends Entity {
 	@Override
 	protected void defineSynchedData(final SynchedEntityData.Builder builder) {
 		builder.define(ITEM, ItemStack.EMPTY);
+	}
+
+	@Override
+	protected InterpolationHandler createInterpolationHandler() {
+		return LinearInterpolationHandler.create(this, 2);
+	}
+
+	/** Which of the named things it is; null for materials, and on the client. */
+	public @Nullable Species species() {
+		return this.species;
 	}
 
 	public ItemStack item() {

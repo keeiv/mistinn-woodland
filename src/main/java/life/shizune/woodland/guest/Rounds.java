@@ -6,6 +6,7 @@ import life.shizune.woodland.registry.WoodlandEntities;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
+import life.shizune.woodland.world.Hall;
 import life.shizune.woodland.world.Places;
 import life.shizune.woodland.world.Store;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -92,11 +93,18 @@ public final class Rounds {
 		if (teaHour(hour) || Evening.now(level) != null) {
 			return seat(kind);
 		}
+		// after tea two of them go and look at the shadows before bed
+		Ledger valley = Valley.of(level);
+		if (hour >= TEA_TO && hour < 23.0 && Hall.stage(valley) > 0 && kind != GuestKind.NIGHTPOST) {
+			int turn = Math.floorMod(Almanac.day(level) * 2 - kind.ordinal(), GuestKind.values().length);
+			if (turn < 2) {
+				return Hall.INSIDE.offset(-4 * turn, 0, -turn);
+			}
+		}
 		// around noon every other one drops in on somebody who has stayed in, a different somebody each day
 		if (Visits.today(level) == kind) {
 			return Places.COTTAGE;
 		}
-		Ledger valley = Valley.of(level);
 		if (hour >= 11.5 && hour < 14.0 && !staysIn(kind, level)) {
 			GuestKind host = GuestKind.values()[Math.floorMod(Almanac.day(level) * 3 + kind.ordinal() * 5, GuestKind.values().length)];
 			if (staysIn(host, level) && host.here(valley) && Visits.today(level) != host) {

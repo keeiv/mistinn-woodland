@@ -1,0 +1,138 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "f": "woodland:block/hum_soft",
+    "s": "woodland:block/hum_side",
+    "t": "woodland:block/hum_top",
+    "particle": "woodland:block/hum_soft"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        4.5
+      ],
+      "to": [
+        12,
+        9,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f",
+          "uv": [
+            4,
+            7,
+            12,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            4,
+            7,
+            12,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            4,
+            7,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            4,
+            7,
+            12,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        9,
+        5.5
+      ],
+      "to": [
+        11,
+        10,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f",
+          "uv": [
+            5,
+            6,
+            11,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            5,
+            6,
+            11,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            5,
+            6,
+            11,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            5,
+            6,
+            11,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        }
+      }
+    }
+  ]
+}

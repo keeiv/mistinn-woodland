@@ -5,10 +5,13 @@ import java.util.Set;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.guest.CallerEntity;
 import life.shizune.woodland.guest.GuestEntity;
+import life.shizune.woodland.guest.MistlingEntity;
 import life.shizune.woodland.guest.ValleyFolk;
 import life.shizune.woodland.home.DisplayBlock;
 import life.shizune.woodland.home.DisplayEntity;
 import life.shizune.woodland.home.SeatEntity;
+import life.shizune.woodland.home.ShadowLampBlock;
+import life.shizune.woodland.home.ShadowLampEntity;
 import life.shizune.woodland.home.StorageBlock;
 import life.shizune.woodland.home.StorageEntity;
 import life.shizune.woodland.nature.BoatEntity;
@@ -50,12 +53,17 @@ public final class WoodlandEntities {
 	public static final EntityType<FloatEntity> FLOAT = register("float",
 		EntityType.Builder.<FloatEntity>of(FloatEntity::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(2).noSave().noSummon().fireImmune());
 
+	/** 霧團子: a scrap of fog that goes along with somebody. */
+	public static final EntityType<MistlingEntity> MISTLING = register("mistling",
+		EntityType.Builder.<MistlingEntity>of(MistlingEntity::new, MobCategory.MISC).sized(0.6F, 0.8F).clientTrackingRange(5).updateInterval(1).noSave().noSummon().fireImmune());
+
 	/** What holds somebody sitting down. */
 	public static final EntityType<SeatEntity> SEAT = register("seat",
 		EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC).sized(0.1F, 0.1F).passengerAttachments(0.0F).clientTrackingRange(6).noSummon().fireImmune());
 
 	public static final BlockEntityType<StorageEntity> STORAGE = block("storage", StorageEntity::new, StorageBlock.class);
 	public static final BlockEntityType<DisplayEntity> DISPLAY = block("display", DisplayEntity::new, DisplayBlock.class);
+	public static final BlockEntityType<ShadowLampEntity> SHADOW_LAMP = block("shadow_lamp", ShadowLampEntity::new, ShadowLampBlock.class);
 
 	private WoodlandEntities() {
 	}

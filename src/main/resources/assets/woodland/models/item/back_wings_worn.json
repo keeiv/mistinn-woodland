@@ -1,0 +1,90 @@
+{
+  "textures": {
+    "w": "woodland:block/pack_wings",
+    "particle": "woodland:block/pack_wings"
+  },
+  "elements": [
+    {
+      "from": [
+        8,
+        0,
+        7.4
+      ],
+      "to": [
+        22,
+        15,
+        7.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#w",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#w",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          7.4
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        -6,
+        0,
+        7.4
+      ],
+      "to": [
+        8,
+        15,
+        7.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#w",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#w",
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          7.4
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "textures": {
+    "s": "woodland:block/pack_shell",
+    "particle": "woodland:block/pack_shell"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        2,
+        0.5
+      ],
+      "to": [
+        10,
+        13,
+        7.8
+      ],
+      "faces": {
+        "east": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            12,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            12,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#s",
+          "uv": [
+            6,
+            2,
+            10,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#s",
+          "uv": [
+            4,
+            4,
+            12,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#s",
+          "uv": [
+            4,
+            8,
+            12,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        3.5,
+        1.8
+      ],
+      "to": [
+        11,
+        11.5,
+        7.9
+      ],
+      "faces": {
+        "east": {
+          "texture": "#s",
+          "uv": [
+            2,
+            2,
+            12,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            2,
+            2,
+            12,
+            13
+          ]
+        },
+        "north": {
+          "texture": "#s",
+          "uv": [
+            5,
+            3,
+            11,
+            12
+          ]
+        },
+        "up": {
+          "texture": "#s",
+          "uv": [
+            4,
+            4,
+            10,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#s",
+          "uv": [
+            4,
+            6,
+            10,
+            12
+          ]
+        }
+      }
+    }
+  ]
+}

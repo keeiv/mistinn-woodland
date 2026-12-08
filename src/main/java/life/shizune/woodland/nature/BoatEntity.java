@@ -7,6 +7,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -18,6 +20,11 @@ public final class BoatEntity extends Entity {
 	public BoatEntity(final EntityType<BoatEntity> type, final Level level) {
 		super(type, level);
 		this.noPhysics = true;
+	}
+
+	@Override
+	protected InterpolationHandler createInterpolationHandler() {
+		return LinearInterpolationHandler.create(this, 2);
 	}
 
 	@Override

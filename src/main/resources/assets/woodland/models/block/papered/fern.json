@@ -1,0 +1,27 @@
+{
+  "ambientocclusion": true,
+  "textures": {
+    "t": "woodland:block/wallpaper_fern",
+    "particle": "woodland:block/wallpaper_fern"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "cullface": "north"
+        }
+      }
+    }
+  ]
+}

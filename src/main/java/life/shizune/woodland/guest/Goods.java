@@ -88,6 +88,11 @@ public final class Goods {
 		new Recipe(Furniture.of("star_lamp").asItem(), 1, Map.of(WoodlandItems.STAR_SHARD, 4, WoodlandItems.RIVER_CLAY, 2), true),
 		new Recipe(Furniture.of("star_globe").asItem(), 1, Map.of(WoodlandItems.STAR_SHARD, 6, WoodlandItems.BRANCH, 2), true),
 		new Recipe(Furniture.of("telescope").asItem(), 1, Map.of(WoodlandItems.STAR_SHARD, 8, WoodlandItems.BRANCH, 4), true),
+		new Recipe(Furniture.of("paper_wall").asItem(), 4, Map.of(WoodlandItems.DRY_REED, 4, WoodlandItems.BRANCH, 1)),
+		new Recipe(Furniture.of("paper_wall_foot").asItem(), 4, Map.of(WoodlandItems.DRY_REED, 4, WoodlandItems.BRANCH, 2)),
+		new Recipe(Furniture.of("paper_wall_head").asItem(), 4, Map.of(WoodlandItems.DRY_REED, 4, WoodlandItems.BRANCH, 2)),
+		new Recipe(WoodlandItems.BACKS.get("back_wicker"), 1, Map.of(WoodlandItems.DRY_REED, 12, WoodlandItems.BRANCH, 3)),
+		new Recipe(WoodlandItems.BACKS.get("back_star"), 1, Map.of(WoodlandItems.STAR_SHARD, 5, WoodlandItems.DRY_REED, 4)),
 		new Recipe(Furniture.of("log_pile").asItem(), 1, Map.of(WoodlandItems.BRANCH, 4)),
 		new Recipe(Furniture.of("picnic_mat").asItem(), 2, Map.of(WoodlandItems.DRY_REED, 3)),
 		new Recipe(Furniture.of("planter").asItem(), 1, Map.of(WoodlandItems.BRANCH, 2, WoodlandItems.DRY_REED, 2)),
@@ -123,7 +128,7 @@ public final class Goods {
 		new Recipe(Items.CHEST, 1, Map.of(WoodlandItems.BRANCH, 4)));
 
 	private static final List<Ware> ALWAYS = List.of(
-		new Ware(WoodlandItems.PINE_TEA, 1, 25), new Ware(WoodlandItems.REED_TEA, 1, 25), new Ware(WoodlandItems.PLUM_TEA, 1, 25),
+		new Ware(WoodlandItems.MIST_CANDY, 1, 15), new Ware(WoodlandItems.PINE_TEA, 1, 25), new Ware(WoodlandItems.REED_TEA, 1, 25), new Ware(WoodlandItems.PLUM_TEA, 1, 25),
 		new Ware(WoodlandItems.WATERING_CAN, 1, 60), seeds("fist_pumpkin"), seeds("dusk_bean"), seeds("honeyroot"), seeds("mist_rice"),
 		new Ware(Items.LANTERN, 1, 20), new Ware(Items.DIRT, 16, 10));
 	private static final List<Ware> NOW_AND_THEN = List.of(
@@ -134,6 +139,8 @@ public final class Goods {
 		new Ware(Items.LILY_OF_THE_VALLEY, 4, 24), new Ware(Items.ROSE_BUSH, 2, 24), new Ware(Items.PEONY, 2, 24), new Ware(Items.CHERRY_SAPLING, 1, 60),
 		new Ware(Items.BIRCH_SAPLING, 1, 30), new Ware(Items.AZALEA, 2, 30), new Ware(Items.MOSS_BLOCK, 8, 24), new Ware(Items.FLOWER_POT, 2, 16),
 		new Ware(Items.PAINTING, 1, 45), new Ware(Items.BOOKSHELF, 2, 40), new Ware(Items.CANDLE, 4, 24), new Ware(Items.CAMPFIRE, 1, 40),
+		new Ware(WoodlandItems.BACKS.get("back_roll"), 1, 90, 0), new Ware(WoodlandItems.BACKS.get("back_leaf"), 1, 120, 1), new Ware(WoodlandItems.BACKS.get("back_shell"), 1, 160, 2),
+		new Ware(WoodlandItems.BACKS.get("back_wings"), 1, 260, 3), new Ware(Furniture.of("hum_seed").asItem(), 1, 70, 1),
 		new Ware(Furniture.of("cloth_table").asItem(), 1, 90, 0), new Ware(Furniture.of("brass_clock").asItem(), 1, 120, 0),
 		new Ware(WoodlandItems.UMBRELLAS.get("umbrella_indigo"), 1, 90, 0), new Ware(WoodlandItems.UMBRELLAS.get("umbrella_rust"), 1, 110, 1),
 		new Ware(WoodlandItems.UMBRELLAS.get("umbrella_petal"), 1, 140, 2), new Ware(Furniture.of("fish_bowl").asItem(), 1, 110, 1), new Ware(Furniture.of("tea_cabinet").asItem(), 1, 140, 1),

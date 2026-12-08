@@ -8,9 +8,13 @@ import java.util.function.Function;
 import life.shizune.woodland.home.CharmBlock;
 import life.shizune.woodland.home.DisplayBlock;
 import life.shizune.woodland.home.HomeBlock;
+import life.shizune.woodland.home.HumBlock;
+import life.shizune.woodland.home.HumSeedBlock;
 import life.shizune.woodland.home.HungBlock;
 import life.shizune.woodland.home.LampBlock;
+import life.shizune.woodland.home.PaperWallBlock;
 import life.shizune.woodland.home.SeatBlock;
+import life.shizune.woodland.home.ShadowLampBlock;
 import life.shizune.woodland.home.StorageBlock;
 import life.shizune.woodland.home.StoveBlock;
 import net.minecraft.world.level.block.Block;
@@ -90,6 +94,15 @@ public final class Furniture {
 		plain("snowman", SoundType.SNOW, 0, 12, 18);
 		plain("fish_bowl", SoundType.GLASS, 0, 10, 14);
 		add("kite", HungBlock::new, SoundType.WOOL);
+		for (String wall : List.of("paper_wall", "paper_wall_foot", "paper_wall_head")) {
+			ALL.put(wall, WoodlandBlocks.register(wall, PaperWallBlock::new, BlockBehaviour.Properties.of().strength(0.4F).sound(SoundType.WOOL).lightLevel(s -> 13)));
+		}
+		for (HumBlock.Part part : HumBlock.Part.values()) {
+			add(part.id(), p -> new HumBlock(p, part), SoundType.STONE);
+		}
+		add("hum_seed", HumSeedBlock::new, SoundType.STONE);
+		shadows("shadow_lamp", 9, 7.0);
+		shadows("great_shadow_lamp", 34, 9.0);
 		add("display_table", p -> new DisplayBlock(p, 16, 14, 14), SoundType.WOOD);
 		add("glass_case", p -> new DisplayBlock(p, 14, 16, 3), SoundType.GLASS);
 	}
@@ -134,6 +147,10 @@ public final class Furniture {
 
 	private static void charm(final String id, final SoundType sound, final int width, final int height, final CharmBlock.Charm charm) {
 		add(id, p -> new CharmBlock(p, width, height, charm), sound);
+	}
+
+	private static void shadows(final String id, final int many, final double reach) {
+		ALL.put(id, WoodlandBlocks.register(id, p -> new ShadowLampBlock(p, many, reach), BlockBehaviour.Properties.of().strength(0.4F).sound(SoundType.WOOD).noOcclusion().lightLevel(s -> 14)));
 	}
 
 	private static void lamp(final String id, final SoundType sound, final int light, final int width, final int height) {

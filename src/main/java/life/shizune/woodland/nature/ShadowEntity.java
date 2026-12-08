@@ -13,6 +13,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -48,6 +50,11 @@ public final class ShadowEntity extends Entity {
 		shadow.goal = at;
 		shadow.entityData.set(SIZE, 0.6F + (species.price() - 20) * 0.011F);
 		return shadow;
+	}
+
+	@Override
+	protected InterpolationHandler createInterpolationHandler() {
+		return LinearInterpolationHandler.create(this, 2);
 	}
 
 	@Override

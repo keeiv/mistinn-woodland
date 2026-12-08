@@ -1,0 +1,62 @@
+package life.shizune.woodland.test;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import life.shizune.woodland.registry.WoodlandBlocks;
+import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.world.Hall;
+import life.shizune.woodland.world.House;
+import life.shizune.woodland.world.Rim;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CrossCollisionBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import org.apache.commons.io.FileUtils;
+
+/** Opens a valley an earlier version made, if {@code WOODLAND_OLD} says where one is kept: what was there stays, what is new has come. */
+@SuppressWarnings("UnstableApiUsage")
+public final class WoodlandOldTest implements FabricClientGameTest {
+	private static final String WORLD = "Old";
+
+	@Override
+	public void runTest(final ClientGameTestContext context) {
+		String kept = System.getenv("WOODLAND_OLD");
+		if (TestFilter.skip(getClass()) || kept == null) {
+			return;
+		}
+		try {
+			FileUtils.copyDirectory(new File(kept), new File("saves", WORLD));
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+		try (ValleyVisit visit = new ValleyVisit(context, WORLD)) {
+			ValleyVisit.check(visit.server(p -> Valley.of(p.level()).has(Valley.HOME) && Valley.of(p.level()).many("name/") >= 30), "the words and the story are still there");
+			ValleyVisit.check(visit.server(p -> Valley.of(p.level()).has("renewed/4")), "the land has been caught up with");
+			ValleyVisit.check(visit.server(p -> {
+				BlockState pane = p.level().getBlockState(new BlockPos(15, 68, -10));
+				return pane.is(Blocks.GLASS_PANE) && pane.getValue(CrossCollisionBlock.EAST) && pane.getValue(CrossCollisionBlock.WEST);
+			}), "the window by the door is whole");
+			visit.on(p -> p.sendSystemMessage(Component.literal("影繪館的牆上，牠們一個接一個走過去，".repeat(4)), true));
+			visit.command("gamerule send_command_feedback false");
+			visit.command("time set 6000");
+			visit.stand(17.5, 66.0, -2.5, 180.0F, 4.0F);
+			ValleyVisit.check(visit.server(p -> p.level().getBlockState(Rim.MAILBOX).is(WoodlandBlocks.MAILBOX)), "there is a letter box before the cottage");
+			visit.photo("old_cottage");
+			visit.stand(3.5, 66.0, 10.0, 180.0F, 0.0F);
+			context.waitFor(mc -> Hall.stage(Valley.of(mc.level)) >= 1, 1600);
+			ValleyVisit.check(true, "the House of Shadows goes up there too");
+			visit.photo("old_clearing");
+			visit.stand(-13.5, 66.0, 8.5, 0.0F, 4.0F);
+			visit.photo("old_shop");
+			visit.on(p -> House.SITE.rebuild(p.level(), 0, 6));
+			visit.stand(32.0, 74.0, 0.5, 130.0F, 20.0F);
+			visit.photo("old_house");
+			visit.stand(0.5, 110.0, 20.0, 180.0F, 70.0F);
+			visit.photo("old_above");
+		}
+	}
+}

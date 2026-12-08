@@ -38,6 +38,8 @@ public record Show(String what, String about, List<Component> lines, List<String
 	public static final String BREW = "brew";
 	/** A spark opens in the air: the options are where, and which picture. */
 	public static final String SPARK = "spark";
+	/** A name for the mistling. */
+	public static final String MISTLING = "mistling";
 	/** Lines told over the world, one after another. */
 	public static final String TALE = "tale";
 

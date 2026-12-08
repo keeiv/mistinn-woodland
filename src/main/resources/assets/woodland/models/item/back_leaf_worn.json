@@ -1,0 +1,49 @@
+{
+  "textures": {
+    "l": "woodland:block/pack_leaf",
+    "particle": "woodland:block/pack_leaf"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        -3.5,
+        7.2
+      ],
+      "to": [
+        15,
+        14.5,
+        7.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#l",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#l",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          14,
+          7.2
+        ],
+        "axis": "x",
+        "angle": -9
+      }
+    }
+  ]
+}

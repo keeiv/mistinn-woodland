@@ -1,0 +1,150 @@
+package life.shizune.woodland.client.screen;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import life.shizune.woodland.guest.Goods;
+import life.shizune.woodland.item.SpeciesItem;
+import life.shizune.woodland.net.Ask;
+import life.shizune.woodland.registry.WoodlandItems;
+import life.shizune.woodland.state.Valley;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * The stall and the workbench, which are the same list looked at from two sides: what there is on the left, and for the
+ * stall what somebody carries that it would buy on the right. Holding shift does ten at a time.
+ */
+public final class ShopScreen extends Screen {
+	private static final int W = 380;
+	private static final int H = 214;
+	private static final int ROWS = 9;
+
+	private final List<String> wares;
+	private final boolean bench;
+	private int scroll;
+	private int seen = -1;
+
+	public ShopScreen(final List<String> wares, final boolean bench) {
+		super(Component.translatable(bench ? "screen.woodland.bench" : "screen.woodland.shop"));
+		this.wares = wares;
+		this.bench = bench;
+	}
+
+	private int left() {
+		return Math.max(6, (this.width - W) / 2);
+	}
+
+	private int top() {
+		return Math.max(6, (this.height - H) / 2);
+	}
+
+	private int panelWidth() {
+		return Math.min(W, this.width - 12);
+	}
+
+	private int many() {
+		return this.minecraft.hasShiftDown() ? 10 : 1;
+	}
+
+	@Override
+	protected void init() {
+		int half = this.bench ? this.panelWidth() - 20 : this.panelWidth() / 2 - 14;
+		int y = this.top() + 30;
+		int rows = this.bench ? Goods.RECIPES.size() : this.wares.size();
+		this.scroll = Math.clamp(this.scroll, 0, Math.max(0, rows - ROWS));
+		for (int i = this.scroll; i < Math.min(rows, this.scroll + ROWS); i++) {
+			this.addRenderableWidget(this.bench ? this.recipe(Goods.RECIPES.get(i), y, half) : this.ware(this.wares.get(i).split(" "), y, half));
+			y += 19;
+		}
+		if (!this.bench) {
+			this.sellRows(this.left() + this.panelWidth() / 2 + 4, half);
+		}
+	}
+
+	private Panel.Row ware(final String[] ware, final int y, final int w) {
+		ItemStack stack = new ItemStack(Goods.item(ware[0]), Integer.parseInt(ware[1]));
+		int price = Integer.parseInt(ware[2]);
+		Component name = stack.getCount() > 1 ? Component.translatable("screen.woodland.many", stack.getHoverName(), stack.getCount()) : stack.getHoverName();
+		Panel.Row row = new Panel.Row(this.left() + 10, y, w, stack.copyWithCount(1), name, Component.literal(String.valueOf(price)), () -> this.ask("buy", ware[0], 1));
+		row.active = Valley.of(this.minecraft.player).count(Valley.CHESTNUTS) >= price;
+		return row;
+	}
+
+	private Panel.Row recipe(final Goods.Recipe recipe, final int y, final int w) {
+		ItemStack stack = new ItemStack(recipe.result(), recipe.many());
+		StringBuilder needs = new StringBuilder();
+		boolean enough = true;
+		for (Map.Entry<Item, Integer> need : new LinkedHashMap<>(recipe.needs()).entrySet()) {
+			int have = this.minecraft.player.getInventory().countItem(need.getKey());
+			enough &= have >= need.getValue();
+			needs.append(needs.isEmpty() ? "" : "  ").append(new ItemStack(need.getKey()).getHoverName().getString()).append(' ').append(have).append('/').append(need.getValue());
+		}
+		Component name = stack.getCount() > 1 ? Component.translatable("screen.woodland.many", stack.getHoverName(), stack.getCount()) : stack.getHoverName();
+		Panel.Row row = new Panel.Row(this.left() + 10, y, w, stack.copyWithCount(1), name, Component.literal(needs.toString()), () -> this.ask("make", Goods.id(recipe.result()), this.many()));
+		row.active = enough;
+		return row;
+	}
+
+	private void sellRows(final int x, final int w) {
+		List<Item> carried = new ArrayList<>();
+		for (ItemStack stack : this.minecraft.player.getInventory().getNonEquipmentItems()) {
+			boolean named = stack.getItem() instanceof SpeciesItem species && Valley.known(species.species().id());
+			if ((named || WoodlandItems.MATERIALS.contains(stack.getItem())) && !carried.contains(stack.getItem())) {
+				carried.add(stack.getItem());
+			}
+		}
+		int y = this.top() + 30;
+		for (Item item : carried.subList(0, Math.min(ROWS, carried.size()))) {
+			int price = item instanceof SpeciesItem species ? species.species().price() : 4;
+			Component name = Component.translatable("screen.woodland.many", new ItemStack(item).getHoverName(), this.minecraft.player.getInventory().countItem(item));
+			this.addRenderableWidget(new Panel.Row(x, y, w, new ItemStack(item), name, Component.literal("+" + price), () -> this.ask("sell", Goods.id(item), this.many())));
+			y += 19;
+		}
+	}
+
+	private void ask(final String what, final String about, final int times) {
+		ClientPlayNetworking.send(new Ask(what, about, times));
+	}
+
+	@Override
+	public void tick() {
+		// the rows follow the pouch
+		int now = Valley.of(this.minecraft.player).count(Valley.CHESTNUTS) * 31;
+		for (ItemStack stack : this.minecraft.player.getInventory().getNonEquipmentItems()) {
+			now = now * 31 + stack.getItem().hashCode() + stack.getCount();
+		}
+		if (now != this.seen) {
+			this.seen = now;
+			this.rebuildWidgets();
+		}
+	}
+
+	@Override
+	public boolean mouseScrolled(final double x, final double y, final double sideways, final double up) {
+		this.scroll -= (int) Math.signum(up);
+		this.rebuildWidgets();
+		return true;
+	}
+
+	@Override
+	public boolean isPauseScreen() {
+		return false;
+	}
+
+	@Override
+	public void extractBackground(final GuiGraphicsExtractor g, final int mouseX, final int mouseY, final float a) {
+		int x = this.left();
+		int y = this.top();
+		Panel.draw(g, x, y, this.panelWidth(), H);
+		g.text(this.font, this.title, x + 12, y + 12, Panel.AMBER, false);
+		Component pouch = Component.translatable("hud.woodland.chestnuts", Valley.of(this.minecraft.player).count(Valley.CHESTNUTS));
+		g.text(this.font, pouch, x + this.panelWidth() - 12 - this.font.width(pouch), y + 12, Panel.TEXT, false);
+		g.text(this.font, Component.translatable("screen.woodland.shift"), x + 12, y + H - 12, Panel.DIM, false);
+	}
+}

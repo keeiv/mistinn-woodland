@@ -1,0 +1,28 @@
+# 設計 / Design
+
+為什麼《森語》是這個樣子。內含劇情。<br>
+Why Woodland is the way it is. Spoilers inside.
+
+## 一條線 / One thread
+
+找到叫不出名字的東西 → 寫下來 → 字回到森林 → 鐘聲傳得更遠 → 霧退開，新的地方、新的鄰居、新的東西。收集、地圖、故事與人都在同一條線上，沒有另外的等級或任務表。
+
+Find something nobody can name → write it down → the word goes back to the forest → the bell carries further → the fog draws off, and there are new places, neighbours and things. Collecting, the map, the story and the people are all on one thread. There are no levels and no separate list of quests.
+
+## 幾個決定 / Some decisions
+
+| 決定 / Decision | 原因 / Why |
+|---|---|
+| 沒有東西會過期 / Nothing expires | 這類遊戲最常讓人離開的，是不敢缺席。/ What most often drives people from games like this is not daring to miss a day. |
+| 每位林客一天說兩句，之後只哼歌 / Two lines a day from each guest, then only humming | 話少而不重複，比一直說同樣的話更像一個人。/ Few lines that do not repeat feel more like a person than the same ones over and over. |
+| 台詞跟著字變 / Lines change with the words | 還回去的字要聽得見。/ A word given back should be heard. |
+| 抓蟲靠安靜，不用網子 / Insects come to stillness, not a net | 「慢慢來」要是玩法，不只是口號。/ Going slowly should be how you play, not a slogan. |
+| 夜茶 / Night tea | 每天有一個大家都在的時刻，去不去都好。/ One moment a day when everybody is there, whether you come or not. |
+| 每個季節的字都足夠打開整座山谷 / Any season has words enough to open the whole valley | 不管哪一天開始，都走得完故事；有測試守著。/ Whatever day you begin, you can finish the story. A test holds us to it. |
+| 故事模式只拿得走自己放的方塊 / In Story you take away only what you placed | 山谷是別人的家。/ The valley is other people's home. |
+
+## 故事 / The story
+
+森林把自己的字全借給了一個從霧裡出來的孩子。那個孩子是你。鐘守把你的名字縫進大衣，解下鐘心讓你帶著，一步一個字地送你走到路口；最後用掉的那個字，是自己的名字。十九年後你帶著鐘心回來，把借的字一個一個還清。八位林客各記得鐘守哼過的一個音；八個音合在一起的那個晚上，霧裡有人接了第九個。
+
+The forest lent all its words to a child who came out of the fog. The child was you. The keeper sewed your name into your coat, took down the bell's heart for you to carry, and saw you to the road at the cost of a word a step. The last word was the keeper's own name. Nineteen years later you bring the heart back and repay the words one by one. Each of the eight guests remembers a note the keeper hummed. On the evening all eight are played together, somebody in the fog answers with the ninth.

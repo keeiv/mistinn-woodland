@@ -67,7 +67,7 @@ Now you are here. Your name is sewn inside your coat, and the piece of bronze in
 | Mode | |
 |---|---|
 | **Story** | Begins as you walk into the clearing. The more words you give back, the further the bell carries, and the valley opens part by part: Thread Stream, Windlean Meadow, the Whispering Pines, the Old Orchard, Quilt Marsh. You can only take away blocks you placed yourself, so the valley cannot be spoilt by accident. |
-| **Free** | The whole valley is open and everybody is at home. No story to follow. Creative can be switched on and off from the notebook at any time. |
+| **Free** | The whole valley is open and everybody is at home. No story to follow. Creative can be switched on and off from the notebook at any time; friends on your network can too if you allow commands. |
 
 Either way you choose how time passes: **the forest's own** (a day is 48 minutes, a season seven days) or **yours** (your computer's clock and month).
 
@@ -105,7 +105,7 @@ You need Minecraft Java 26.3, [Fabric Loader](https://fabricmc.net/use/installer
 2. Start the game, choose "A new valley", then a mode.
 3. Press `N` for the notebook: what you might do next, the words you have given back, and where your neighbours are.
 
-The mod is written in Traditional Chinese, British English and Japanese. When you play with friends, the valley's words, works and story are shared; friendships and chestnuts are each person's own. On a dedicated server set `level-type=woodland\:valley` in `server.properties`.
+The mod is written in Traditional Chinese, British English and Japanese. When you play with friends, the valley's words, works and story are shared; friendships and chestnuts are each person's own. With the game in any other language you see British English, or Traditional Chinese if it is a kind of Chinese. A dedicated server always runs the story; set `level-type` to `woodland\:valley` in `server.properties` before the world is made.
 
 ## Building
 
@@ -115,7 +115,7 @@ cd mistinn-woodland
 .\build.ps1 build
 ```
 
-You need JDK 25 and Python 3. The JAR is in `build/libs`. For tests and rules see the [contributing guide](CONTRIBUTING.en.md).
+You need JDK 25 and Python 3. The JAR is in `build/libs`. For tests and rules see the [contributing guide](CONTRIBUTING.en.md); for why it is the way it is, the [design](design.md) (spoilers).
 
 ## Licence
 

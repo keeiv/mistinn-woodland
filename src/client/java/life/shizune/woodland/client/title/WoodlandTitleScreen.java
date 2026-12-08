@@ -149,12 +149,15 @@ public final class WoodlandTitleScreen extends TitleScreen {
 		this.hang(half + GAP, y, w - half - GAP, row, new Plaque.Words("menu.woodland.book", "book", Plaque.Kind.PLAIN), () -> new GuestBookScreen(this, this.guest));
 		y += row + GAP;
 		boolean mods = FabricLoader.getInstance().isModLoaded("modmenu");
-		int options = mods ? (w - 2 * GAP) / 3 : Math.round(w * 0.55F);
+		// three boards as wide as their words ask, the rest shared out between them
+		int spare = (w - 2 * GAP - this.need("options") - this.need("mods") - this.need("quit")) / 3;
+		int options = mods ? this.need("options") + spare : Math.round(w * 0.55F);
 		this.hang(0, y, options, row, new Plaque.Words("menu.woodland.options", "options", Plaque.Kind.MOSS), () -> new OptionsScreen(this, this.minecraft.options));
 		int x = options + GAP;
 		if (mods) {
-			this.hang(x, y, options, row, new Plaque.Words("menu.woodland.mods", "mods", Plaque.Kind.PLAIN), this::modList);
-			x += options + GAP;
+			int basket = this.need("mods") + spare;
+			this.hang(x, y, basket, row, new Plaque.Words("menu.woodland.mods", "mods", Plaque.Kind.PLAIN), this::modList);
+			x += basket + GAP;
 		}
 		this.plaque(new Plaque(x, y, w - x, row, new Plaque.Words("menu.woodland.quit", "quit", Plaque.Kind.PLAIN), this::toLocal, this.minecraft::stop));
 		this.addRenderableWidget(CommonButtons.language(20,
@@ -166,6 +169,12 @@ public final class WoodlandTitleScreen extends TitleScreen {
 		this.addRenderableWidget(new PlainTextButton(this.width - creditsW - 4, this.height - 10, creditsW, 10, credits,
 			b -> this.minecraft.gui.setScreen(new CreditsAndAttributionScreen(this)), this.font));
 		this.lean();
+	}
+
+	/** The least width a plaque's words need. */
+	private int need(final String plaque) {
+		String key = "menu.woodland." + plaque;
+		return 14 + Math.max(this.font.width(Component.translatable(key)), this.font.width(Component.translatable(key + ".sub")));
 	}
 
 	/** Hangs a plaque that opens a screen. */

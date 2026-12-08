@@ -24,7 +24,7 @@ import net.minecraft.world.level.levelgen.presets.WorldPreset;
 public final class ModeSelectScreen extends Screen {
 	public static final ResourceKey<WorldPreset> PRESET = ResourceKey.create(Registries.WORLD_PRESET, Woodland.id("valley"));
 	private static final int CARD_W = 190;
-	private static final int CARD_H = 116;
+	private static final int CARD_H = 144;
 	private static final int GAP = 16;
 
 	private final Screen back;
@@ -40,10 +40,10 @@ public final class ModeSelectScreen extends Screen {
 		int card = Math.min(CARD_W, (this.width - GAP - 24) / 2);
 		int x = (this.width - 2 * card - GAP) / 2;
 		int y = this.height / 2 - CARD_H / 2 - 12;
-		this.addRenderableWidget(new ChoiceCard(x, y, card, CARD_H, Component.translatable("mode.woodland.story"), Component.translatable("mode.woodland.story.desc"), null,
-			ChoiceCard.VERDIGRIS, () -> create(this.minecraft, false, this.ownClock)));
+		this.addRenderableWidget(new ChoiceCard(x, y, card, CARD_H, Component.translatable("mode.woodland.story"), Component.translatable("mode.woodland.story.desc"),
+			"valley", 0x3F8F78, () -> create(this.minecraft, false, this.ownClock)));
 		this.addRenderableWidget(new ChoiceCard(x + card + GAP, y, card, CARD_H, Component.translatable("mode.woodland.free"),
-			Component.translatable("mode.woodland.free.desc"), null, ChoiceCard.AMBER, () -> create(this.minecraft, true, this.ownClock)));
+			Component.translatable("mode.woodland.free.desc"), "new", 0xE0913A, () -> create(this.minecraft, true, this.ownClock)));
 		this.addRenderableWidget(new MenuButton(x, y + CARD_H + 12, 2 * card + GAP, this.clock(), () -> {
 			this.ownClock = !this.ownClock;
 			this.rebuildWidgets();
@@ -83,8 +83,8 @@ public final class ModeSelectScreen extends Screen {
 
 	@Override
 	public void extractBackground(final GuiGraphicsExtractor g, final int mouseX, final int mouseY, final float a) {
-		WoodBackdrop.draw(g, this.width, this.height, mouseX, mouseY);
-		g.fill(0, 0, this.width, this.height, 0x80081212);
+		WoodBackdrop.draw(g, this.width, this.height, WoodBackdrop.look(mouseX, this.width), WoodBackdrop.look(mouseY, this.height));
+		g.fill(0, 0, this.width, this.height, 0x60081212);
 	}
 
 	@Override

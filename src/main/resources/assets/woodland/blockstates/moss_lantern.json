@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/moss_lantern"
+    },
+    "facing=east": {
+      "model": "woodland:block/moss_lantern",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/moss_lantern",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/moss_lantern",
+      "y": 270
+    }
+  }
+}

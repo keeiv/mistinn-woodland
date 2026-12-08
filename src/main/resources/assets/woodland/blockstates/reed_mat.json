@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/reed_mat"
+    },
+    "facing=east": {
+      "model": "woodland:block/reed_mat",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/reed_mat",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/reed_mat",
+      "y": 270
+    }
+  }
+}

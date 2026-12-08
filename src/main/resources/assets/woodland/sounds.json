@@ -1,0 +1,67 @@
+{
+  "block.bell.ring": {
+    "sounds": [
+      {
+        "name": "woodland:bell",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.woodland.block.bell.ring"
+  },
+  "word.returns": {
+    "sounds": [
+      "woodland:word"
+    ],
+    "subtitle": "subtitles.woodland.word.returns"
+  },
+  "guest.hum": {
+    "sounds": [
+      "woodland:hum"
+    ],
+    "subtitle": "subtitles.woodland.guest.hum"
+  },
+  "page.turn": {
+    "sounds": [
+      "woodland:page"
+    ],
+    "subtitle": "subtitles.woodland.page.turn"
+  },
+  "chestnut.count": {
+    "sounds": [
+      "woodland:chestnut"
+    ],
+    "subtitle": "subtitles.woodland.chestnut.count"
+  },
+  "music.day": {
+    "sounds": [
+      {
+        "name": "woodland:music/day_1",
+        "stream": true
+      },
+      {
+        "name": "woodland:music/day_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.night": {
+    "sounds": [
+      {
+        "name": "woodland:music/night_1",
+        "stream": true
+      },
+      {
+        "name": "woodland:music/night_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.title": {
+    "sounds": [
+      {
+        "name": "woodland:music/title",
+        "stream": true
+      }
+    ]
+  }
+}

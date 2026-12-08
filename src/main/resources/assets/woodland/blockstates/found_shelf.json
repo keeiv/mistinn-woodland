@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/found_shelf"
+    },
+    "facing=east": {
+      "model": "woodland:block/found_shelf",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/found_shelf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/found_shelf",
+      "y": 270
+    }
+  }
+}

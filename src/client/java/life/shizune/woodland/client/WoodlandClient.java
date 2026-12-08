@@ -1,0 +1,71 @@
+package life.shizune.woodland.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import life.shizune.woodland.Woodland;
+import life.shizune.woodland.client.render.FloatRenderer;
+import life.shizune.woodland.client.render.GuestRenderer;
+import life.shizune.woodland.client.render.ShadowRenderer;
+import life.shizune.woodland.client.render.WildRenderer;
+import life.shizune.woodland.client.screen.NotebookScreen;
+import life.shizune.woodland.client.screen.ShopScreen;
+import life.shizune.woodland.client.screen.TalkScreen;
+import life.shizune.woodland.net.Show;
+import life.shizune.woodland.registry.WoodlandEntities;
+import life.shizune.woodland.state.Valley;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+
+/** The client's side of the valley. */
+public final class WoodlandClient implements ClientModInitializer {
+	private static final KeyMapping.Category KEYS = KeyMapping.Category.register(Woodland.id("keys"));
+	public static final KeyMapping NOTEBOOK = new KeyMapping("key.woodland.notebook", InputConstants.KEY_N, KEYS);
+
+	@Override
+	public void onInitializeClient() {
+		KeyMappingHelper.registerKeyMapping(NOTEBOOK);
+		GuestRenderer.layers();
+		EntityRenderers.register(WoodlandEntities.GUEST, GuestRenderer::new);
+		EntityRenderers.register(WoodlandEntities.WILD, WildRenderer::new);
+		EntityRenderers.register(WoodlandEntities.SHADOW, ShadowRenderer::new);
+		EntityRenderers.register(WoodlandEntities.FLOAT, FloatRenderer::new);
+		Hud.init();
+		ClientPlayNetworking.registerGlobalReceiver(Show.TYPE, (show, context) -> show(context.client(), show));
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> {
+			Hud.clear();
+			Mist.clear();
+		});
+		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			if (mc.level == null || mc.player == null) {
+				return;
+			}
+			Valley.see(Valley.of(mc.level));
+			while (NOTEBOOK.consumeClick()) {
+				mc.gui.setScreen(new NotebookScreen(false));
+			}
+		});
+	}
+
+	private static void show(final Minecraft mc, final Show show) {
+		switch (show.what()) {
+			case Show.TALK -> mc.gui.setScreen(new TalkScreen(show.about(), show.lines(), show.options()));
+			case Show.SHOP -> mc.gui.setScreen(new ShopScreen(show.options(), false));
+			case Show.BENCH -> mc.gui.setScreen(new ShopScreen(show.options(), true));
+			case Show.WORD -> Hud.word(show.about());
+			case Show.REACH -> Hud.reach(show.about());
+			case Show.FOG -> Hud.turned();
+			case Show.TALE -> Hud.tell(show);
+			default -> Woodland.LOGGER.warn("The server asked to show {}, which this version does not know", show.what());
+		}
+	}
+
+	/** Whether a tale is still being told over the world (for tests). */
+	public static boolean telling() {
+		return Hud.telling();
+	}
+}

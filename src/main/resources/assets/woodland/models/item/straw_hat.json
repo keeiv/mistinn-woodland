@@ -1,0 +1,279 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "b": "woodland:block/straw_brim",
+    "s": "woodland:block/straw_side",
+    "r": "woodland:block/ribbon_plum",
+    "particle": "woodland:block/straw_brim"
+  },
+  "elements": [
+    {
+      "from": [
+        -5,
+        12.2,
+        -5
+      ],
+      "to": [
+        21,
+        12.209999999999999,
+        21
+      ],
+      "faces": {
+        "up": {
+          "texture": "#b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -5,
+        13,
+        -5
+      ],
+      "to": [
+        21,
+        13.01,
+        21
+      ],
+      "faces": {
+        "up": {
+          "texture": "#b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.4,
+        12.2,
+        0.4
+      ],
+      "to": [
+        15.6,
+        18.2,
+        15.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            0,
+            4,
+            16,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            0,
+            4,
+            16,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            0,
+            4,
+            16,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            0,
+            4,
+            16,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#s",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.1,
+        12.2,
+        0.1
+      ],
+      "to": [
+        15.9,
+        14.6,
+        15.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#r",
+          "uv": [
+            0,
+            6,
+            16,
+            8.4
+          ]
+        },
+        "south": {
+          "texture": "#r",
+          "uv": [
+            0,
+            6,
+            16,
+            8.4
+          ]
+        },
+        "east": {
+          "texture": "#r",
+          "uv": [
+            0,
+            6,
+            16,
+            8.4
+          ]
+        },
+        "west": {
+          "texture": "#r",
+          "uv": [
+            0,
+            6,
+            16,
+            8.4
+          ]
+        }
+      }
+    }
+  ],
+  "display": {
+    "head": {},
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -5,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    },
+    "ground": {
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "fixed": {
+      "translation": [
+        0,
+        -4,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    }
+  }
+}

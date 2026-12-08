@@ -49,8 +49,18 @@ public final class Errands {
 	private static void answer(final ServerPlayer player, final Ask ask) {
 		int many = Math.clamp(ask.many(), 1, MOST);
 		switch (ask.what()) {
-			case "buy" -> buy(player, ask.about());
-			case "sell" -> sell(player, ask.about(), many);
+			case "buy", "sell" -> {
+				// with one who passes through, its name stands before what is wanted
+				int gap = ask.about().indexOf(' ');
+				if (gap > 0) {
+					Callers.trade(player, ask.about().substring(0, gap), ask.about().substring(gap + 1), many, ask.what().equals("buy"));
+				} else if (ask.what().equals("buy")) {
+					buy(player, ask.about());
+				} else {
+					sell(player, ask.about(), many);
+				}
+			}
+			case "trade", "tale", "stars" -> Callers.answer(player, ask.what(), ask.about());
 			case "make" -> make(player, ask.about(), many);
 			case "creative" -> creative(player);
 			case "pay", "build", "restyle" -> {
@@ -150,7 +160,7 @@ public final class Errands {
 				options.add("shop");
 				options.add("house");
 			}
-			if (kind == GuestKind.RINGLET && nextWork(Valley.of(player.level())) != null) {
+			if (kind == GuestKind.RINGLET && Work.next(Valley.of(player.level())) != null) {
 				options.add("work");
 			}
 			options.add("want");
@@ -247,19 +257,10 @@ public final class Errands {
 		return wish % 8;
 	}
 
-	static @org.jspecify.annotations.Nullable Work nextWork(final Ledger valley) {
-		for (Work work : Work.values()) {
-			if (!work.built(valley)) {
-				return work;
-			}
-		}
-		return null;
-	}
-
 	/** Puts whatever somebody carries towards the next thing the valley is building. */
 	private static void work(final ServerPlayer player, final GuestEntity guest) {
 		MinecraftServer server = player.level().getServer();
-		Work work = nextWork(Valley.of(server));
+		Work work = Work.next(Valley.of(server));
 		if (work == null) {
 			return;
 		}
@@ -367,7 +368,7 @@ public final class Errands {
 		}
 	}
 
-	private static void take(final ServerPlayer player, final Item item, final int many) {
+	static void take(final ServerPlayer player, final Item item, final int many) {
 		player.getInventory().clearOrCountMatchingItems(stack -> stack.is(item), false, many, player.inventoryMenu.getCraftSlots());
 	}
 

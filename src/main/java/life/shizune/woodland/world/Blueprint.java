@@ -2,6 +2,7 @@ package life.shizune.woodland.world;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -91,10 +92,11 @@ public final class Blueprint {
 		});
 	}
 
-	/** Puts the whole of it into the living world. */
+	/** Puts the whole of it into the living world, round whatever somebody has set down there. */
 	public void build(final ServerLevel level) {
-		this.blocks.forEach((pos, state) -> level.setBlock(pos, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
-		this.blocks.keySet().forEach(pos -> {
+		List<BlockPos> free = this.blocks.keySet().stream().filter(pos -> !Keepsafe.placed(level, pos)).toList();
+		free.forEach(pos -> level.setBlock(pos, this.blocks.get(pos), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
+		free.forEach(pos -> {
 			BlockState placed = level.getBlockState(pos);
 			level.setBlock(pos, Block.updateFromNeighbourShapes(placed, level, pos), Block.UPDATE_ALL);
 		});

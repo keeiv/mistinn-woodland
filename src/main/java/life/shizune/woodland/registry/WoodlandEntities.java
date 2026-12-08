@@ -1,8 +1,11 @@
 package life.shizune.woodland.registry;
 
+import java.util.List;
 import java.util.Set;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.guest.CallerEntity;
 import life.shizune.woodland.guest.GuestEntity;
+import life.shizune.woodland.guest.ValleyFolk;
 import life.shizune.woodland.home.DisplayBlock;
 import life.shizune.woodland.home.DisplayEntity;
 import life.shizune.woodland.home.SeatEntity;
@@ -30,6 +33,9 @@ public final class WoodlandEntities {
 	/** 林客: everybody who lives in the valley. */
 	public static final EntityType<GuestEntity> GUEST = register("guest",
 		EntityType.Builder.<GuestEntity>of(GuestEntity::new, MobCategory.MISC).sized(0.8F, 1.5F).eyeHeight(1.2F).clientTrackingRange(10).noSave().fireImmune());
+	/** 過路客: those who only pass through. */
+	public static final EntityType<CallerEntity> CALLER = register("caller",
+		EntityType.Builder.<CallerEntity>of(CallerEntity::new, MobCategory.MISC).sized(0.9F, 1.4F).eyeHeight(1.1F).clientTrackingRange(10).noSave().fireImmune());
 	/** Insects, finds and materials about the valley. */
 	public static final EntityType<WildEntity> WILD = register("wild",
 		EntityType.Builder.<WildEntity>of(WildEntity::new, MobCategory.MISC).sized(0.7F, 0.6F).clientTrackingRange(4).updateInterval(2).noSave().fireImmune());
@@ -51,8 +57,10 @@ public final class WoodlandEntities {
 	}
 
 	public static void init() {
-		FabricDefaultAttributeRegistry.register(GUEST, PathfinderMob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.FOLLOW_RANGE, 64.0)
-			.add(Attributes.STEP_HEIGHT, 1.0));
+		for (EntityType<? extends ValleyFolk> folk : List.of(GUEST, CALLER)) {
+			FabricDefaultAttributeRegistry.register(folk, PathfinderMob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.FOLLOW_RANGE, 64.0)
+				.add(Attributes.STEP_HEIGHT, 1.0));
+		}
 	}
 
 	private static <T extends BlockEntity> BlockEntityType<T> block(final String name, final BlockEntityType.BlockEntitySupplier<T> make, final Class<? extends Block> kind) {

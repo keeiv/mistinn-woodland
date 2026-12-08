@@ -18,6 +18,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -58,7 +59,11 @@ public final class WoodlandItems {
 	/** What can be cooked, by its id. */
 	public static final Map<String, Item> DISHES = each(Dishes.ALL, id -> about(Dishes.food(id), id));
 
-	/** The fifty-six, by their ids. */
+	/** Things for the head, by their ids. */
+	public static final Map<String, Item> HATS = each(List.of("straw_hat", "lily_hat", "knitted_cap", "flower_crown", "acorn_cap", "mushroom_hat", "ticket_cap", "night_cap"),
+		id -> new Item.Properties().stacksTo(1).equippable(EquipmentSlot.HEAD));
+
+	/** Everything that has a word of its own, by its id. */
 	public static final Map<String, Item> SPECIES = species();
 
 	private WoodlandItems() {
@@ -87,6 +92,7 @@ public final class WoodlandItems {
 		output.accept(REED_ROD);
 		output.accept(WoodlandBlocks.WORKBENCH);
 		Furniture.all().forEach(output::accept);
+		HATS.values().forEach(output::accept);
 		output.accept(WATERING_CAN);
 		Plants.flowers().forEach(output::accept);
 		for (String crop : Plants.CROPS) {

@@ -9,12 +9,14 @@ import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 import life.shizune.woodland.Woodland;
-import life.shizune.woodland.guest.GuestEntity;
+import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.GuestKind;
+import life.shizune.woodland.guest.ValleyFolk;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -23,29 +25,31 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 
-/** Draws everybody who lives in the valley, each with its own shape and paint. */
-public final class GuestRenderer extends MobRenderer<GuestEntity, GuestState, GuestModel> {
-	private final Map<GuestKind, GuestModel> models = new EnumMap<>(GuestKind.class);
+/** Draws everybody who lives in the valley or passes through it, each with its own shape and paint. */
+public final class GuestRenderer extends MobRenderer<ValleyFolk, GuestState, GuestModel> {
+	private static final List<String> ALL = Stream.concat(Stream.of(GuestKind.values()).map(GuestKind::id), Stream.of(Caller.values()).map(Caller::id)).toList();
+
+	private final Map<String, GuestModel> models = new HashMap<>();
 
 	public GuestRenderer(final EntityRendererProvider.Context context) {
-		super(context, new GuestModel(context.bakeLayer(layer(GuestKind.WHORL)), names(GuestKind.WHORL)), 0.45F);
-		for (GuestKind kind : GuestKind.values()) {
-			this.models.put(kind, new GuestModel(context.bakeLayer(layer(kind)), names(kind)));
+		super(context, new GuestModel(context.bakeLayer(layer(ALL.getFirst())), names(ALL.getFirst())), 0.45F);
+		for (String id : ALL) {
+			this.models.put(id, new GuestModel(context.bakeLayer(layer(id)), names(id)));
 		}
 	}
 
 	public static void layers() {
-		for (GuestKind kind : GuestKind.values()) {
-			ModelLayerRegistry.registerModelLayer(layer(kind), () -> GuestSpec.read(kind));
+		for (String id : ALL) {
+			ModelLayerRegistry.registerModelLayer(layer(id), () -> GuestSpec.read(id));
 		}
 	}
 
-	private static ModelLayerLocation layer(final GuestKind kind) {
-		return new ModelLayerLocation(Woodland.id("guest_" + kind.id()), "main");
+	private static ModelLayerLocation layer(final String id) {
+		return new ModelLayerLocation(Woodland.id("guest_" + id), "main");
 	}
 
-	private static List<String> names(final GuestKind kind) {
-		try (InputStream in = GuestRenderer.class.getResourceAsStream("/assets/woodland/guests/" + kind.id() + ".json")) {
+	private static List<String> names(final String id) {
+		try (InputStream in = GuestRenderer.class.getResourceAsStream("/assets/woodland/guests/" + id + ".json")) {
 			JsonObject spec = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
 			List<String> names = new ArrayList<>();
 			spec.getAsJsonArray("parts").forEach(part -> names.add(part.getAsJsonObject().get("name").getAsString()));
@@ -57,7 +61,7 @@ public final class GuestRenderer extends MobRenderer<GuestEntity, GuestState, Gu
 
 	@Override
 	public void submit(final GuestState state, final PoseStack pose, final SubmitNodeCollector collector, final CameraRenderState camera) {
-		this.model = this.models.get(state.kind);
+		this.model = this.models.get(state.id);
 		super.submit(state, pose, collector, camera);
 	}
 
@@ -67,14 +71,14 @@ public final class GuestRenderer extends MobRenderer<GuestEntity, GuestState, Gu
 	}
 
 	@Override
-	public void extractRenderState(final GuestEntity guest, final GuestState state, final float partialTicks) {
+	public void extractRenderState(final ValleyFolk guest, final GuestState state, final float partialTicks) {
 		super.extractRenderState(guest, state, partialTicks);
-		state.kind = guest.kind();
+		state.id = guest.id();
 		state.dozing = guest.dozing();
 	}
 
 	@Override
 	public Identifier getTextureLocation(final GuestState state) {
-		return Woodland.id("textures/entity/guest/" + state.kind.id() + ".png");
+		return Woodland.id("textures/entity/guest/" + state.id + ".png");
 	}
 }

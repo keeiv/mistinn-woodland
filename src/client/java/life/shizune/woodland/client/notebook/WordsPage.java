@@ -14,13 +14,16 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-/** The fifty-six words on the left; on the right what is written about the one pointed at, or pressed last. */
+/** The words on the left, a page each for fish, insects and finds; on the right what is written about the one pointed at, or pressed last. */
 final class WordsPage extends Page {
 	private static final int COLUMNS = 7;
 	private static final int CELL = 19;
+	/** Where the headings are left off from one opening of the book to the next. */
+	private static Species.Kind shown = Species.Kind.FISH;
 
 	private @Nullable Species kept;
 	private @Nullable Species over;
+	private Species.@Nullable Kind heading;
 
 	@Override
 	void draw(final GuiGraphicsExtractor g, final int x, final int y, final int mouseX, final int mouseY) {
@@ -28,10 +31,23 @@ final class WordsPage extends Page {
 		Ledger valley = Valley.of(mc.level);
 		Ledger person = Valley.of(mc.player);
 		this.over = null;
+		this.heading = null;
+		int third = WIDE / Species.Kind.values().length;
+		for (Species.Kind kind : Species.Kind.values()) {
+			int hx = x + kind.ordinal() * third;
+			Component name = Component.translatable("screen.woodland.words." + kind.name().toLowerCase(Locale.ROOT));
+			boolean over = mouseX >= hx && mouseX < hx + third && mouseY >= y - 2 && mouseY < y + 12;
+			g.text(font(), name, hx + (third - font().width(name)) / 2, y, kind == shown ? RUST : over ? INK : SOFT, false);
+			g.fill(hx + 2, y + 10, hx + third - 2, y + 11, kind == shown ? RUST : 0x506E4A30);
+			this.heading = over ? kind : this.heading;
+		}
 		int i = 0;
 		for (Species species : Species.all()) {
+			if (species.kind() != shown) {
+				continue;
+			}
 			int cx = x + i % COLUMNS * CELL;
-			int cy = y + 8 + i / COLUMNS * CELL;
+			int cy = y + 18 + i / COLUMNS * CELL;
 			boolean known = valley.has("name/" + species.id());
 			g.fill(cx, cy, cx + CELL - 2, cy + CELL - 2, known ? 0x3047704A : 0x186E4A30);
 			if (known) {
@@ -47,13 +63,13 @@ final class WordsPage extends Page {
 			}
 			i++;
 		}
-		Species shown = this.over == null ? this.kept : this.over;
+		Species one = this.over == null ? this.kept : this.over;
 		int right = x + RIGHT;
-		if (shown == null) {
+		if (one == null) {
 			int row = heading(g, Component.translatable("screen.woodland.words.count", valley.many("name/"), Species.all().size()), right, y);
 			write(g, Component.translatable("screen.woodland.words.hint"), right, row + 2, WIDE, SOFT);
 		} else {
-			about(g, right, y, shown, valley.has("name/" + shown.id()));
+			about(g, right, y, one, valley.has("name/" + one.id()));
 		}
 	}
 
@@ -86,6 +102,11 @@ final class WordsPage extends Page {
 
 	@Override
 	boolean click() {
+		if (this.heading != null) {
+			shown = this.heading;
+			this.kept = null;
+			return true;
+		}
 		this.kept = this.over;
 		return this.over != null;
 	}

@@ -5,11 +5,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.world.Blueprint;
+import life.shizune.woodland.world.Places;
 import life.shizune.woodland.world.ValleyShape;
 import life.shizune.woodland.world.Zone;
 import net.minecraft.client.Minecraft;
@@ -119,6 +121,12 @@ final class MapPage extends Page {
 		Zone over = Zone.outside(bx, bz, parts) < 0.0 ? Zone.at(bx, bz) : null;
 		heading(g, Component.translatable(over == null ? "screen.woodland.map.title" : "place.woodland." + over.getSerializedName()), x, y);
 		List<GuestKind> near = valley.has(Valley.RUNG) ? people(g, x, top, valley, mouseX, mouseY) : List.of();
+		if (Caller.here(valley) != null) {
+			int px = x + mapX(Places.FIRE.getX() + 8);
+			int py = top + mapZ(Places.FIRE.getZ());
+			g.fill(px - 2, py - 2, px + 2, py + 2, INK);
+			g.fill(px - 1, py - 1, px + 1, py + 1, 0xFF8FC7D8);
+		}
 		traveller(g, mc, x, top);
 		list(g, x + RIGHT, y, valley, parts, over, near);
 	}
@@ -185,6 +193,12 @@ final class MapPage extends Page {
 					g.text(font(), name, column, row, near.contains(kind) ? RUST : SOFT, false);
 					column += font().width(name) + 7;
 				}
+			}
+			Caller caller = Caller.here(valley);
+			if (zone == Zone.CLEARING && caller != null) {
+				row += column > x + 6 ? 10 : 0;
+				g.text(font(), Component.translatable("screen.woodland.map.caller", Component.translatable("guest.woodland." + caller.id())), x + 6, row, SOFT, false);
+				column = x + 7;
 			}
 			row += column > x + 6 ? 14 : 4;
 		}

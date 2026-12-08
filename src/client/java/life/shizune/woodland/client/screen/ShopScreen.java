@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.Goods;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.net.Ask;
@@ -15,6 +16,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The stall, the workbench and the stove, which are the same list looked at from two sides: what there is on the left, and for the
@@ -25,26 +27,30 @@ public final class ShopScreen extends Screen {
 	private static final int H = 214;
 	private static final int ROWS = 9;
 
+	private final @Nullable Caller caller;
 	private final List<String> wares;
 	private final List<Goods.Recipe> makes;
 	private final boolean bench;
 	private int scroll;
 	private int seen = -1;
 
-	private ShopScreen(final String title, final List<String> wares, final List<Goods.Recipe> makes) {
+	private ShopScreen(final String title, final @Nullable Caller caller, final List<String> wares, final List<Goods.Recipe> makes) {
 		super(Component.translatable("screen.woodland." + title));
+		this.caller = caller;
 		this.wares = wares;
 		this.makes = makes;
 		this.bench = !makes.isEmpty();
 	}
 
-	public static ShopScreen shop(final List<String> wares) {
-		return new ShopScreen("shop", wares, List.of());
+	/** The shop, or what somebody passing through has with them. */
+	public static ShopScreen shop(final String who, final List<String> wares) {
+		Caller caller = Caller.byId(who);
+		return new ShopScreen(caller == null ? "shop" : "shop." + who, caller, wares, List.of());
 	}
 
 	/** The workbench or the stove. */
 	public static ShopScreen make(final String title, final List<Goods.Recipe> makes) {
-		return new ShopScreen(title, List.of(), makes);
+		return new ShopScreen(title, null, List.of(), makes);
 	}
 
 	private int left() {
@@ -107,21 +113,25 @@ public final class ShopScreen extends Screen {
 		List<Item> carried = new ArrayList<>();
 		for (ItemStack stack : this.minecraft.player.getInventory().getNonEquipmentItems()) {
 			boolean unnamed = stack.getItem() instanceof SpeciesItem species && !Valley.known(species.species().id());
-			if (!unnamed && Goods.price(stack.getItem()) > 0 && !carried.contains(stack.getItem())) {
+			if (!unnamed && this.price(stack.getItem()) > 0 && !carried.contains(stack.getItem())) {
 				carried.add(stack.getItem());
 			}
 		}
 		int y = this.top() + 30;
 		for (Item item : carried.subList(0, Math.min(ROWS, carried.size()))) {
-			int price = Goods.price(item);
+			int price = this.price(item);
 			Component name = Component.translatable("screen.woodland.many", new ItemStack(item).getHoverName(), this.minecraft.player.getInventory().countItem(item));
 			this.addRenderableWidget(new Panel.Row(x, y, w, new ItemStack(item), name, Component.literal("+" + price), () -> this.ask("sell", Goods.id(item), this.many())));
 			y += 19;
 		}
 	}
 
+	private int price(final Item item) {
+		return this.caller == null ? Goods.price(item) : this.caller.price(item);
+	}
+
 	private void ask(final String what, final String about, final int times) {
-		ClientPlayNetworking.send(new Ask(what, about, times));
+		ClientPlayNetworking.send(new Ask(what, this.caller == null ? about : this.caller.id() + " " + about, times));
 	}
 
 	@Override
@@ -158,6 +168,11 @@ public final class ShopScreen extends Screen {
 		Component pouch = Component.translatable("hud.woodland.chestnuts", Valley.of(this.minecraft.player).count(Valley.CHESTNUTS));
 		g.text(this.font, pouch, x + this.panelWidth() - 12 - this.font.width(pouch), y + 12, Panel.TEXT, false);
 		g.text(this.font, Component.translatable("screen.woodland.shift"), x + 12, y + H - 12, Panel.DIM, false);
+		if (this.caller != null) {
+			Component after = Component.translatable("screen.woodland.after." + this.caller.id());
+			g.text(this.font, after, x + this.panelWidth() - 12 - this.font.width(after), y + H - 12, Panel.SOFT, false);
+			return;
+		}
 		int left = this.bench ? 0 : Store.left(Valley.of(this.minecraft.level));
 		if (left > 0) {
 			Component grows = Component.translatable("screen.woodland.shop.grows", left);

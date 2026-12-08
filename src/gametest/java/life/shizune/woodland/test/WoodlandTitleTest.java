@@ -14,8 +14,10 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.multiplayer.SafetyScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
+import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import org.joml.Vector2f;
 
 /**
@@ -24,16 +26,20 @@ import org.joml.Vector2f;
  */
 @SuppressWarnings("UnstableApiUsage")
 public final class WoodlandTitleTest implements FabricClientGameTest {
-	/** With no valley yet, the way back to one goes on to making the first. */
-	private static final Map<String, Class<? extends Screen>> OPENS = Map.of("menu.woodland.valley", ModeSelectScreen.class, "menu.woodland.new",
-		ModeSelectScreen.class, "menu.woodland.friends", SafetyScreen.class, "menu.woodland.book", GuestBookScreen.class, "menu.woodland.options", OptionsScreen.class);
+	/**
+	 * What each plaque may open. With no valley yet, the way back to one goes on to making the first; and whoever has read
+	 * the warning about other people's servers is not shown it again.
+	 */
+	private static final Map<String, List<Class<? extends Screen>>> OPENS = Map.of("menu.woodland.valley", List.of(SelectWorldScreen.class, ModeSelectScreen.class),
+		"menu.woodland.new", List.of(ModeSelectScreen.class), "menu.woodland.friends", List.of(SafetyScreen.class, JoinMultiplayerScreen.class),
+		"menu.woodland.book", List.of(GuestBookScreen.class), "menu.woodland.options", List.of(OptionsScreen.class));
 
 	@Override
 	public void runTest(final ClientGameTestContext context) {
 		if (TestFilter.skip(getClass())) {
 			return;
 		}
-		OPENS.forEach((key, screen) -> this.press(context, key, screen));
+		OPENS.forEach((key, screens) -> this.press(context, key, screens));
 		GuestKind before = Greeter.asked();
 		for (GuestKind kind : Greeter.all()) {
 			Greeter.ask(kind);
@@ -49,7 +55,7 @@ public final class WoodlandTitleTest implements FabricClientGameTest {
 		context.waitTicks(5);
 	}
 
-	private void press(final ClientGameTestContext context, final String key, final Class<? extends Screen> opens) {
+	private void press(final ClientGameTestContext context, final String key, final List<Class<? extends Screen>> opens) {
 		context.setScreen(WoodlandTitleScreen::new);
 		context.waitTicks(10);
 		Vector2f at = context.computeOnClient(mc -> {
@@ -61,8 +67,8 @@ public final class WoodlandTitleTest implements FabricClientGameTest {
 		context.waitTicks(3);
 		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 		context.waitTicks(3);
-		String seen = context.computeOnClient(mc -> opens.isInstance(mc.gui.screen()) ? "" : ", not " + mc.gui.screen());
-		ValleyVisit.check(seen.isEmpty(), key + " opens " + opens.getSimpleName() + seen);
+		String seen = context.computeOnClient(mc -> opens.stream().anyMatch(o -> o.isInstance(mc.gui.screen())) ? "" : ", not " + mc.gui.screen());
+		ValleyVisit.check(seen.isEmpty(), key + " opens " + opens.getFirst().getSimpleName() + seen);
 	}
 
 	private void photos(final ClientGameTestContext context) {

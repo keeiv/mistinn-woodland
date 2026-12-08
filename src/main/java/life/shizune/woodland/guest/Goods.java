@@ -83,7 +83,9 @@ public final class Goods {
 		return BuiltInRegistries.ITEM.getKey(item).toString();
 	}
 
+	/** The item of that id; air for an id that is none, as ids also come in from clients. */
 	public static Item item(final String id) {
-		return BuiltInRegistries.ITEM.getValue(Identifier.parse(id));
+		Identifier parsed = Identifier.tryParse(id);
+		return parsed == null ? Items.AIR : BuiltInRegistries.ITEM.getValue(parsed);
 	}
 }

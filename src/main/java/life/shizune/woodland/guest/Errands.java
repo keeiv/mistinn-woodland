@@ -19,6 +19,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -351,10 +352,15 @@ public final class Errands {
 		player.level().playSound(null, player.blockPosition(), WoodlandSounds.CHESTNUT, SoundSource.PLAYERS, 0.7F, 1.0F);
 	}
 
-	/** In a free world anybody may build with everything, and go back again. */
+	/**
+	 * In a free world anybody at home there may build with everything, and go back again. On a dedicated server, where
+	 * strangers may come in, that takes the right to change game modes. Somebody watching or on an adventure stays so.
+	 */
 	private static void creative(final ServerPlayer player) {
-		if (Valley.of(player.level()).has(Valley.FREE)) {
-			player.setGameMode(player.isCreative() ? GameType.SURVIVAL : GameType.CREATIVE);
+		boolean trusted = !player.level().getServer().isDedicatedServer() || player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+		GameType now = player.gameMode();
+		if (trusted && Valley.of(player.level()).has(Valley.FREE) && (now == GameType.SURVIVAL || now == GameType.CREATIVE)) {
+			player.setGameMode(now == GameType.CREATIVE ? GameType.SURVIVAL : GameType.CREATIVE);
 		}
 	}
 }

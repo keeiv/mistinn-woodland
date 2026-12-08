@@ -25,7 +25,7 @@ public final class NotebookScreen extends Screen {
 
 	/** What the book keeps. */
 	public enum Tab {
-		WORDS, MAP, HOME, PEOPLE;
+		WORDS, MAP, HOME, PEOPLE, LETTERS;
 
 		private Page page() {
 			return switch (this) {
@@ -33,6 +33,7 @@ public final class NotebookScreen extends Screen {
 				case MAP -> new MapPage();
 				case HOME -> new HomePage();
 				case PEOPLE -> new PeoplePage();
+				case LETTERS -> new LettersPage();
 			};
 		}
 	}
@@ -49,6 +50,12 @@ public final class NotebookScreen extends Screen {
 		super(Component.translatable("screen.woodland.notebook"));
 		this.tab = tab;
 		this.page = tab.page();
+	}
+
+	/** The book open at a letter: its id, and for a small thing who sent it and what was in it. */
+	public static NotebookScreen letter(final String id, final List<String> about) {
+		LettersPage.read(id, about);
+		return new NotebookScreen(Tab.LETTERS);
 	}
 
 	/** Every tab, for tests that want to see the whole book. */

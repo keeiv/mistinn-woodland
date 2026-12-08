@@ -40,6 +40,10 @@ public final class Renewal {
 			furniture(level);
 			Valley.change(server, l -> l.with("renewed/2"));
 		}
+		if (valley(server) && !Valley.of(server).has("renewed/3")) {
+			Rim.build(server.overworld());
+			Valley.change(server, l -> l.with("renewed/3"));
+		}
 	}
 
 	/** The bed, the chest and the lamp in the first room are the traveller's own, and the lamp has a beam to hang from. */

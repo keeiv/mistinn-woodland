@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/petal_mat"
+    "model": "woodland:item/petal_mat"
   }
 }

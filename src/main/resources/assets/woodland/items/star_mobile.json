@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/star_mobile"
+    "model": "woodland:item/star_mobile"
   }
 }

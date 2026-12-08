@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/picture_valley"
+    "model": "woodland:item/picture_valley"
   }
 }

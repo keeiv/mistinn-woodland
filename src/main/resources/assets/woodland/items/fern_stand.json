@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/fern_stand"
+    "model": "woodland:item/fern_stand"
   }
 }

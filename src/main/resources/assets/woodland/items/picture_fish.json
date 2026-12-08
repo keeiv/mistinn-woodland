@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/picture_fish"
+    "model": "woodland:item/picture_fish"
   }
 }

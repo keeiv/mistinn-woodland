@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/wind_chime"
+    "model": "woodland:item/wind_chime"
   }
 }

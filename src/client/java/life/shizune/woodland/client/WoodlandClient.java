@@ -62,6 +62,7 @@ public final class WoodlandClient implements ClientModInitializer {
 			case Show.SHOP -> mc.gui.setScreen(new ShopScreen(show.options(), false));
 			case Show.BENCH -> mc.gui.setScreen(new ShopScreen(show.options(), true));
 			case Show.HOUSE -> mc.gui.setScreen(new NotebookScreen(NotebookScreen.Tab.HOME));
+			case Show.LETTER -> mc.gui.setScreen(NotebookScreen.letter(show.about(), show.options()));
 			case Show.WORD -> Hud.word(show.about());
 			case Show.REACH -> Hud.reach(show.about());
 			case Show.FOG -> Hud.turned();

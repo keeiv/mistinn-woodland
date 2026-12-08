@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/coat_rack"
+    "model": "woodland:item/coat_rack"
   }
 }

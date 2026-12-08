@@ -2,7 +2,9 @@ package life.shizune.woodland.registry;
 
 import java.util.function.Function;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.block.BoundaryBlock;
 import life.shizune.woodland.block.DeskBlock;
+import life.shizune.woodland.block.MailboxBlock;
 import life.shizune.woodland.block.VerdigrisBellBlock;
 import life.shizune.woodland.block.WorkbenchBlock;
 import net.minecraft.core.Registry;
@@ -13,7 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
-/** The mod's blocks: the bell, the desk and the workbench, which belong to the valley. What people keep at home is {@link Furniture}. */
+/** The mod's blocks: the bell, the desk, the workbench and so on, which belong to the valley. What people keep at home is {@link Furniture}. */
 public final class WoodlandBlocks {
 	/** 銅綠鐘: the bell under the bent tree. */
 	public static final Block VERDIGRIS_BELL = register("verdigris_bell", VerdigrisBellBlock::new, fixed(SoundType.COPPER));
@@ -21,6 +23,10 @@ public final class WoodlandBlocks {
 	public static final Block NAME_DESK = register("name_desk", DeskBlock::new, fixed(SoundType.WOOD));
 	/** 年輪的工作檯: where things are made, out of the pouch, as many at a time as there is wood for. */
 	public static final Block WORKBENCH = register("workbench", WorkbenchBlock::new, fixed(SoundType.WOOD));
+	/** 界石: the stones along the valley's rim. */
+	public static final Block BOUNDARY_STONE = register("boundary_stone", BoundaryBlock::new, fixed(SoundType.STONE));
+	/** 信箱: before the cottage. */
+	public static final Block MAILBOX = register("mailbox", MailboxBlock::new, fixed(SoundType.WOOD));
 
 	private WoodlandBlocks() {
 	}

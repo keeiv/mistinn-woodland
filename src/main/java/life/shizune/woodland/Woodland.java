@@ -1,6 +1,7 @@
 package life.shizune.woodland;
 
 import life.shizune.woodland.guest.Errands;
+import life.shizune.woodland.guest.Post;
 import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.guest.Story;
 import life.shizune.woodland.nature.Nature;
@@ -46,6 +47,7 @@ public final class Woodland implements ModInitializer {
 		Renewal.init();
 		Nature.init();
 		Errands.init();
+		Post.init();
 		Rounds.init();
 		Story.init();
 	}

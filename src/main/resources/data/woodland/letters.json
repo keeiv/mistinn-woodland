@@ -1,0 +1,110 @@
+{
+  "nightpost_0": {
+    "when": "names:1",
+    "gift": "woodland:paper_lamp"
+  },
+  "burr_1": {
+    "when": "friend:4",
+    "gift": "minecraft:pumpkin_pie*2"
+  },
+  "whorl_1": {
+    "when": "friend:5",
+    "gift": "woodland:book_pile"
+  },
+  "ringlet_1": {
+    "when": "friend:5",
+    "gift": "woodland:branch*8"
+  },
+  "longreed_1": {
+    "when": "friend:5",
+    "gift": "woodland:dry_reed*6"
+  },
+  "frond_1": {
+    "when": "friend:5",
+    "gift": "woodland:fern_stand"
+  },
+  "kettle_1": {
+    "when": "friend:5",
+    "gift": "woodland:plum_tea*2"
+  },
+  "patter_1": {
+    "when": "friend:5",
+    "gift": "woodland:rain_drum"
+  },
+  "nightpost_1": {
+    "when": "friend:6",
+    "gift": "woodland:writing_desk"
+  },
+  "whorl_2": {
+    "when": "friend:9",
+    "gift": "woodland:mist_tea*2"
+  },
+  "burr_2": {
+    "when": "friend:9",
+    "gift": "woodland:coat_rack"
+  },
+  "ringlet_2": {
+    "when": "friend:9",
+    "gift": "woodland:acorn_stool"
+  },
+  "longreed_2": {
+    "when": "friend:9",
+    "gift": "woodland:toy_boat"
+  },
+  "frond_2": {
+    "when": "friend:9",
+    "gift": "woodland:leaf_mat*4"
+  },
+  "kettle_2": {
+    "when": "friend:9",
+    "gift": "woodland:tea_table"
+  },
+  "patter_2": {
+    "when": "friend:9",
+    "gift": "woodland:umbrella_stand"
+  },
+  "harmony_1": {
+    "when": "friend:3",
+    "gift": "woodland:moss_cushion"
+  },
+  "nightpost_2": {
+    "when": "friend:12",
+    "gift": "woodland:blank_feather"
+  },
+  "whorl_3": {
+    "when": "friend:16",
+    "gift": "woodland:mist_tea*3"
+  },
+  "burr_3": {
+    "when": "friend:16",
+    "gift": "woodland:moon_walnut*2"
+  },
+  "ringlet_3": {
+    "when": "friend:16",
+    "gift": "woodland:music_box"
+  },
+  "longreed_3": {
+    "when": "friend:16",
+    "gift": "woodland:reed_tea*3"
+  },
+  "frond_3": {
+    "when": "friend:16",
+    "gift": "woodland:cloud_clover*2"
+  },
+  "kettle_3": {
+    "when": "friend:16",
+    "gift": "woodland:tea_stove"
+  },
+  "patter_3": {
+    "when": "friend:16",
+    "gift": "woodland:echo_shell"
+  },
+  "harmony_2": {
+    "when": "friend:8",
+    "gift": "woodland:star_lamp"
+  },
+  "harmony_3": {
+    "when": "friend:14",
+    "gift": "woodland:picture_bell"
+  }
+}

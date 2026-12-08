@@ -1,0 +1,92 @@
+package life.shizune.woodland.client.notebook;
+
+import java.util.List;
+import java.util.Locale;
+import life.shizune.woodland.nature.Species;
+import life.shizune.woodland.registry.WoodlandItems;
+import life.shizune.woodland.state.Ledger;
+import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.time.Season;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
+
+/** The fifty-six words on the left; on the right what is written about the one pointed at, or pressed last. */
+final class WordsPage extends Page {
+	private static final int COLUMNS = 7;
+	private static final int CELL = 19;
+
+	private @Nullable Species kept;
+	private @Nullable Species over;
+
+	@Override
+	void draw(final GuiGraphicsExtractor g, final int x, final int y, final int mouseX, final int mouseY) {
+		Minecraft mc = Minecraft.getInstance();
+		Ledger valley = Valley.of(mc.level);
+		Ledger person = Valley.of(mc.player);
+		this.over = null;
+		int i = 0;
+		for (Species species : Species.all()) {
+			int cx = x + i % COLUMNS * CELL;
+			int cy = y + 8 + i / COLUMNS * CELL;
+			boolean known = valley.has("name/" + species.id());
+			g.fill(cx, cy, cx + CELL - 2, cy + CELL - 2, known ? 0x3047704A : 0x186E4A30);
+			if (known) {
+				g.item(new ItemStack(WoodlandItems.SPECIES.get(species.id())), cx + 1, cy + 1);
+			} else {
+				g.text(font(), "?", cx + 6, cy + 5, person.has("met/" + species.id()) ? SOFT : FAINT, false);
+			}
+			if (mouseX >= cx && mouseX < cx + CELL - 2 && mouseY >= cy && mouseY < cy + CELL - 2) {
+				this.over = species;
+			}
+			if (species == this.over || this.over == null && species == this.kept) {
+				g.outline(cx, cy, CELL - 2, CELL - 2, RUST);
+			}
+			i++;
+		}
+		Species shown = this.over == null ? this.kept : this.over;
+		int right = x + RIGHT;
+		if (shown == null) {
+			int row = heading(g, Component.translatable("screen.woodland.words.count", valley.many("name/"), Species.all().size()), right, y);
+			write(g, Component.translatable("screen.woodland.words.hint"), right, row + 2, WIDE, SOFT);
+		} else {
+			about(g, right, y, shown, valley.has("name/" + shown.id()));
+		}
+	}
+
+	/** What is written about one: everything once it has its word, and where and when to look until then. */
+	private static void about(final GuiGraphicsExtractor g, final int x, final int y, final Species species, final boolean known) {
+		ItemStack stack = new ItemStack(WoodlandItems.SPECIES.get(species.id()));
+		int row = heading(g, stack.getHoverName(), x, y) + 2;
+		if (known) {
+			g.pose().pushMatrix();
+			g.pose().translate(x + WIDE / 2 - 24, row);
+			g.pose().scale(3.0F, 3.0F);
+			g.item(stack, 0, 0);
+			g.pose().popMatrix();
+			row += 54;
+		}
+		MutableComponent seasons = Component.empty();
+		for (Season season : Season.values()) {
+			if (species.inSeason(season)) {
+				seasons.append(Component.translatable("season.woodland." + season.name().toLowerCase(Locale.ROOT) + ".short")).append(" ");
+			}
+		}
+		for (Component line : List.of(Component.translatable("place.woodland." + species.zone().getSerializedName()), seasons,
+			Component.translatable(species.rain() ? "hours.woodland.rain" : "hours.woodland." + species.hours()))) {
+			row = write(g, line, x, row, WIDE, SOFT) + 1;
+		}
+		if (known) {
+			write(g, Component.translatable("page.woodland." + species.id()), x, row + 5, WIDE, INK);
+		}
+	}
+
+	@Override
+	boolean click() {
+		this.kept = this.over;
+		return this.over != null;
+	}
+}

@@ -8,29 +8,35 @@ import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 
-/** A way to stay, carved on a large wooden board: a woodcut, its name and what it is like. The board lifts under the pointer. */
+/**
+ * A card for one choice when a valley is made, the same card Mistinn: Exile asks with: a dark panel that lifts and
+ * lights its edge under the pointer, with a name, a smaller word beside it and what it is like.
+ */
 final class ChoiceCard extends AbstractButton {
-	private static final int INK = 0xFF33261A;
-	private static final int INK_SOFT = 0xFF5E4A30;
+	/** The colours of a card: its lit edge, its edge at rest, and its name when lit. */
+	record Palette(int accent, int rest, int title) {
+	}
+
+	/** The gold of Exile's cards. */
+	static final Palette GOLD = new Palette(0xD89A50, 0x6B5B3A, 0xF2CC80);
+	/** The bell's green. */
+	static final Palette VERDIGRIS = new Palette(0x6FBF9F, 0x3A6B5C, 0xB4E8D0);
 
 	private final Component desc;
-	private final Identifier icon;
-	private final int line;
+	private final Component tag;
+	private final Palette palette;
 	private final Runnable press;
 	private float hover;
 	private long last = System.nanoTime();
 
-	/** A board with its name, what it is like, the name of its woodcut and the colour (0xRRGGBB) that lights along its foot. */
-	ChoiceCard(final int x, final int y, final int width, final int height, final Component title, final Component desc, final String icon, final int line,
-		final Runnable press) {
-		super(x, y, width, height, title);
-		this.desc = desc;
-		this.icon = Plaque.tex("icon_" + icon);
-		this.line = line;
+	ChoiceCard(final int x, final int y, final int width, final int height, final String key, final Palette palette, final Runnable press) {
+		super(x, y, width, height, Component.translatable(key));
+		this.desc = Component.translatable(key + ".desc");
+		this.tag = Component.translatable(key + ".tag");
+		this.palette = palette;
 		this.press = press;
 	}
 
@@ -51,24 +57,19 @@ final class ChoiceCard extends AbstractButton {
 		int y = this.getY() - Math.round(3 * h);
 		int w = this.getWidth();
 		int ht = this.getHeight();
-		g.fill(x + 5, y + 7 + Math.round(3 * h), x + w + 5, y + ht + 7 + Math.round(3 * h), 0x70040C0C);
-		g.fill(x, y + ht, x + w, y + ht + 4, 0xFF3A2A1C);
-		Plaque.face(g, x, y, w, ht, 0xFFFFFFFF);
-		g.blit(RenderPipelines.GUI_TEXTURED, this.icon, x + w - 50, y + ht - 50, 0.0F, 0.0F, 40, 40, 40, 40, 40, 40, (int) (0x50 + 0x60 * h) << 24 | 0xFFFFFF);
+		g.fill(x, y, x + w, y + ht, 0xD8101418);
+		int edge = (int) Mth.lerp(h, 0x5A, 0xFF) << 24 | (h > 0.5F ? this.palette.accent() : this.palette.rest());
+		g.outline(x, y, w, ht, edge);
+		g.fill(x, y, x + 3, y + ht, (int) (255 * h) << 24 | this.palette.accent());
 		Font font = Minecraft.getInstance().font;
-		int inset = w < 120 ? 9 : 13;
-		float scale = font.width(this.getMessage()) * 2 <= w - 2 * inset ? 2.0F : 1.0F;
-		g.pose().pushMatrix();
-		g.pose().translate(x + inset, y + 12);
-		g.pose().scale(scale, scale);
-		g.text(font, this.getMessage(), 0, 0, INK, false);
-		g.pose().popMatrix();
-		int lineY = y + 18 + Math.round(9 * scale);
+		int inset = w < 120 ? 7 : 12;
+		g.text(font, this.getMessage(), x + inset, y + 11, h > 0.5F ? 0xFF000000 | this.palette.title() : 0xFFE4DED0, true);
+		g.text(font, this.tag, x + inset, y + 22, 0xFF8E887C, false);
+		int line = y + 39;
 		for (String part : Lines.of(font, this.desc, w - 2 * inset)) {
-			g.text(font, part, x + inset, lineY, INK_SOFT, false);
-			lineY += 11;
+			g.text(font, part, x + inset, line, 0xFFB8B0A0, false);
+			line += 11;
 		}
-		g.fill(x + 5, y + ht - 5, x + 5 + Math.round((w - 10) * h), y + ht - 3, (int) (255 * h) << 24 | this.line);
 	}
 
 	@Override

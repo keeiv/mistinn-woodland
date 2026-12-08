@@ -12,6 +12,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -81,7 +82,7 @@ public final class Rounds {
 	}
 
 	/** Where a guest is, or is on its way to. */
-	public static BlockPos target(final GuestKind kind, final ServerLevel level) {
+	public static BlockPos target(final GuestKind kind, final Level level) {
 		double hour = Almanac.hour(level);
 		if (teaHour(hour)) {
 			return seat(kind);

@@ -84,6 +84,10 @@ public final class Rounds {
 
 	/** Where a guest is, or is on its way to. */
 	public static BlockPos target(final GuestKind kind, final Level level) {
+		BlockPos hidden = Hiding.at(kind);
+		if (hidden != null) {
+			return hidden;
+		}
 		double hour = Almanac.hour(level);
 		if (teaHour(hour)) {
 			return seat(kind);
@@ -100,7 +104,7 @@ public final class Rounds {
 	}
 
 	/** Where a guest spends its day: for the shopkeeper, behind whatever counter there is now. */
-	private static BlockPos home(final GuestKind kind, final Ledger valley) {
+	static BlockPos home(final GuestKind kind, final Ledger valley) {
 		return kind == GuestKind.BURR ? Store.keeper(valley) : kind.place;
 	}
 

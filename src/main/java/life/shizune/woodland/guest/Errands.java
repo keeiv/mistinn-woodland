@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.nature.Naming;
-import life.shizune.woodland.nature.Species;
 import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.net.Show;
 import life.shizune.woodland.registry.Furniture;
@@ -43,6 +42,9 @@ public final class Errands {
 	public static void init() {
 		PayloadTypeRegistry.clientboundPlay().register(Show.TYPE, Show.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(Ask.TYPE, Ask.CODEC);
+		Wishes.init();
+		Footprints.init();
+		Hiding.init();
 		ServerPlayNetworking.registerGlobalReceiver(Ask.TYPE, (ask, context) -> answer(context.player(), ask));
 	}
 
@@ -69,7 +71,7 @@ public final class Errands {
 					Homestead.answer(player, burr, ask);
 				}
 			}
-			case "gift", "want", "work", "shop", "house", "more" -> {
+			case "gift", "want", "other", "hide", "work", "shop", "house", "more" -> {
 				GuestEntity guest = near(player, ask.about());
 				if (guest != null) {
 					guest.listen(player);
@@ -95,7 +97,9 @@ public final class Errands {
 	private static void with(final ServerPlayer player, final GuestEntity guest, final String what) {
 		switch (what) {
 			case "gift" -> gift(player, guest);
-			case "want" -> want(player, guest);
+			case "want" -> Wishes.ask(player, guest);
+			case "other" -> Wishes.other(player, guest);
+			case "hide" -> Hiding.start(player, guest);
 			case "work" -> work(player, guest);
 			case "shop" -> openShop(player);
 			case "house" -> Show.to(player, Show.HOUSE, "", List.of());
@@ -109,6 +113,9 @@ public final class Errands {
 
 	/** Somebody is spoken to. A memory comes first; then two lines a day; after that the guest just hums. */
 	public static void talk(final ServerPlayer player, final GuestEntity guest) {
+		if (Hiding.found(player, guest) || Wishes.deliver(player, guest)) {
+			return;
+		}
 		GuestKind kind = guest.kind();
 		Ledger person = Valley.of(player);
 		int friend = person.count("friend/" + kind.id());
@@ -152,9 +159,10 @@ public final class Errands {
 		say(player, guest, lines);
 	}
 
-	static void say(final ServerPlayer player, final GuestEntity guest, final List<Component> lines) {
+	/** Says something and waits for an answer; what can be answered to this above all stands first. */
+	static void say(final ServerPlayer player, final GuestEntity guest, final List<Component> lines, final String... first) {
 		GuestKind kind = guest.kind();
-		List<String> options = new ArrayList<>();
+		List<String> options = new ArrayList<>(List.of(first));
 		if (Valley.of(player.level()).has(Valley.RUNG)) {
 			if (kind == GuestKind.BURR) {
 				options.add("shop");
@@ -177,7 +185,7 @@ public final class Errands {
 			say(player, guest, List.of(Component.translatable("talk.woodland.gift.enough")));
 			return;
 		}
-		if (held.isEmpty() || held.is(WoodlandItems.REED_ROD) || held.is(WoodlandItems.BELL_HEART)) {
+		if (held.isEmpty() || held.is(WoodlandItems.REED_ROD) || held.is(WoodlandItems.BELL_HEART) || held.is(WoodlandItems.PARCEL) || WoodlandItems.LOST.contains(held.getItem())) {
 			say(player, guest, List.of(Component.translatable("talk.woodland.gift.empty")));
 			return;
 		}
@@ -189,72 +197,6 @@ public final class Errands {
 		befriend(player, kind, favourite ? 4 : cooked ? 3 : 2);
 		guest.hum(0.8F);
 		say(player, guest, List.of(Component.translatable("talk.woodland." + kind.id() + (favourite ? ".gift_loved" : cooked ? ".gift_food" : ".gift"), name)));
-	}
-
-	/** A small wish: told once, kept until it is met, never hurried. Each day may bring a new one. */
-	private static void want(final ServerPlayer player, final GuestEntity guest) {
-		GuestKind kind = guest.kind();
-		Ledger person = Valley.of(player);
-		int today = Almanac.day(player.level()) + 1;
-		String key = "want/" + kind.id();
-		if (person.count(key) == 0) {
-			if (person.count("met/" + kind.id()) == today) {
-				say(player, guest, List.of(Component.translatable("talk.woodland.want.none")));
-				return;
-			}
-			int wish = wish(player, kind);
-			Valley.change(player, l -> l.with(key, wish));
-			say(player, guest, List.of(Component.translatable("talk.woodland.want.ask", number(wish), new ItemStack(wished(wish)).getHoverName())));
-			return;
-		}
-		int wish = person.count(key);
-		Item item = wished(wish);
-		if (player.getInventory().countItem(item) < number(wish)) {
-			say(player, guest, List.of(Component.translatable("talk.woodland.want.wait", number(wish), new ItemStack(item).getHoverName())));
-			return;
-		}
-		take(player, item, number(wish));
-		Valley.change(player, l -> l.with(key, 0).with("met/" + kind.id(), today));
-		befriend(player, kind, 3);
-		int price = Goods.price(item) * number(wish) + 20;
-		Valley.pay(player, price);
-		chink(player);
-		List<Component> lines = new ArrayList<>(List.of(Component.translatable("talk.woodland.want.thanks", price)));
-		if (player.getRandom().nextInt(3) == 0) {
-			ItemStack thanks = new ItemStack(Goods.present(player.getRandom()));
-			lines.add(Component.translatable("talk.woodland.want.present", thanks.getHoverName()));
-			Story.give(player, thanks);
-		}
-		say(player, guest, lines);
-	}
-
-	/** A wish as one number: the place in {@link #wishes()} times eight, and how many. */
-	private static int wish(final ServerPlayer player, final GuestKind kind) {
-		List<Item> all = wishes();
-		List<Integer> could = new ArrayList<>(List.of(0, 1, 2, 3));
-		Ledger valley = Valley.of(player.level());
-		for (int i = WoodlandItems.MATERIALS.size(); i < all.size(); i++) {
-			Species species = ((SpeciesItem) all.get(i)).species();
-			if (valley.has("name/" + species.id()) && species.about(player.level())) {
-				could.add(i);
-			}
-		}
-		int which = could.get(player.getRandom().nextInt(could.size()));
-		return which * 8 + (which < WoodlandItems.MATERIALS.size() ? 3 : 1) + (which < WoodlandItems.MATERIALS.size() ? kind.ordinal() % 3 : 0);
-	}
-
-	private static List<Item> wishes() {
-		List<Item> all = new ArrayList<>(WoodlandItems.MATERIALS);
-		all.addAll(WoodlandItems.SPECIES.values());
-		return all;
-	}
-
-	private static Item wished(final int wish) {
-		return wishes().get(wish / 8);
-	}
-
-	private static int number(final int wish) {
-		return wish % 8;
 	}
 
 	/** Puts whatever somebody carries towards the next thing the valley is building. */

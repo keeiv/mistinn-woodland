@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 public final class TalkScreen extends Screen {
 	private static final int MOST_W = 360;
 	private static final int H = 74;
-	private static final int OPTION_W = 124;
+	private static final int OPTION_W = 150;
 	private static final float LETTERS_A_TICK = 1.6F;
 
 	private final String guest;

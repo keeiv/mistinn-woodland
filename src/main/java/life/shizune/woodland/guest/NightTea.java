@@ -23,7 +23,7 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class NightTea {
 	/** Tales in the language files, four lines each. */
-	private static final int TALES = 12;
+	static final int TALES = 12;
 
 	private NightTea() {
 	}

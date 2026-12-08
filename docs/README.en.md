@@ -279,7 +279,7 @@ The plaques are the buttons. The small words under each name are what the game w
 | **Fireside** | Multiplayer |
 | **Guest book** | The eight guests |
 | **Mind the heat** | Options |
-| **In the basket** | The mod list (only with Mod Menu) |
+| **Basket** | The mod list (only with Mod Menu) |
 | **Head home** | Quits the game |
 
 Each time you start the game one of the guests is in the clearing to say hello. If you would like it to be the same one every time, ask them in the guest book.

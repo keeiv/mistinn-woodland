@@ -69,8 +69,6 @@ public final class WoodlandPhotoTest implements FabricClientGameTest {
 	}
 
 	private void places(final ClientGameTestContext context, final ValleyVisit visit) {
-		visit.stand(0.5, G + 26, 46.5, 180.0F, 28.0F);
-		visit.photo("look_valley");
 		visit.stand(-2.5, G + 2.2, 13.5, 188.0F, 0.0F);
 		visit.photo("look_bell_tree");
 		visit.stand(54.5, G + 5, -22.5, 190.0F, 0.0F);
@@ -96,6 +94,9 @@ public final class WoodlandPhotoTest implements FabricClientGameTest {
 		visit.stand(0.5, G + 2.4, 14.8, 180.0F, 14.0F);
 		visit.photo("look_tea_seat");
 		visit.command("time set 3500");
+		// last, when everything far off has been drawn
+		visit.stand(0.5, G + 26, 46.5, 180.0F, 28.0F);
+		visit.photo("look_valley");
 	}
 
 	private void screens(final ClientGameTestContext context, final ValleyVisit visit, final String language) {

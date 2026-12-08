@@ -1,0 +1,134 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'checkstyle'
+}
+
+// build.ps1 passes -PexternalBuild when the sources sit in a synced folder: build output, test worlds and logs then
+// live under the Gradle user home instead. Elsewhere (and in CI) the usual build/ and run/ folders are used.
+def external = project.hasProperty("externalBuild")
+if (external) {
+	layout.buildDirectory = new File(gradle.gradleUserHomeDir, "woodland-build")
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	runs {
+		client {
+			if (external) {
+				runDir = new File(gradle.gradleUserHomeDir, "woodland-run/client").absolutePath
+			}
+			programArgs "--username", "Guest"
+		}
+		server {
+			if (external) {
+				runDir = new File(gradle.gradleUserHomeDir, "woodland-run/server").absolutePath
+			}
+		}
+	}
+
+	mods {
+		"woodland" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+// Client game tests: a real client plays the valley and saves screenshots (run with: build.ps1 runClientGameTest).
+// Server game tests (runGameTest) start a dedicated server with the mod on it; the test run accepts the EULA for its
+// own folder.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "woodland-test"
+		enableGameTests = true
+		enableClientGameTests = true
+	}
+}
+
+// Chosen tests (-PonlyTest=<ClassName>[,<ClassName>...]): the client game test runs only those classes.
+if (project.hasProperty("onlyTest")) {
+	loom.runs.configureEach {
+		if (name == "clientGameTest") {
+			vmArg "-Dwoodland.only=${project.onlyTest}"
+		}
+	}
+}
+
+// The game tests run hidden and silent (see the test mod's mixins); -Pvisible shows the window, -Ploud keeps the sound.
+for (flag in ["visible", "loud"]) {
+	if (project.hasProperty(flag)) {
+		def property = flag
+		loom.runs.configureEach {
+			if (name == "clientGameTest") {
+				vmArg "-Dwoodland.${property}=true"
+			}
+		}
+	}
+}
+
+dependencies {
+	// To change the versions see the gradle.properties file
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+	// the game falls back to en_us in a language the mod is not written in: en_gb stands in for it
+	from("src/main/resources/assets/woodland/lang/en_gb.json") {
+		into "assets/woodland/lang"
+		rename { "en_us.json" }
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+}
+
+// Code and comment style (config/checkstyle/checkstyle.xml): every rule is an error, and `build` runs it. The name and
+// layout check (config/names/check_names.py) runs with `build` and `check` too, so a local build fails where CI would.
+tasks.register("checkNames", Exec) {
+	group = "verification"
+	description = "Checks names, ids and file layout against config/names/locked.json and .editorconfig."
+	workingDir = projectDir
+	commandLine(System.getProperty("os.name").toLowerCase().contains("windows") ? "python" : "python3", "config/names/check_names.py")
+}
+tasks.named("check") {
+	dependsOn "checkNames"
+}
+
+checkstyle {
+	toolVersion = "10.26.1"
+	configFile = file("config/checkstyle/checkstyle.xml")
+	maxWarnings = 0
+}
+tasks.withType(Checkstyle).configureEach {
+	reports {
+		xml.required = true
+		html.required = false
+	}
+}

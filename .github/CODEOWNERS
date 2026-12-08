@@ -1,0 +1,10 @@
+# Art from outside the team is reviewed by hand (see CONTRIBUTING.md): these paths ask the team
+# for a review whenever a pull request touches them.
+/src/main/resources/assets/woodland/textures/ @keeiv
+/src/main/resources/assets/woodland/models/ @keeiv
+/src/main/resources/assets/woodland/sounds/ @keeiv
+/src/main/resources/assets/woodland/blockstates/ @keeiv
+/src/main/resources/assets/woodland/items/ @keeiv
+/assets/ @keeiv
+/docs/images/ @keeiv
+/.github/ @keeiv

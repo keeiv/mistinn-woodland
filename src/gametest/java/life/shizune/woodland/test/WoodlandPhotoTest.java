@@ -126,7 +126,7 @@ public final class WoodlandPhotoTest implements FabricClientGameTest {
 		context.takeScreenshot(TestScreenshotOptions.of(name).disableCounterPrefix().withDestinationDir(Path.of("photos")));
 	}
 
-	private static void speak(final ClientGameTestContext context, final String language) {
+	static void speak(final ClientGameTestContext context, final String language) {
 		context.runOnClient(mc -> {
 			mc.options.languageCode = language;
 			mc.getLanguageManager().setSelected(language);

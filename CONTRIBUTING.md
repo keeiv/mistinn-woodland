@@ -94,6 +94,7 @@
 | `.\build.ps1 runClientGameTest -PonlyTest=WoodlandSmokeTest` | 開遊戲，走進一座故事模式的新山谷 |
 | `.\build.ps1 runClientGameTest -PonlyTest=WoodlandModesTest` | 兩個模式的差別，還有誰可以打開創造模式 |
 | `.\build.ps1 runClientGameTest -PonlyTest=WoodlandStoryTest` | 把主線從掛上鐘心走到結局 |
+| `.\build.ps1 runClientGameTest -PonlyTest=WoodlandTitleTest` | 主選單：每塊木牌都按得到、訪客簿記得住；也拍下每位林客與三種語言 |
 | `.\build.ps1 runClientGameTest -PonlyTest=WoodlandPhotoTest` | 只拍照：每個畫面、三種語言、每個地方。改到畫面時請親眼看過 |
 
 測試視窗預設隱藏且靜音，加上 `-Pvisible` 或 `-Ploud` 可以看見、聽見。照片存在 `build/run/clientGameTest/photos`。

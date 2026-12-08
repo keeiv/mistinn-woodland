@@ -1,0 +1,41 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "woodland:music.day",
+        "min_delay": 2400,
+        "max_delay": 6000
+      }
+    },
+    "minecraft:visual/fog_color": "#c4d8d2",
+    "minecraft:visual/sky_color": "#a4cacf"
+  },
+  "carvers": [],
+  "downfall": 0.8,
+  "effects": {
+    "foliage_color": "#5f9564",
+    "grass_color": "#78a96e",
+    "water_color": "#4a949c"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:trees_birch",
+      "minecraft:flower_default",
+      "minecraft:patch_grass_forest",
+      "minecraft:patch_sugar_cane",
+      "minecraft:patch_firefly_bush_near_water"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.7
+}

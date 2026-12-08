@@ -1,0 +1,112 @@
+package life.shizune.woodland.guest;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
+import life.shizune.woodland.state.Ledger;
+import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.time.Almanac;
+import net.minecraft.server.level.ServerPlayer;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * What somebody says. Every line carries the conditions it is meant for ({@code data/woodland/talk.json}); of those
+ * that fit the moment the one with the most conditions is said, and between equals the one heard longest ago. A line
+ * does not come back within three days, so nobody says the same thing twice in a row.
+ */
+public final class Talk {
+	private static final int REST_DAYS = 3;
+
+	/** One line: its place in the language files, and when it fits. */
+	public record Line(String id, List<String> when) {
+	}
+
+	private static final Map<GuestKind, List<Line>> LINES = read();
+
+	private Talk() {
+	}
+
+	private static Map<GuestKind, List<Line>> read() {
+		Map<GuestKind, List<Line>> lines = new EnumMap<>(GuestKind.class);
+		try (InputStream in = Objects.requireNonNull(Talk.class.getResourceAsStream("/data/woodland/talk.json"), "talk.json is missing")) {
+			JsonObject all = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+			for (GuestKind kind : GuestKind.values()) {
+				List<Line> own = new ArrayList<>();
+				for (Map.Entry<String, JsonElement> line : all.getAsJsonObject(kind.id()).entrySet()) {
+					String when = line.getValue().getAsString();
+					own.add(new Line(line.getKey(), when.isBlank() ? List.of() : List.of(when.split(" "))));
+				}
+				lines.put(kind, List.copyOf(own));
+			}
+		} catch (IOException e) {
+			throw new UncheckedIOException(e);
+		}
+		return lines;
+	}
+
+	public static List<Line> lines(final GuestKind kind) {
+		return LINES.get(kind);
+	}
+
+	/** The line for this moment, remembered as heard; null when everything that fits was said in the last days. */
+	static @Nullable String pick(final ServerPlayer player, final GuestKind kind) {
+		Ledger person = Valley.of(player);
+		int today = Almanac.day(player.level());
+		Line best = null;
+		int bestHeard = 0;
+		for (Line line : LINES.get(kind)) {
+			// stored a day late, so that zero means never
+			int heard = person.count("heard/" + kind.id() + "." + line.id);
+			boolean rested = heard == 0 || !line.when.contains("once") && today + 1 - heard >= REST_DAYS;
+			if (rested && line.when.stream().allMatch(c -> fits(c, player, kind))
+				&& (best == null || line.when.size() > best.when.size() || line.when.size() == best.when.size() && heard < bestHeard)) {
+				best = line;
+				bestHeard = heard;
+			}
+		}
+		if (best == null) {
+			return null;
+		}
+		String key = kind.id() + "." + best.id;
+		Valley.change(player, l -> l.with("heard/" + key, Math.max(1, today + 1)));
+		return "talk.woodland." + key;
+	}
+
+	/** Whether one condition holds. */
+	static boolean fits(final String condition, final ServerPlayer player, final GuestKind kind) {
+		int colon = condition.indexOf(':');
+		String what = colon < 0 ? condition : condition.substring(0, colon);
+		String value = colon < 0 ? "" : condition.substring(colon + 1);
+		Ledger valley = Valley.of(player.level());
+		double hour = Almanac.hour(player.level());
+		return switch (what) {
+			case "once" -> true;
+			case "hour" -> Almanac.within(value, hour);
+			case "season" -> Almanac.season(player.level()).name().equals(value.toUpperCase(Locale.ROOT));
+			case "rain" -> player.level().isRaining();
+			case "tea" -> Rounds.teaHour(hour);
+			case "known" -> valley.has("name/" + value);
+			case "unknown" -> !valley.has("name/" + value);
+			case "with" -> GuestKind.byId(value).here(valley);
+			case "names" -> valley.many("name/") >= Integer.parseInt(value);
+			case "parts" -> Valley.parts(valley) >= Integer.parseInt(value);
+			case "work" -> valley.has("work/" + value);
+			case "friend" -> Valley.of(player).count("friend/" + kind.id()) >= Integer.parseInt(value);
+			case "home" -> valley.has(Valley.HOME);
+			case "before" -> !valley.has(Valley.HOME);
+			case "silent" -> !valley.has(Valley.RUNG);
+			default -> throw new IllegalArgumentException("talk.json: no such condition as " + condition);
+		};
+	}
+}

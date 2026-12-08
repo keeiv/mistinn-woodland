@@ -1,0 +1,22 @@
+{
+  "dimensions": {
+    "minecraft:overworld": {
+      "type": "woodland:valley",
+      "generator": {
+        "type": "woodland:valley",
+        "biome_source": {
+          "type": "woodland:valley",
+          "biomes": [
+            "woodland:clearing",
+            "woodland:stream",
+            "woodland:meadow",
+            "woodland:pinewood",
+            "woodland:orchard",
+            "woodland:marsh",
+            "woodland:deep_mist"
+          ]
+        }
+      }
+    }
+  }
+}

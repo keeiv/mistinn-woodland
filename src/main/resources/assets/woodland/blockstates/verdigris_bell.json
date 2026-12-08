@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,heart=false": {
+      "model": "woodland:block/verdigris_bell"
+    },
+    "facing=north,heart=true": {
+      "model": "woodland:block/verdigris_bell_heart"
+    },
+    "facing=east,heart=false": {
+      "model": "woodland:block/verdigris_bell",
+      "y": 90
+    },
+    "facing=east,heart=true": {
+      "model": "woodland:block/verdigris_bell_heart",
+      "y": 90
+    },
+    "facing=south,heart=false": {
+      "model": "woodland:block/verdigris_bell",
+      "y": 180
+    },
+    "facing=south,heart=true": {
+      "model": "woodland:block/verdigris_bell_heart",
+      "y": 180
+    },
+    "facing=west,heart=false": {
+      "model": "woodland:block/verdigris_bell",
+      "y": 270
+    },
+    "facing=west,heart=true": {
+      "model": "woodland:block/verdigris_bell_heart",
+      "y": 270
+    }
+  }
+}

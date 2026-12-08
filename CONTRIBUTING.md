@@ -92,6 +92,7 @@
 |---|---|
 | `.\build.ps1 runGameTest` | 開一台專用伺服器，檢查山谷、林客與規則 |
 | `.\build.ps1 runClientGameTest -PonlyTest=WoodlandSmokeTest` | 開遊戲，走進一座故事模式的新山谷 |
+| `.\build.ps1 runClientGameTest -PonlyTest=WoodlandModesTest` | 兩個模式的差別，還有誰可以打開創造模式 |
 | `.\build.ps1 runClientGameTest -PonlyTest=WoodlandStoryTest` | 把主線從掛上鐘心走到結局 |
 | `.\build.ps1 runClientGameTest -PonlyTest=WoodlandPhotoTest` | 只拍照：每個畫面、三種語言、每個地方。改到畫面時請親眼看過 |
 

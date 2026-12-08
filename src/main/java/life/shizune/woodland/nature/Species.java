@@ -20,7 +20,7 @@ import life.shizune.woodland.world.Zone;
 import net.minecraft.world.level.Level;
 
 /**
- * One of the fifty-six things whose words the forest lent away: what it is, where it lives, and when it shows itself.
+ * One of the eighty-four things whose words the forest lent away: what it is, where it lives, and when it shows itself.
  * The list is {@code data/woodland/species.json}, in the order the notebook shows it.
  */
 public record Species(String id, Kind kind, Zone zone, String seasons, String hours, boolean rain, Move move) {

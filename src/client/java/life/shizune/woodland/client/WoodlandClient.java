@@ -36,6 +36,7 @@ public final class WoodlandClient implements ClientModInitializer {
 		KeyMappingHelper.registerKeyMapping(NOTEBOOK);
 		GuestRenderer.layers();
 		EntityRenderers.register(WoodlandEntities.GUEST, GuestRenderer::new);
+		EntityRenderers.register(WoodlandEntities.CALLER, GuestRenderer::new);
 		EntityRenderers.register(WoodlandEntities.WILD, WildRenderer::new);
 		EntityRenderers.register(WoodlandEntities.SHADOW, ShadowRenderer::new);
 		EntityRenderers.register(WoodlandEntities.FLOAT, FloatRenderer::new);
@@ -61,7 +62,7 @@ public final class WoodlandClient implements ClientModInitializer {
 	private static void show(final Minecraft mc, final Show show) {
 		switch (show.what()) {
 			case Show.TALK -> mc.gui.setScreen(new TalkScreen(show.about(), show.lines(), show.options()));
-			case Show.SHOP -> mc.gui.setScreen(ShopScreen.shop(show.options()));
+			case Show.SHOP -> mc.gui.setScreen(ShopScreen.shop(show.about(), show.options()));
 			case Show.BENCH -> mc.gui.setScreen(ShopScreen.make("bench", Goods.RECIPES));
 			case Show.STOVE -> mc.gui.setScreen(ShopScreen.make("stove", Kitchen.DISHES));
 			case Show.HOUSE -> mc.gui.setScreen(new NotebookScreen(NotebookScreen.Tab.HOME));

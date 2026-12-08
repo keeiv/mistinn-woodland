@@ -70,11 +70,9 @@ final class PeoplePage extends Page {
 		} else {
 			goals.add(Component.translatable("goal.woodland.notes", valley.many("note/"), GuestKind.notes()));
 		}
-		for (Work work : Work.values()) {
-			if (!work.built(valley) && GuestKind.RINGLET.here(valley)) {
-				goals.add(Component.translatable("goal.woodland.work", Component.translatable("work.woodland." + work.id())));
-				break;
-			}
+		Work work = Work.next(valley);
+		if (work != null && GuestKind.RINGLET.here(valley)) {
+			goals.add(Component.translatable("goal.woodland.work", Component.translatable("work.woodland." + work.id())));
 		}
 		goals.add(Component.translatable("goal.woodland.tea"));
 		return goals;

@@ -32,6 +32,11 @@ public final class Goods {
 		public boolean known(final Ledger person) {
 			return !this.found || person.has("recipe/" + id(this.result));
 		}
+
+		/** Whether it is made of star shards; only one who passes through knows how. */
+		public boolean ofStars() {
+			return this.needs.containsKey(WoodlandItems.STAR_SHARD);
+		}
 	}
 
 	/** Something in the shop, from the size of shop it needs (see {@link life.shizune.woodland.world.Store}). */
@@ -75,6 +80,10 @@ public final class Goods {
 		new Recipe(Furniture.of("stone_snail").asItem(), 1, Map.of(WoodlandItems.PEBBLE, 8), true),
 		new Recipe(Furniture.of("rain_drum").asItem(), 1, Map.of(WoodlandItems.BRANCH, 4, WoodlandItems.RIVER_CLAY, 2), true),
 		new Recipe(Furniture.of("puddle_mirror").asItem(), 1, Map.of(WoodlandItems.PEBBLE, 4, WoodlandItems.RIVER_CLAY, 2), true),
+		new Recipe(Furniture.of("star_mobile").asItem(), 1, Map.of(WoodlandItems.STAR_SHARD, 3, WoodlandItems.BRANCH, 1), true),
+		new Recipe(Furniture.of("star_lamp").asItem(), 1, Map.of(WoodlandItems.STAR_SHARD, 4, WoodlandItems.RIVER_CLAY, 2), true),
+		new Recipe(Furniture.of("star_globe").asItem(), 1, Map.of(WoodlandItems.STAR_SHARD, 6, WoodlandItems.BRANCH, 2), true),
+		new Recipe(Furniture.of("telescope").asItem(), 1, Map.of(WoodlandItems.STAR_SHARD, 8, WoodlandItems.BRANCH, 4), true),
 		new Recipe(Items.SPRUCE_PLANKS, 8, Map.of(WoodlandItems.BRANCH, 2)),
 		new Recipe(Items.OAK_PLANKS, 8, Map.of(WoodlandItems.BRANCH, 2)),
 		new Recipe(Items.SPRUCE_FENCE, 6, Map.of(WoodlandItems.BRANCH, 1)),
@@ -158,13 +167,13 @@ public final class Goods {
 
 	/** A piece of furniture as a thank-you: something anybody could make. */
 	static Item present(final RandomSource random) {
-		List<Recipe> home = RECIPES.stream().filter(r -> id(r.result).startsWith("woodland:")).toList();
+		List<Recipe> home = RECIPES.stream().filter(r -> id(r.result).startsWith("woodland:") && !r.ofStars()).toList();
 		return home.get(random.nextInt(home.size())).result;
 	}
 
 	/** Something that can be made but that somebody does not know how to yet; nothing when they know it all. */
 	public static @Nullable Recipe unknown(final Ledger person, final RandomSource random) {
-		List<Recipe> left = Stream.concat(RECIPES.stream(), Kitchen.DISHES.stream()).filter(r -> !r.known(person)).toList();
+		List<Recipe> left = Stream.concat(RECIPES.stream(), Kitchen.DISHES.stream()).filter(r -> !r.known(person) && !r.ofStars()).toList();
 		return left.isEmpty() ? null : left.get(random.nextInt(left.size()));
 	}
 

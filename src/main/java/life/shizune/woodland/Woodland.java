@@ -1,11 +1,13 @@
 package life.shizune.woodland;
 
 import life.shizune.woodland.garden.Glimmer;
+import life.shizune.woodland.guest.Callers;
 import life.shizune.woodland.guest.Errands;
 import life.shizune.woodland.guest.Post;
 import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.guest.Story;
 import life.shizune.woodland.nature.Nature;
+import life.shizune.woodland.nature.Stars;
 import life.shizune.woodland.registry.WoodlandBlocks;
 import life.shizune.woodland.registry.WoodlandEntities;
 import life.shizune.woodland.registry.WoodlandItems;
@@ -51,6 +53,8 @@ public final class Woodland implements ModInitializer {
 		Glimmer.init();
 		Post.init();
 		Rounds.init();
+		Callers.init();
+		Stars.init();
 		Story.init();
 	}
 }

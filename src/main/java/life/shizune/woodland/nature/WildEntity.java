@@ -47,7 +47,7 @@ public final class WildEntity extends Entity {
 		this.noPhysics = true;
 	}
 
-	/** One of the fifty-six, at a place it would be. */
+	/** One of the named things, at a place it would be. */
 	public static WildEntity of(final ServerLevel level, final Species species, final ItemStack stack, final Vec3 at) {
 		WildEntity wild = material(level, stack, at);
 		wild.species = species;

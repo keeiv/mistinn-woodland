@@ -12,7 +12,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import life.shizune.woodland.guest.GuestKind;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -30,8 +29,8 @@ final class GuestSpec {
 	private GuestSpec() {
 	}
 
-	static LayerDefinition read(final GuestKind kind) {
-		try (InputStream in = Objects.requireNonNull(GuestSpec.class.getResourceAsStream("/assets/woodland/guests/" + kind.id() + ".json"), kind.id())) {
+	static LayerDefinition read(final String id) {
+		try (InputStream in = Objects.requireNonNull(GuestSpec.class.getResourceAsStream("/assets/woodland/guests/" + id + ".json"), id)) {
 			JsonObject spec = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
 			MeshDefinition mesh = new MeshDefinition();
 			Map<String, PartDefinition> parts = new HashMap<>();

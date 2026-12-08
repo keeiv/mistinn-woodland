@@ -4,10 +4,16 @@ import life.shizune.woodland.state.Valley;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * What changes in a valley after it is made: the two buildings that grow, and what later versions of the mod have added
@@ -25,6 +31,9 @@ public final class Renewal {
 			if (server.getTickCount() % 20 == 0 && valley(server)) {
 				House.SITE.work(server.overworld());
 				Store.SITE.work(server.overworld());
+				if (Valley.of(server).has("work/footbath")) {
+					steam(server.overworld());
+				}
 			}
 		});
 	}
@@ -32,6 +41,21 @@ public final class Renewal {
 	/** Whether the world is a valley at all: the mod may also be on a server whose world is another. */
 	public static boolean valley(final MinecraftServer server) {
 		return server.overworld().getChunkSource().getGenerator() instanceof ValleyGenerator;
+	}
+
+	/** The footbath steams, and whoever stands in it is lighter on their feet for a while. */
+	private static void steam(final ServerLevel level) {
+		Vec3 middle = Works.WARM.getCenter();
+		if (level.getNearestPlayer(middle.x, middle.y, middle.z, 32.0, false) == null) {
+			return;
+		}
+		level.sendParticles(ParticleTypes.CLOUD, middle.x, 66.1, middle.z, 3, 1.6, 0.05, 1.2, 0.004);
+		for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, Works.WARM, ServerPlayer::isInWater)) {
+			if (!player.hasEffect(MobEffects.SPEED)) {
+				player.sendSystemMessage(Component.translatable("message.woodland.footbath"), true);
+			}
+			player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 180, 0, false, false, true));
+		}
 	}
 
 	private static void renew(final MinecraftServer server) {

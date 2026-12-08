@@ -139,7 +139,7 @@ public final class Nature {
 	}
 
 	/** Open ground or water at some distance from somebody, where the bell is heard. */
-	private static @org.jspecify.annotations.Nullable Vec3 spot(final ServerLevel level, final Player player, final double least, final double most) {
+	static @org.jspecify.annotations.Nullable Vec3 spot(final ServerLevel level, final Player player, final double least, final double most) {
 		RandomSource random = level.getRandom();
 		double turn = random.nextDouble() * Mth.TWO_PI;
 		double far = Mth.lerp(random.nextDouble(), least, most);

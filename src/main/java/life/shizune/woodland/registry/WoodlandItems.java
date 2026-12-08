@@ -50,6 +50,12 @@ public final class WoodlandItems {
 	/** 漂流瓶: a bottle with a paper in it. */
 	public static final Item DRIFT_BOTTLE = register("drift_bottle", BottleItem::new, about(new Item.Properties(), "drift_bottle"));
 
+	/** Things people drop about the valley and would like back. */
+	public static final List<Item> LOST = List.of(register("lost_mitten", Item::new, new Item.Properties()), register("lost_key", Item::new, new Item.Properties()),
+		register("lost_whistle", Item::new, new Item.Properties()));
+	/** 包裹: on its way to somebody. */
+	public static final Item PARCEL = register("parcel", Item::new, new Item.Properties());
+
 	/** 澆水壺. */
 	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new, about(new Item.Properties().stacksTo(1), "watering_can"));
 	/** 星屑: falls on clear nights. */

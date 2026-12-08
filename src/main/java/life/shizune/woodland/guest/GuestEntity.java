@@ -55,6 +55,12 @@ public final class GuestEntity extends ValleyFolk {
 		return this.entityData.get(DOZING);
 	}
 
+	/** Is suddenly somewhere else, and keeps still there. */
+	void hide(final BlockPos at) {
+		this.getNavigation().stop();
+		this.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, this.getYRot(), 0.0F);
+	}
+
 	@Override
 	protected void met(final ServerPlayer player) {
 		Errands.talk(player, this);

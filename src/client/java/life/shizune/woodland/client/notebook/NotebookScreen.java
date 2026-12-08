@@ -6,6 +6,7 @@ import life.shizune.woodland.client.WoodlandClient;
 import life.shizune.woodland.registry.WoodlandSounds;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.InputWithModifiers;
@@ -25,7 +26,7 @@ public final class NotebookScreen extends Screen {
 
 	/** What the book keeps. */
 	public enum Tab {
-		WORDS, MAP, HOME, PEOPLE, LETTERS;
+		WORDS, MAP, HOME, PEOPLE, STEPS, LETTERS;
 
 		private Page page() {
 			return switch (this) {
@@ -33,6 +34,7 @@ public final class NotebookScreen extends Screen {
 				case MAP -> new MapPage();
 				case HOME -> new HomePage();
 				case PEOPLE -> new PeoplePage();
+				case STEPS -> new StepsPage();
 				case LETTERS -> new LettersPage();
 			};
 		}
@@ -73,9 +75,11 @@ public final class NotebookScreen extends Screen {
 
 	@Override
 	protected void init() {
-		int wide = Math.min(64, (W - 16) / Tab.values().length);
 		int x = this.left() + 12;
 		for (Tab each : Tab.values()) {
+			// the open one has its name on it, the others only their picture
+			Component name = Component.translatable("screen.woodland." + each.name().toLowerCase(Locale.ROOT));
+			int wide = each == this.tab ? Page.font().width(name) + 36 : 36;
 			this.addRenderableWidget(new TabButton(x, this.top() - TAB_H + 3, wide, each));
 			x += wide;
 		}
@@ -149,6 +153,7 @@ public final class NotebookScreen extends Screen {
 		private TabButton(final int x, final int y, final int width, final Tab of) {
 			super(x, y, width, TAB_H, Component.translatable("screen.woodland." + of.name().toLowerCase(Locale.ROOT)));
 			this.of = of;
+			this.setTooltip(Tooltip.create(this.getMessage()));
 		}
 
 		@Override
@@ -166,8 +171,11 @@ public final class NotebookScreen extends Screen {
 			int rest = this.getWidth() - half;
 			g.blit(RenderPipelines.GUI_TEXTURED, Page.tex("tabs"), x, y, 0.0F, v, half, TAB_H, 64, 60);
 			g.blit(RenderPipelines.GUI_TEXTURED, Page.tex("tabs"), x + half, y, 64.0F - rest, v, rest, TAB_H, 64, 60);
-			int words = Page.font().width(this.getMessage());
-			g.text(Page.font(), this.getMessage(), x + (this.getWidth() - words) / 2, y + 6, open ? Page.INK : 0xFFE8D6AC, false);
+			String name = "tab_" + this.of.name().toLowerCase(Locale.ROOT);
+			g.blit(RenderPipelines.GUI_TEXTURED, Page.tex(open ? name : name + "_closed"), x + 10, y + 2, 0.0F, 0.0F, 16, 16, 16, 16);
+			if (open) {
+				g.text(Page.font(), this.getMessage(), x + 29, y + 6, Page.INK, false);
+			}
 		}
 
 		@Override

@@ -73,6 +73,23 @@ public final class Furniture {
 		charm("rain_drum", SoundType.WOOD, 12, 11, CharmBlock.Charm.DRUM);
 		charm("telescope", SoundType.COPPER, 12, 15, CharmBlock.Charm.STARS);
 		plain("stone_snail", SoundType.STONE, 0, 14, 11);
+		lamp("lamp_post", SoundType.WOOD, 15, 8, 31);
+		lamp("stone_lantern", SoundType.STONE, 13, 12, 16);
+		lamp("pumpkin_lamp", SoundType.WOOD, 12, 12, 11);
+		plain("birdbath", SoundType.STONE, 0, 14, 12);
+		plain("stone_frog", SoundType.STONE, 0, 12, 11);
+		plain("scarecrow", SoundType.GRASS, 0, 8, 30);
+		plain("straw_hive", SoundType.GRASS, 0, 14, 14);
+		plain("log_pile", SoundType.WOOD, 0, 16, 15);
+		plain("planter", SoundType.WOOD, 0, 16, 8);
+		plain("picnic_basket", SoundType.WOOD, 0, 12, 8);
+		plain("picnic_mat", SoundType.WOOL, 0, 16, 1);
+		plain("parasol", SoundType.WOOL, 0, 4, 29);
+		plain("wind_vane", SoundType.WOOD, 0, 6, 16);
+		plain("fish_streamer", SoundType.WOOL, 0, 4, 16);
+		plain("snowman", SoundType.SNOW, 0, 12, 18);
+		plain("fish_bowl", SoundType.GLASS, 0, 10, 14);
+		add("kite", HungBlock::new, SoundType.WOOL);
 		add("display_table", p -> new DisplayBlock(p, 16, 14, 14), SoundType.WOOD);
 		add("glass_case", p -> new DisplayBlock(p, 14, 16, 3), SoundType.GLASS);
 	}

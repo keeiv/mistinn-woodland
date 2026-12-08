@@ -44,7 +44,11 @@ public final class Errands {
 		PayloadTypeRegistry.serverboundPlay().register(Ask.TYPE, Ask.CODEC);
 		Wishes.init();
 		Footprints.init();
+		Evenings.init();
+		Visits.init();
+		Overheard.init();
 		Hiding.init();
+		Music.init();
 		ServerPlayNetworking.registerGlobalReceiver(Ask.TYPE, (ask, context) -> answer(context.player(), ask));
 	}
 
@@ -71,7 +75,14 @@ public final class Errands {
 					Homestead.answer(player, burr, ask);
 				}
 			}
-			case "gift", "want", "other", "hide", "work", "shop", "house", "more" -> {
+			case "note" -> Music.note(player, many - 1);
+			case "brewed" -> {
+				GuestEntity kettle = near(player, "kettle");
+				if (kettle != null) {
+					Brewing.brewed(player, kettle, many - 1);
+				}
+			}
+			case "gift", "want", "other", "hide", "work", "shop", "house", "more", "tune", "tuned", "brew" -> {
 				GuestEntity guest = near(player, ask.about());
 				if (guest != null) {
 					guest.listen(player);
@@ -102,6 +113,9 @@ public final class Errands {
 			case "hide" -> Hiding.start(player, guest);
 			case "work" -> work(player, guest);
 			case "shop" -> openShop(player);
+			case "tune" -> Music.lesson(player);
+			case "tuned" -> Music.learned(player, guest);
+			case "brew" -> Show.to(player, Show.BREW, "", List.of());
 			case "house" -> Show.to(player, Show.HOUSE, "", List.of());
 			default -> talk(player, guest);
 		}
@@ -113,7 +127,7 @@ public final class Errands {
 
 	/** Somebody is spoken to. A memory comes first; then two lines a day; after that the guest just hums. */
 	public static void talk(final ServerPlayer player, final GuestEntity guest) {
-		if (Hiding.found(player, guest) || Wishes.deliver(player, guest)) {
+		if (Hiding.found(player, guest) || Wishes.deliver(player, guest) || Visits.look(player, guest) || evening(player, guest)) {
 			return;
 		}
 		GuestKind kind = guest.kind();
@@ -138,6 +152,20 @@ public final class Errands {
 		}
 		Valley.change(player, l -> l.with(key, today * 4 + talks + 1));
 		say(player, guest, List.of(Component.translatable(line, player.getDisplayName())));
+	}
+
+	/** On one of the valley's own evenings everybody has something to say about it. */
+	private static boolean evening(final ServerPlayer player, final GuestEntity guest) {
+		Evening now = Evening.now(player.level());
+		String key = "evetalk/" + guest.kind().id();
+		int today = Almanac.day(player.level()) + 1;
+		if (now == null || Valley.of(player).count(key) == today) {
+			return false;
+		}
+		Valley.change(player, l -> l.with(key, today));
+		befriend(player, guest.kind(), 1);
+		say(player, guest, List.of(Component.translatable("talk.woodland." + guest.kind().id() + ".eve_" + now.id(), player.getDisplayName())));
+		return true;
 	}
 
 	/** One of the three things it remembers of the old keeper; with the last it finds its note again. */
@@ -170,6 +198,12 @@ public final class Errands {
 			}
 			if (kind == GuestKind.RINGLET && Work.next(Valley.of(player.level())) != null) {
 				options.add("work");
+			}
+			if (kind == GuestKind.PATTER) {
+				options.add("tune");
+			}
+			if (kind == GuestKind.KETTLE) {
+				options.add("brew");
 			}
 			options.add("want");
 			options.add("gift");
@@ -236,6 +270,7 @@ public final class Errands {
 	}
 
 	public static void openShop(final ServerPlayer player) {
+		Goods.want(player.level());
 		Ledger person = Valley.of(player);
 		List<Goods.Ware> wares = Goods.today(person, Almanac.day(player.level()), Store.stage(Valley.of(player.level())));
 		for (Goods.Ware ware : wares) {
@@ -270,6 +305,12 @@ public final class Errands {
 			Valley.pay(player, Goods.price(item) * sold);
 			Store.traded(player.level().getServer(), Goods.price(item) * sold);
 			chink(player);
+			if (item == Goods.wanted(Valley.of(player.level()))) {
+				// the first of them is the one that was wanted
+				Valley.pay(player, Goods.price(item) * (Goods.WANTED - 1));
+				Valley.change(player.level().getServer(), l -> l.with("wanted", 0).with("wantedday", Almanac.day(player.level()) + 1));
+				player.sendSystemMessage(Component.translatable("message.woodland.wanted", new ItemStack(item).getHoverName()), true);
+			}
 		}
 	}
 

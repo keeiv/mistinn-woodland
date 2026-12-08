@@ -15,6 +15,7 @@ import life.shizune.woodland.registry.WoodlandSounds;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.world.FogEdge;
+import life.shizune.woodland.world.Groundcover;
 import life.shizune.woodland.world.Keepsafe;
 import life.shizune.woodland.world.Renewal;
 import life.shizune.woodland.world.ValleyBiomes;
@@ -48,6 +49,7 @@ public final class Woodland implements ModInitializer {
 		Keepsafe.init();
 		FogEdge.init();
 		Renewal.init();
+		Groundcover.init();
 		Nature.init();
 		Errands.init();
 		Glimmer.init();

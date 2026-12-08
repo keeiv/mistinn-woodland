@@ -8,6 +8,8 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.util.Mth;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
 /**
  * The fog as it is seen. Where the bell carries the air is clear for a good way; towards the edge it closes in, and
@@ -21,6 +23,8 @@ public final class Mist {
 	private static final float SILENT = 26.0F;
 	/** How near the ridge the fog begins for somebody in creative or watching. */
 	private static final double RIDGE_NEAR = 24.0;
+
+	private static final Vector3fc NIGHT = new Vector3f(0.075F, 0.105F, 0.18F);
 
 	private static float end = -1.0F;
 
@@ -58,6 +62,8 @@ public final class Mist {
 		if (!valley.has("made")) {
 			return;
 		}
+		// a night here is deep blue, never black
+		fog.color.set(Math.max(fog.color.x, NIGHT.x()), Math.max(fog.color.y, NIGHT.y()), Math.max(fog.color.z, NIGHT.z()), fog.color.w);
 		if (mc.player.isCreative() || mc.player.isSpectator()) {
 			ridge(fog, -FogEdge.beyond(mc.player, camera.position().x, camera.position().z));
 			return;

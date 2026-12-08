@@ -3,18 +3,23 @@ package life.shizune.woodland.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.client.notebook.NotebookScreen;
+import life.shizune.woodland.client.render.BoatRenderer;
 import life.shizune.woodland.client.render.DisplayRenderer;
 import life.shizune.woodland.client.render.FloatRenderer;
 import life.shizune.woodland.client.render.GuestRenderer;
 import life.shizune.woodland.client.render.ShadowRenderer;
 import life.shizune.woodland.client.render.WildRenderer;
+import life.shizune.woodland.client.screen.BrewScreen;
 import life.shizune.woodland.client.screen.ShopScreen;
 import life.shizune.woodland.client.screen.TalkScreen;
+import life.shizune.woodland.client.screen.TuneScreen;
 import life.shizune.woodland.guest.Goods;
 import life.shizune.woodland.guest.Kitchen;
 import life.shizune.woodland.net.Show;
 import life.shizune.woodland.registry.WoodlandEntities;
 import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.time.Season;
+import life.shizune.woodland.time.Turning;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -25,11 +30,14 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import org.jspecify.annotations.Nullable;
 
 /** The client's side of the valley. */
 public final class WoodlandClient implements ClientModInitializer {
 	private static final KeyMapping.Category KEYS = KeyMapping.Category.register(Woodland.id("keys"));
 	public static final KeyMapping NOTEBOOK = new KeyMapping("key.woodland.notebook", InputConstants.KEY_N, KEYS);
+
+	private static @Nullable Season drawn;
 
 	@Override
 	public void onInitializeClient() {
@@ -39,24 +47,41 @@ public final class WoodlandClient implements ClientModInitializer {
 		EntityRenderers.register(WoodlandEntities.CALLER, GuestRenderer::new);
 		EntityRenderers.register(WoodlandEntities.WILD, WildRenderer::new);
 		EntityRenderers.register(WoodlandEntities.SHADOW, ShadowRenderer::new);
+		EntityRenderers.register(WoodlandEntities.BOAT, BoatRenderer::new);
 		EntityRenderers.register(WoodlandEntities.FLOAT, FloatRenderer::new);
 		EntityRenderers.register(WoodlandEntities.SEAT, NoopRenderer::new);
 		BlockEntityRenderers.register(WoodlandEntities.DISPLAY, DisplayRenderer::new);
 		Hud.init();
+		Colours.init();
 		ClientPlayNetworking.registerGlobalReceiver(Show.TYPE, (show, context) -> show(context.client(), show));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> {
 			Hud.clear();
 			Mist.clear();
+			Turning.look(null);
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
 			if (mc.level == null || mc.player == null) {
 				return;
 			}
 			Valley.see(Valley.of(mc.level));
+			season(mc);
+			Umbrellas.tick(mc.player);
 			while (NOTEBOOK.consumeClick()) {
 				mc.gui.setScreen(new NotebookScreen());
 			}
 		});
+	}
+
+	/** The land is drawn anew when the season turns. */
+	private static void season(final Minecraft mc) {
+		Turning.look(mc.level);
+		if (Turning.now() != drawn) {
+			drawn = Turning.now();
+			mc.levelExtractor.allChanged();
+		}
+		if (!mc.isPaused()) {
+			Drift.tick(mc.level, mc.player);
+		}
 	}
 
 	private static void show(final Minecraft mc, final Show show) {
@@ -70,6 +95,9 @@ public final class WoodlandClient implements ClientModInitializer {
 			case Show.WORD -> Hud.word(show.about());
 			case Show.REACH -> Hud.reach(show.about());
 			case Show.FOG -> Hud.turned();
+			case Show.TUNE -> mc.gui.setScreen(new TuneScreen(show.about(), show.options()));
+			case Show.BREW -> mc.gui.setScreen(new BrewScreen());
+			case Show.SPARK -> Sparks.open(mc, show.options());
 			case Show.TALE -> Hud.tell(show);
 			default -> Woodland.LOGGER.warn("The server asked to show {}, which this version does not know", show.what());
 		}

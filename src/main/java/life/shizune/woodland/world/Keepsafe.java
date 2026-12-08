@@ -53,6 +53,10 @@ public final class Keepsafe {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 20 == 0) {
 				server.getPlayerList().getPlayers().forEach(Keepsafe::comfort);
+				// it rains here, but it never thunders
+				if (server.getWeatherData().isThundering()) {
+					server.getWeatherData().setThundering(false);
+				}
 			}
 		});
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, entity) -> mayTake(level, pos, player));

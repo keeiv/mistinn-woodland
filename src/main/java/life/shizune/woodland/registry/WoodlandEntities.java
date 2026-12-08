@@ -11,6 +11,7 @@ import life.shizune.woodland.home.DisplayEntity;
 import life.shizune.woodland.home.SeatEntity;
 import life.shizune.woodland.home.StorageBlock;
 import life.shizune.woodland.home.StorageEntity;
+import life.shizune.woodland.nature.BoatEntity;
 import life.shizune.woodland.nature.FloatEntity;
 import life.shizune.woodland.nature.ShadowEntity;
 import life.shizune.woodland.nature.WildEntity;
@@ -42,6 +43,9 @@ public final class WoodlandEntities {
 	/** A fish, seen from above the water. */
 	public static final EntityType<ShadowEntity> SHADOW = register("shadow",
 		EntityType.Builder.<ShadowEntity>of(ShadowEntity::new, MobCategory.MISC).sized(0.6F, 0.2F).clientTrackingRange(4).updateInterval(2).noSave().fireImmune());
+	/** 水燈: a paper boat with a light in it. */
+	public static final EntityType<BoatEntity> BOAT = register("paper_boat",
+		EntityType.Builder.<BoatEntity>of(BoatEntity::new, MobCategory.MISC).sized(0.6F, 0.5F).clientTrackingRange(5).updateInterval(2).noSave().fireImmune());
 	/** The float on a reed rod's line. */
 	public static final EntityType<FloatEntity> FLOAT = register("float",
 		EntityType.Builder.<FloatEntity>of(FloatEntity::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(2).noSave().noSummon().fireImmune());

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/planter"
+    },
+    "facing=east": {
+      "model": "woodland:block/planter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/planter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/planter",
+      "y": 270
+    }
+  }
+}

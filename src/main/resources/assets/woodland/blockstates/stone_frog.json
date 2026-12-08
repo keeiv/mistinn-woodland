@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/stone_frog"
+    },
+    "facing=east": {
+      "model": "woodland:block/stone_frog",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/stone_frog",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/stone_frog",
+      "y": 270
+    }
+  }
+}

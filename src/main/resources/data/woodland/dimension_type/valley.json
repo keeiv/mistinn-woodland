@@ -30,7 +30,7 @@
         "translate": "block.minecraft.bed.no_sleep"
       }
     },
-    "minecraft:visual/ambient_light_color": "#0a0a0a",
+    "minecraft:visual/ambient_light_color": "#20253a",
     "minecraft:visual/cloud_color": "#ccffffff",
     "minecraft:visual/cloud_height": 150.33,
     "minecraft:visual/fog_color": "#c0d8ff",

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/kite"
+    },
+    "facing=east": {
+      "model": "woodland:block/kite",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/kite",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/kite",
+      "y": 270
+    }
+  }
+}

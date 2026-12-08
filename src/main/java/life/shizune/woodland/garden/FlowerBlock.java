@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -76,7 +77,7 @@ public final class FlowerBlock extends VegetationBlock {
 			BlockState there = level.getBlockState(at);
 			if (there.getBlock() instanceof FlowerBlock other && !at.equals(pos) && other.kind.equals(this.kind) && !there.getValue(BUD)) {
 				beside.add(other.hue);
-			} else if (there.isAir() && this.defaultBlockState().canSurvive(level, at)) {
+			} else if ((there.isAir() || there.is(Blocks.SNOW)) && this.defaultBlockState().canSurvive(level, at)) {
 				free.add(at.immutable());
 			}
 		}

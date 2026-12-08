@@ -6,6 +6,7 @@ import life.shizune.woodland.net.Ask;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
 
@@ -17,6 +18,12 @@ public final class WoodlandModesTest implements FabricClientGameTest {
 		if (TestFilter.skip(getClass())) {
 			return;
 		}
+		String before = context.computeOnClient(mc -> mc.options.languageCode);
+		ValleyVisit.check(said(context, "en_us").equals("A new valley"), "American English falls back on British");
+		ValleyVisit.check(said(context, "de_de").equals("A new valley"), "so does German");
+		ValleyVisit.check(said(context, "zh_cn").equals("新的山谷"), "Simplified Chinese falls back on Traditional");
+		ValleyVisit.check(said(context, "ja_jp").equals("あたらしい谷"), "Japanese is its own");
+		said(context, before);
 		try (ValleyVisit story = new ValleyVisit(context, false)) {
 			ask(context, "creative", "");
 			ValleyVisit.check(story.server(ServerPlayer::gameMode) == GameType.SURVIVAL, "a story world has no creative switch");
@@ -35,6 +42,15 @@ public final class WoodlandModesTest implements FabricClientGameTest {
 			ask(context, "creative", "");
 			ValleyVisit.check(free.server(ServerPlayer::gameMode) == GameType.SPECTATOR, "somebody watching stays so");
 		}
+	}
+
+	/** One of the valley's words, with the game set to a language. */
+	private static String said(final ClientGameTestContext context, final String language) {
+		return context.computeOnClient(mc -> {
+			mc.getLanguageManager().setSelected(language);
+			mc.getLanguageManager().onResourceManagerReload(mc.getResourceManager());
+			return I18n.get("menu.woodland.new");
+		});
 	}
 
 	private static void ask(final ClientGameTestContext context, final String what, final String about) {

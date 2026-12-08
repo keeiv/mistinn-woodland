@@ -353,11 +353,11 @@ public final class Errands {
 	}
 
 	/**
-	 * In a free world anybody at home there may build with everything, and go back again. On a dedicated server, where
-	 * strangers may come in, that takes the right to change game modes. Somebody watching or on an adventure stays so.
+	 * In a free world whoever it belongs to may build with everything, and go back again; so may anybody with the right to
+	 * change game modes, which a host gives friends by allowing commands. Somebody watching or on an adventure stays so.
 	 */
 	private static void creative(final ServerPlayer player) {
-		boolean trusted = !player.level().getServer().isDedicatedServer() || player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+		boolean trusted = player.level().getServer().isSingleplayerOwner(player.nameAndId()) || player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
 		GameType now = player.gameMode();
 		if (trusted && Valley.of(player.level()).has(Valley.FREE) && (now == GameType.SURVIVAL || now == GameType.CREATIVE)) {
 			player.setGameMode(now == GameType.CREATIVE ? GameType.SURVIVAL : GameType.CREATIVE);

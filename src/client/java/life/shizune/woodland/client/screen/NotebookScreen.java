@@ -16,6 +16,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
@@ -46,7 +47,8 @@ public final class NotebookScreen extends Screen {
 		int x = this.left() + W - 12;
 		x = this.tab(x, "screen.woodland.people", () -> this.turn(true));
 		x = this.tab(x, "screen.woodland.words", () -> this.turn(false));
-		if (Valley.of(this.minecraft.level).has(Valley.FREE)) {
+		boolean trusted = this.minecraft.hasSingleplayerServer() || this.minecraft.player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+		if (trusted && Valley.of(this.minecraft.level).has(Valley.FREE)) {
 			this.tab(x, this.minecraft.player.isCreative() ? "screen.woodland.creative.off" : "screen.woodland.creative.on", () -> {
 				ClientPlayNetworking.send(new Ask("creative", "", 1));
 				this.onClose();

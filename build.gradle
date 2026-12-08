@@ -82,10 +82,12 @@ processResources {
 	filesMatching("fabric.mod.json") {
 		expand "version": version
 	}
-	// the game falls back to en_us in a language the mod is not written in: en_gb stands in for it
-	from("src/main/resources/assets/woodland/lang/en_gb.json") {
-		into "assets/woodland/lang"
-		rename { "en_us.json" }
+	// a language the mod is not written in shows the nearest one it is: the game itself falls back to en_us
+	[en_us: "en_gb", zh_cn: "zh_tw", zh_hk: "zh_tw"].each { missing, nearest ->
+		from("src/main/resources/assets/woodland/lang/${nearest}.json") {
+			into "assets/woodland/lang"
+			rename { "${missing}.json" }
+		}
 	}
 }
 

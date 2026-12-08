@@ -12,6 +12,7 @@ import life.shizune.woodland.home.HungBlock;
 import life.shizune.woodland.home.LampBlock;
 import life.shizune.woodland.home.SeatBlock;
 import life.shizune.woodland.home.StorageBlock;
+import life.shizune.woodland.home.StoveBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -32,7 +33,8 @@ public final class Furniture {
 		plain("book_pile", SoundType.WOOL, 0, 12, 9);
 		plain("wind_chime", SoundType.COPPER, 0, 8, 16);
 		plain("leaf_screen", SoundType.GRASS, 0, 16, 16);
-		plain("tea_stove", SoundType.STONE, 10, 14, 14);
+		ALL.put("tea_stove", WoodlandBlocks.register("tea_stove", p -> new StoveBlock(p, 14, 14),
+			BlockBehaviour.Properties.of().strength(0.4F).sound(SoundType.STONE).noOcclusion().lightLevel(s -> 10)));
 		plain("found_shelf", SoundType.WOOD, 0, 16, 16);
 		seat("moss_cushion", SoundType.MOSS, 12, 5, 4);
 		seat("indigo_cushion", SoundType.WOOL, 14, 4, 3);

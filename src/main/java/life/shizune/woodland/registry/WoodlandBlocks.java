@@ -33,6 +33,7 @@ public final class WoodlandBlocks {
 
 	public static void init() {
 		Furniture.init();
+		Plants.init();
 	}
 
 	private static BlockBehaviour.Properties fixed(final SoundType sound) {

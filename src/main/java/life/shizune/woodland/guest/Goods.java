@@ -4,12 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.stream.Stream;
+import life.shizune.woodland.garden.FlowerBlock;
+import life.shizune.woodland.garden.Hue;
+import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.registry.Furniture;
+import life.shizune.woodland.registry.Plants;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import org.jspecify.annotations.Nullable;
@@ -82,8 +88,12 @@ public final class Goods {
 
 	private static final List<Ware> ALWAYS = List.of(
 		new Ware(WoodlandItems.PINE_TEA, 1, 25), new Ware(WoodlandItems.REED_TEA, 1, 25), new Ware(WoodlandItems.PLUM_TEA, 1, 25),
+		new Ware(WoodlandItems.WATERING_CAN, 1, 60), seeds("fist_pumpkin"), seeds("dusk_bean"), seeds("honeyroot"), seeds("mist_rice"),
 		new Ware(Items.LANTERN, 1, 20), new Ware(Items.DIRT, 16, 10));
 	private static final List<Ware> NOW_AND_THEN = List.of(
+		flower(Hue.WHITE, "chimebell"), flower(Hue.RED, "chimebell"), flower(Hue.YELLOW, "chimebell"),
+		flower(Hue.WHITE, "wickflower"), flower(Hue.RED, "wickflower"), flower(Hue.YELLOW, "wickflower"),
+		flower(Hue.WHITE, "mistthistle"), flower(Hue.RED, "mistthistle"), flower(Hue.YELLOW, "mistthistle"),
 		new Ware(WoodlandItems.MIST_TEA, 1, 60), new Ware(Items.WHITE_TULIP, 4, 18), new Ware(Items.PINK_TULIP, 4, 18), new Ware(Items.CORNFLOWER, 4, 18),
 		new Ware(Items.LILY_OF_THE_VALLEY, 4, 24), new Ware(Items.ROSE_BUSH, 2, 24), new Ware(Items.PEONY, 2, 24), new Ware(Items.CHERRY_SAPLING, 1, 60),
 		new Ware(Items.BIRCH_SAPLING, 1, 30), new Ware(Items.AZALEA, 2, 30), new Ware(Items.MOSS_BLOCK, 8, 24), new Ware(Items.FLOWER_POT, 2, 16),
@@ -99,6 +109,28 @@ public final class Goods {
 	private static final int[] NEW_A_DAY = {3, 5, 7, 10};
 
 	private Goods() {
+	}
+
+	private static Ware seeds(final String crop) {
+		return new Ware(Plants.vegetable(crop).asItem(), 2, 12);
+	}
+
+	private static Ware flower(final Hue hue, final String kind) {
+		return new Ware(Plants.flower(hue, kind).asItem(), 2, 14);
+	}
+
+	/** What the shop pays for something; nothing for what it has no use for. */
+	public static int price(final Item item) {
+		if (item instanceof SpeciesItem species) {
+			return species.species().price();
+		}
+		if (item instanceof BlockItem block && block.getBlock() instanceof FlowerBlock flower) {
+			return flower.hue().price;
+		}
+		if (WoodlandItems.DISHES.containsValue(item)) {
+			return item == WoodlandItems.DISHES.get("picnic_box") ? 80 : 28;
+		}
+		return WoodlandItems.MATERIALS.contains(item) ? 4 : WoodlandItems.CROPS.containsValue(item) ? 8 : item == WoodlandItems.STAR_SHARD ? 15 : 0;
 	}
 
 	/**
@@ -132,7 +164,7 @@ public final class Goods {
 
 	/** Something that can be made but that somebody does not know how to yet; nothing when they know it all. */
 	public static @Nullable Recipe unknown(final Ledger person, final RandomSource random) {
-		List<Recipe> left = RECIPES.stream().filter(r -> !r.known(person)).toList();
+		List<Recipe> left = Stream.concat(RECIPES.stream(), Kitchen.DISHES.stream()).filter(r -> !r.known(person)).toList();
 		return left.isEmpty() ? null : left.get(random.nextInt(left.size()));
 	}
 

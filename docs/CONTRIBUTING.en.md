@@ -94,6 +94,7 @@ Code follows the **[Mistinn Code Style](CODE_STYLE.en.md)** shared by all Mistin
 | `.\build.ps1 runClientGameTest -PonlyTest=WoodlandSmokeTest` | Starts the game and walks into a new story valley |
 | `.\build.ps1 runClientGameTest -PonlyTest=WoodlandModesTest` | What sets the two modes apart, and who may switch creative on |
 | `.\build.ps1 runClientGameTest -PonlyTest=WoodlandStoryTest` | Plays the story from hanging the heart to the end |
+| `.\build.ps1 runClientGameTest -PonlyTest=WoodlandTitleTest` | The main menu: every plaque can be pressed and the guest book remembers; also photographs each guest and all three languages |
 | `.\build.ps1 runClientGameTest -PonlyTest=WoodlandPhotoTest` | Only takes pictures: every screen, three languages, every place. Look at them when you change anything visible |
 
 The test window is hidden and silent unless you add `-Pvisible` or `-Ploud`. Pictures are saved in `build/run/clientGameTest/photos`.

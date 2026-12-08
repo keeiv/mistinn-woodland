@@ -1,0 +1,178 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "t": "woodland:block/scarecrow_top",
+    "b": "woodland:block/scarecrow_bottom",
+    "s": "woodland:block/straw_hive",
+    "w": "woodland:block/post_bark",
+    "particle": "woodland:block/scarecrow_top"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        16,
+        7.9
+      ],
+      "to": [
+        16,
+        32,
+        7.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        16,
+        8.1
+      ],
+      "to": [
+        16,
+        32,
+        8.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#t",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        7.9
+      ],
+      "to": [
+        16,
+        16,
+        7.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        8.1
+      ],
+      "to": [
+        16,
+        16,
+        8.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        20,
+        6
+      ],
+      "to": [
+        10.5,
+        25,
+        10
+      ],
+      "faces": {
+        "east": {
+          "texture": "#s",
+          "uv": [
+            2,
+            4,
+            6,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            2,
+            4,
+            6,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#s",
+          "uv": [
+            2,
+            4,
+            7,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        7,
+        6.5
+      ],
+      "to": [
+        10.5,
+        16,
+        9.5
+      ],
+      "faces": {
+        "east": {
+          "texture": "#b",
+          "uv": [
+            6,
+            0,
+            9,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#b",
+          "uv": [
+            6,
+            0,
+            9,
+            9
+          ]
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

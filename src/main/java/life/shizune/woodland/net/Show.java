@@ -32,6 +32,12 @@ public record Show(String what, String about, List<Component> lines, List<String
 	public static final String REACH = "reach";
 	/** The fog has turned somebody round. */
 	public static final String FOG = "fog";
+	/** Music: about is the song or the flute, the option is the notes to give back. */
+	public static final String TUNE = "tune";
+	/** The tea maker puts the kettle on. */
+	public static final String BREW = "brew";
+	/** A spark opens in the air: the options are where, and which picture. */
+	public static final String SPARK = "spark";
 	/** Lines told over the world, one after another. */
 	public static final String TALE = "tale";
 

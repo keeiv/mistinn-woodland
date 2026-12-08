@@ -19,7 +19,15 @@
     "feather": "known:blank_feather",
     "half": "names:20",
     "friend": "friend:8",
-    "home": "home"
+    "home": "home",
+    "caller": "caller",
+    "hat": "hat",
+    "house": "once house:3",
+    "footbath": "once work:footbath",
+    "many": "names:60",
+    "snow": "season:winter",
+    "autumn": "season:autumn",
+    "snow_2": "snow"
   },
   "burr": {
     "first": "once",
@@ -40,7 +48,14 @@
     "whorl": "with:whorl names:3",
     "lamps": "work:lamps",
     "friend": "friend:8",
-    "home": "home"
+    "home": "home",
+    "caller": "caller",
+    "hat": "hat",
+    "owed": "owed",
+    "shop": "once shop:2",
+    "bridge": "work:gate",
+    "spring": "season:spring",
+    "winter": "season:winter"
   },
   "ringlet": {
     "first": "once",
@@ -61,7 +76,14 @@
     "bridge": "work:bridge",
     "bower": "work:bower",
     "friend": "friend:8",
-    "home": "home"
+    "home": "home",
+    "caller": "caller",
+    "hat": "hat",
+    "house": "once house:1",
+    "lookout": "once work:lookout",
+    "windmill": "once work:windmill",
+    "summer": "season:summer",
+    "winter": "season:winter"
   },
   "longreed": {
     "first": "once",
@@ -83,7 +105,13 @@
     "bridge": "work:bridge",
     "patter": "with:patter",
     "friend": "friend:8",
-    "home": "home"
+    "home": "home",
+    "caller": "caller",
+    "hat": "hat",
+    "pier": "once work:pier",
+    "house": "house:1",
+    "summer": "season:summer",
+    "winter_2": "season:winter"
   },
   "frond": {
     "first": "once",
@@ -104,7 +132,14 @@
     "moss": "known:star_moss",
     "kettle": "with:kettle",
     "friend": "friend:8",
-    "home": "home"
+    "home": "home",
+    "caller": "caller",
+    "hat": "hat",
+    "greenhouse": "once work:greenhouse",
+    "well": "once work:well",
+    "house": "once house:4",
+    "spring_2": "season:spring",
+    "autumn_2": "season:autumn"
   },
   "kettle": {
     "first": "once",
@@ -124,7 +159,15 @@
     "sunseed": "known:sunseed",
     "frond": "with:frond",
     "friend": "friend:8",
-    "home": "home"
+    "home": "home",
+    "caller": "caller",
+    "hat": "hat",
+    "footbath": "once work:footbath",
+    "evenings": "once names:6",
+    "house": "once house:2",
+    "summer": "season:summer",
+    "winter_2": "season:winter",
+    "snow": "snow"
   },
   "nightpost": {
     "first": "once",
@@ -145,7 +188,14 @@
     "burr": "with:burr",
     "lamps": "work:lamps",
     "friend": "friend:8",
-    "home": "home"
+    "home": "home",
+    "caller": "caller",
+    "hat": "hat",
+    "lamps_2": "once work:lamps",
+    "windmill": "once work:windmill",
+    "house": "house:5",
+    "summer": "season:summer",
+    "autumn_2": "season:autumn"
   },
   "patter": {
     "first": "once",
@@ -165,7 +215,15 @@
     "cicada": "known:handbell_cicada",
     "longreed": "with:longreed names:26",
     "friend": "friend:8",
-    "home": "home"
+    "home": "home",
+    "caller": "caller",
+    "hat": "hat",
+    "pier": "once work:pier",
+    "well": "once work:well",
+    "house": "once house:2",
+    "spring": "season:spring",
+    "winter": "season:winter",
+    "snow": "snow"
   },
   "harmony": {
     "first": "once",
@@ -179,6 +237,15 @@
     "morning": "hour:day",
     "rain": "rain",
     "tea": "tea",
-    "winter": "season:winter"
+    "winter": "season:winter",
+    "caller": "caller",
+    "hat": "hat",
+    "house": "house:1",
+    "bower": "once work:bower",
+    "spring": "season:spring",
+    "summer": "season:summer",
+    "autumn": "season:autumn",
+    "winter_2": "season:winter",
+    "snow": "snow"
   }
 }

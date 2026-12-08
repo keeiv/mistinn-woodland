@@ -7,7 +7,10 @@ import java.util.Map;
 import java.util.function.Function;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.garden.WateringCanItem;
+import life.shizune.woodland.guest.Evening;
 import life.shizune.woodland.item.BottleItem;
+import life.shizune.woodland.item.EveningItem;
+import life.shizune.woodland.item.FluteItem;
 import life.shizune.woodland.item.ReedRodItem;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.nature.Species;
@@ -56,6 +59,15 @@ public final class WoodlandItems {
 	/** 包裹: on its way to somebody. */
 	public static final Item PARCEL = register("parcel", Item::new, new Item.Properties());
 
+	/** What the bell is rung with for an evening of its own, by their ids. */
+	public static final Map<String, Item> EVENINGS = evenings();
+	/** 照片: from one of those evenings. */
+	public static final Item PHOTOGRAPH = register("photograph", Item::new, new Item.Properties().stacksTo(1));
+
+	/** 蘆笛. */
+	public static final Item FLUTE = register("flute", FluteItem::new, about(new Item.Properties().stacksTo(1), "flute"));
+	/** Small things to be proud of, by their ids. */
+	public static final Map<String, Item> MEDALS = each(List.of("medal_drum", "medal_tea"), id -> about(new Item.Properties().stacksTo(1), id));
 	/** 澆水壺. */
 	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new, about(new Item.Properties().stacksTo(1), "watering_can"));
 	/** 星屑: falls on clear nights. */
@@ -68,6 +80,10 @@ public final class WoodlandItems {
 	/** Things for the head, by their ids. */
 	public static final Map<String, Item> HATS = each(List.of("straw_hat", "lily_hat", "knitted_cap", "flower_crown", "acorn_cap", "mushroom_hat", "ticket_cap", "night_cap"),
 		id -> new Item.Properties().stacksTo(1).equippable(EquipmentSlot.HEAD));
+
+	/** Umbrellas, by their ids. */
+	public static final Map<String, Item> UMBRELLAS = each(List.of("umbrella_leaf", "umbrella_indigo", "umbrella_rust", "umbrella_petal", "umbrella_star"),
+		id -> about(new Item.Properties().stacksTo(1), "umbrella"));
 
 	/** Everything that has a word of its own, by its id. */
 	public static final Map<String, Item> SPECIES = species();
@@ -99,6 +115,9 @@ public final class WoodlandItems {
 		output.accept(WoodlandBlocks.WORKBENCH);
 		Furniture.all().forEach(output::accept);
 		HATS.values().forEach(output::accept);
+		UMBRELLAS.values().forEach(output::accept);
+		output.accept(FLUTE);
+		MEDALS.values().forEach(output::accept);
 		output.accept(WATERING_CAN);
 		Plants.flowers().forEach(output::accept);
 		for (String crop : Plants.CROPS) {
@@ -108,6 +127,7 @@ public final class WoodlandItems {
 		DISHES.values().forEach(output::accept);
 		MATERIALS.forEach(output::accept);
 		output.accept(STAR_SHARD);
+		EVENINGS.values().forEach(output::accept);
 		TEAS.forEach(output::accept);
 		output.accept(DRIFT_BOTTLE);
 	}
@@ -121,6 +141,14 @@ public final class WoodlandItems {
 		Map<String, Item> all = new LinkedHashMap<>();
 		for (String id : ids) {
 			all.put(id, register(id, Item::new, properties.apply(id)));
+		}
+		return Collections.unmodifiableMap(all);
+	}
+
+	private static Map<String, Item> evenings() {
+		Map<String, Item> all = new LinkedHashMap<>();
+		for (Evening evening : Evening.values()) {
+			all.put(evening.item, register(evening.item, p -> new EveningItem(p, evening), about(new Item.Properties(), evening.item)));
 		}
 		return Collections.unmodifiableMap(all);
 	}

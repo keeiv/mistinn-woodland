@@ -127,7 +127,8 @@ public final class ShopScreen extends Screen {
 	}
 
 	private int price(final Item item) {
-		return this.caller == null ? Goods.price(item) : this.caller.price(item);
+		int times = this.caller == null && item == Goods.wanted(Valley.of(this.minecraft.level)) ? Goods.WANTED : 1;
+		return this.caller == null ? Goods.price(item) * times : this.caller.price(item);
 	}
 
 	private void ask(final String what, final String about, final int times) {
@@ -167,6 +168,11 @@ public final class ShopScreen extends Screen {
 		g.text(this.font, this.title, x + 12, y + 12, Panel.AMBER, false);
 		Component pouch = Component.translatable("hud.woodland.chestnuts", Valley.of(this.minecraft.player).count(Valley.CHESTNUTS));
 		g.text(this.font, pouch, x + this.panelWidth() - 12 - this.font.width(pouch), y + 12, Panel.TEXT, false);
+		Item wanted = this.bench || this.caller != null ? null : Goods.wanted(Valley.of(this.minecraft.level));
+		if (wanted != null) {
+			Component words = Component.translatable("screen.woodland.wanted", new ItemStack(wanted).getHoverName(), Goods.WANTED);
+			g.text(this.font, words, x + this.panelWidth() / 2 - this.font.width(words) / 2, y + 12, Panel.SOFT, false);
+		}
 		g.text(this.font, Component.translatable("screen.woodland.shift"), x + 12, y + H - 12, Panel.DIM, false);
 		if (this.caller != null) {
 			Component after = Component.translatable("screen.woodland.after." + this.caller.id());

@@ -30,6 +30,9 @@ public final class NightTea {
 
 	/** The bell is rung on an ordinary day. */
 	static void ring(final ServerPlayer keeper) {
+		if (Evenings.begin(keeper)) {
+			return;
+		}
 		ServerLevel level = keeper.level();
 		MinecraftServer server = level.getServer();
 		Ledger valley = Valley.of(server);

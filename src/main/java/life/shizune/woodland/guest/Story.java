@@ -143,7 +143,7 @@ public final class Story {
 		level.sendParticles(ParticleTypes.END_ROD, Places.BELL.getX() + 0.5, Places.BELL.getY() + 0.4, Places.BELL.getZ() + 0.5, 20, 0.4, 0.4, 0.4, 0.05);
 	}
 
-	static void give(final ServerPlayer player, final ItemStack stack) {
+	public static void give(final ServerPlayer player, final ItemStack stack) {
 		if (!player.getInventory().add(stack)) {
 			player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
 		}

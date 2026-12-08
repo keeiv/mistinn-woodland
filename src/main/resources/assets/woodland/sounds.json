@@ -75,5 +75,11 @@
       "woodland:rain_drum"
     ],
     "subtitle": "subtitles.woodland.block.rain_drum"
+  },
+  "flute": {
+    "sounds": [
+      "woodland:flute"
+    ],
+    "subtitle": "subtitles.woodland.flute"
   }
 }

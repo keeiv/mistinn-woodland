@@ -9,6 +9,7 @@ import java.util.function.Predicate;
 import life.shizune.woodland.garden.FlowerBlock;
 import life.shizune.woodland.garden.Hue;
 import life.shizune.woodland.nature.Species;
+import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
@@ -78,6 +79,10 @@ public final class Footprints {
 		counted(all, "errand", "errands", 1, 10, 50);
 		valley(all, "tale1", l -> l.count("tales") >= 1);
 		valley(all, "tale12", l -> l.count("tales") >= NightTea.TALES);
+		for (Evening evening : Evening.values()) {
+			all.add(new Step("evening/" + evening.id(), "evening.woodland." + evening.id(), (l, p) -> Valley.of(p).has("evening/" + evening.id())));
+		}
+		person(all, "visit", p -> Valley.of(p).count("visits") >= 1);
 		person(all, "stones", p -> Valley.of(p).many("stone/") >= STONES);
 		person(all, "caller1", p -> Valley.of(p).many("caller/") >= 1);
 		person(all, "caller4", p -> Valley.of(p).many("caller/") >= Caller.values().length);
@@ -90,6 +95,12 @@ public final class Footprints {
 			String name = season.name().toLowerCase(Locale.ROOT);
 			all.add(new Step("season/" + name, "season.woodland." + name, (l, p) -> Almanac.season(p.level()) == season));
 		}
+		counted(all, "songs", "songs", 1);
+		person(all, "song6", p -> Song.next(Valley.of(p)) == null);
+		person(all, "cup1", p -> Valley.of(p).many("cup/") >= 1);
+		person(all, "cup9", p -> Valley.of(p).many("cup/") >= GuestKind.values().length);
+		counted(all, "snowball", "snowballs", 1);
+		person(all, "snowman", p -> p.getInventory().contains(s -> s.is(Furniture.of("snowman").asItem())));
 		person(all, "star", p -> p.getInventory().countItem(WoodlandItems.STAR_SHARD) > 0);
 		person(all, "night", p -> p.getInventory().contains(s -> s.getItem() instanceof BlockItem block && block.getBlock() instanceof FlowerBlock flower && flower.hue() == Hue.NIGHT));
 		person(all, "hat", p -> WoodlandItems.HATS.containsValue(p.getItemBySlot(EquipmentSlot.HEAD).getItem()));

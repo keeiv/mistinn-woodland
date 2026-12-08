@@ -99,10 +99,22 @@
       ],
       "faces": {
         "up": {
-          "texture": "#w"
+          "texture": "#w",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#w"
+          "texture": "#w",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "north": {
           "texture": "#w",

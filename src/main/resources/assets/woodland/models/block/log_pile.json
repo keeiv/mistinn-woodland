@@ -1,0 +1,131 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "e": "woodland:block/log_end",
+    "b": "woodland:block/log_bark",
+    "particle": "woodland:block/log_end"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        1
+      ],
+      "to": [
+        16,
+        9,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#e",
+          "uv": [
+            0,
+            7,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#e",
+          "uv": [
+            0,
+            7,
+            16,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#b",
+          "uv": [
+            1,
+            7,
+            15,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#b",
+          "uv": [
+            1,
+            7,
+            15,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#b",
+          "uv": [
+            0,
+            1,
+            16,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#b"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        9,
+        1
+      ],
+      "to": [
+        13,
+        15,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#e",
+          "uv": [
+            3,
+            0,
+            13,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#e",
+          "uv": [
+            3,
+            0,
+            13,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#b",
+          "uv": [
+            1,
+            0,
+            15,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#b",
+          "uv": [
+            1,
+            0,
+            15,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#b",
+          "uv": [
+            3,
+            1,
+            13,
+            15
+          ]
+        }
+      }
+    }
+  ]
+}

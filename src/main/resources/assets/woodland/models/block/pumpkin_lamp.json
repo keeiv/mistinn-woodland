@@ -1,0 +1,148 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "s": "woodland:block/pumpkin_lamp",
+    "t": "woodland:block/pumpkin_lamp_top",
+    "w": "woodland:block/post_bark",
+    "particle": "woodland:block/pumpkin_lamp"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        10,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        10,
+        7
+      ],
+      "to": [
+        9,
+        12.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#w",
+          "uv": [
+            7,
+            0,
+            9,
+            2.5
+          ]
+        },
+        "south": {
+          "texture": "#w",
+          "uv": [
+            7,
+            0,
+            9,
+            2.5
+          ]
+        },
+        "east": {
+          "texture": "#w",
+          "uv": [
+            7,
+            0,
+            9,
+            2.5
+          ]
+        },
+        "west": {
+          "texture": "#w",
+          "uv": [
+            7,
+            0,
+            9,
+            2.5
+          ]
+        },
+        "up": {
+          "texture": "#w",
+          "uv": [
+            7,
+            0,
+            9,
+            2.5
+          ]
+        },
+        "down": {
+          "texture": "#w",
+          "uv": [
+            7,
+            0,
+            9,
+            2.5
+          ]
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

@@ -15,6 +15,8 @@ public final class WoodlandSounds {
 	public static final SoundEvent WORD = register("word.returns");
 	/** One note of the keeper's tune, hummed; its pitch is the guest's own. */
 	public static final SoundEvent HUM = register("guest.hum");
+	/** One note of a reed flute. */
+	public static final SoundEvent FLUTE = register("flute");
 	public static final SoundEvent PAGE = register("page.turn");
 	public static final SoundEvent CHESTNUT = register("chestnut.count");
 	/** The keeper's tune out of a small box. */

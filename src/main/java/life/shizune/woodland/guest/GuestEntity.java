@@ -75,6 +75,8 @@ public final class GuestEntity extends ValleyFolk {
 			this.entityData.set(DOZING, Rounds.dozing(this.kind(), Almanac.hour(level)));
 			if (Rounds.teaHour(Almanac.hour(level))) {
 				this.getLookControl().setLookAt(Vec3.atCenterOf(Places.FIRE));
+			} else if (!this.dozing() && Hiding.at(this.kind()) == null) {
+				Pastime.at(level, this);
 			}
 			return;
 		}

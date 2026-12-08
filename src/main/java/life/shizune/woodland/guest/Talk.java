@@ -14,10 +14,15 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
+import life.shizune.woodland.time.Season;
+import life.shizune.woodland.world.House;
+import life.shizune.woodland.world.Store;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -94,7 +99,8 @@ public final class Talk {
 			case "once" -> true;
 			case "hour" -> Almanac.within(value, hour);
 			case "season" -> Almanac.season(player.level()).name().equals(value.toUpperCase(Locale.ROOT));
-			case "rain" -> player.level().isRaining();
+			case "rain" -> player.level().isRaining() && Almanac.season(player.level()) != Season.WINTER;
+			case "snow" -> player.level().isRaining() && Almanac.season(player.level()) == Season.WINTER;
 			case "tea" -> Rounds.teaHour(hour);
 			case "known" -> valley.has("name/" + value);
 			case "unknown" -> !valley.has("name/" + value);
@@ -103,6 +109,11 @@ public final class Talk {
 			case "parts" -> Valley.parts(valley) >= Integer.parseInt(value);
 			case "work" -> valley.has("work/" + value);
 			case "friend" -> Valley.of(player).count("friend/" + kind.id()) >= Integer.parseInt(value);
+			case "caller" -> Caller.here(valley) != null;
+			case "hat" -> WoodlandItems.HATS.containsValue(player.getItemBySlot(EquipmentSlot.HEAD).getItem());
+			case "house" -> House.stage(valley.count(House.SITE.built())) >= Integer.parseInt(value);
+			case "shop" -> Store.stage(valley) >= Integer.parseInt(value);
+			case "owed" -> valley.count(Homestead.OWED) > 0;
 			case "home" -> valley.has(Valley.HOME);
 			case "before" -> !valley.has(Valley.HOME);
 			case "silent" -> !valley.has(Valley.RUNG);

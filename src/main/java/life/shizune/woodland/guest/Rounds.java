@@ -89,18 +89,25 @@ public final class Rounds {
 			return hidden;
 		}
 		double hour = Almanac.hour(level);
-		if (teaHour(hour)) {
+		if (teaHour(hour) || Evening.now(level) != null) {
 			return seat(kind);
 		}
-		// around noon everybody drops in on somebody, a different somebody each day
+		// around noon every other one drops in on somebody who has stayed in, a different somebody each day
+		if (Visits.today(level) == kind) {
+			return Places.COTTAGE;
+		}
 		Ledger valley = Valley.of(level);
-		if (hour >= 11.5 && hour < 14.0 && kind != GuestKind.NIGHTPOST && kind != GuestKind.WHORL) {
+		if (hour >= 11.5 && hour < 14.0 && !staysIn(kind, level)) {
 			GuestKind host = GuestKind.values()[Math.floorMod(Almanac.day(level) * 3 + kind.ordinal() * 5, GuestKind.values().length)];
-			if (host != kind && host.here(valley)) {
+			if (staysIn(host, level) && host.here(valley) && Visits.today(level) != host) {
 				return home(host, valley).offset(kind.ordinal() % 2 == 0 ? 1 : -1, 0, host == GuestKind.BURR ? -2 : 1);
 			}
 		}
 		return home(kind, valley);
+	}
+
+	private static boolean staysIn(final GuestKind kind, final Level level) {
+		return kind == GuestKind.WHORL || kind == GuestKind.NIGHTPOST || Math.floorMod(Almanac.day(level) + kind.ordinal(), 2) == 0;
 	}
 
 	/** Where a guest spends its day: for the shopkeeper, behind whatever counter there is now. */

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/picture_moth"
+    "model": "woodland:item/picture_moth"
   }
 }

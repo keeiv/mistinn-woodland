@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.item.BottleItem;
 import life.shizune.woodland.item.ReedRodItem;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.nature.Species;
@@ -42,6 +43,9 @@ public final class WoodlandItems {
 	/** The teas that can be carried to the fire. */
 	public static final List<Item> TEAS = List.of(PINE_TEA, PLUM_TEA, REED_TEA, MIST_TEA);
 
+	/** 漂流瓶: a bottle with a paper in it. */
+	public static final Item DRIFT_BOTTLE = register("drift_bottle", BottleItem::new, new Item.Properties());
+
 	/** The fifty-six, by their ids. */
 	public static final Map<String, Item> SPECIES = species();
 
@@ -53,6 +57,8 @@ public final class WoodlandItems {
 		block(WoodlandBlocks.VERDIGRIS_BELL);
 		block(WoodlandBlocks.NAME_DESK);
 		block(WoodlandBlocks.WORKBENCH);
+		block(WoodlandBlocks.BOUNDARY_STONE);
+		block(WoodlandBlocks.MAILBOX);
 		Furniture.all().forEach(WoodlandItems::block);
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Woodland.id("main"), FabricCreativeModeTab.builder()
 			.title(Component.translatable("itemGroup.woodland"))
@@ -67,6 +73,7 @@ public final class WoodlandItems {
 		Furniture.all().forEach(output::accept);
 		MATERIALS.forEach(output::accept);
 		TEAS.forEach(output::accept);
+		output.accept(DRIFT_BOTTLE);
 	}
 
 	private static Map<String, Item> species() {

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/rug_rain"
+    "model": "woodland:item/rug_rain"
   }
 }

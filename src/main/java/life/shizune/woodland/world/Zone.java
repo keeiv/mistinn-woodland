@@ -18,6 +18,10 @@ public enum Zone implements StringRepresentable {
 
 	public static final Codec<Zone> CODEC = StringRepresentable.fromEnum(Zone::values);
 
+	/** The middle of the whole valley. */
+	static final double CENTRE_X = 16.0;
+	static final double CENTRE_Z = 1.0;
+
 	public final int x;
 	public final int z;
 	public final int radius;

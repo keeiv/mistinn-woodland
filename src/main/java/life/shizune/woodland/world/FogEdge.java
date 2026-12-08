@@ -28,8 +28,6 @@ public final class FogEdge {
 	/** How far into the fog a person gets before it turns them round. */
 	private static final double DEPTH = 5.0;
 	/** The game's own border, well behind the ridge: for boats with nobody in them, and whatever else gets loose. */
-	private static final double BORDER_X = 16.0;
-	private static final double BORDER_Z = 1.0;
 	private static final double BORDER_SIZE = 306.0;
 
 	/** The last place each person stood where they may be. */
@@ -54,7 +52,7 @@ public final class FogEdge {
 			return;
 		}
 		WorldBorder border = server.overworld().getWorldBorder();
-		border.setCenter(BORDER_X, BORDER_Z);
+		border.setCenter(Zone.CENTRE_X, Zone.CENTRE_Z);
 		border.setSize(BORDER_SIZE);
 		border.setWarningBlocks(0);
 		border.setWarningTime(0);

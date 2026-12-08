@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/rug_rings"
+    "model": "woodland:item/rug_rings"
   }
 }

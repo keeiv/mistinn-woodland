@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/reed_mat"
+    "model": "woodland:item/reed_mat"
   }
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/stepping_stone"
+    "model": "woodland:item/stepping_stone"
   }
 }

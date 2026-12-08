@@ -60,6 +60,7 @@ public final class Nature {
 				material(level, player);
 			}
 		}
+		bottle(level, player, wild);
 		if (level.getEntitiesOfClass(ShadowEntity.class, near).size() < SHADOWS) {
 			for (int tries = 0; tries < 6; tries++) {
 				if (send(level, player, Species.Kind.FISH)) {
@@ -112,6 +113,18 @@ public final class Nature {
 		}
 		double up = species.move() == Species.Move.FLUTTER ? 1.0 : species.move() == Species.Move.SKATE ? -0.1 : 0.0;
 		return level.addFreshEntity(WildEntity.of(level, species, new ItemStack(WoodlandItems.SPECIES.get(species.id())), spot.add(0.0, up, 0.0)));
+	}
+
+	/** Once a day the water brings everybody a bottle, somewhere along a bank. */
+	private static void bottle(final ServerLevel level, final Player player, final List<WildEntity> near) {
+		if (Valley.of(player).count("bottleday") == Almanac.day(level) + 1 || near.stream().anyMatch(w -> w.item().is(WoodlandItems.DRIFT_BOTTLE))) {
+			return;
+		}
+		Vec3 spot = spot(level, player, 9.0, 34.0);
+		if (spot != null && level.getFluidState(BlockPos.containing(spot.x, spot.y - 0.5, spot.z)).isEmpty()
+			&& BlockPos.betweenClosedStream(BlockPos.containing(spot).offset(-2, -2, -2), BlockPos.containing(spot).offset(2, -1, 2)).anyMatch(p -> !level.getFluidState(p).isEmpty())) {
+			level.addFreshEntity(WildEntity.material(level, new ItemStack(WoodlandItems.DRIFT_BOTTLE), spot));
+		}
 	}
 
 	private static void material(final ServerLevel level, final Player player) {

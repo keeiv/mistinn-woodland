@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/candle_dish"
+    "model": "woodland:item/candle_dish"
   }
 }

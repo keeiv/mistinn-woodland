@@ -4,8 +4,10 @@ import java.util.List;
 import life.shizune.woodland.guest.Story;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.net.Show;
+import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.registry.WoodlandSounds;
 import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.time.Almanac;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -37,6 +39,10 @@ public final class Naming {
 		if (species != null) {
 			Valley.change(player, l -> l.with("met/" + species.id()));
 			player.sendSystemMessage(Component.translatable(unnamed(player.level(), species) ? "message.woodland.caught.unnamed" : "message.woodland.caught", name), true);
+		}
+		if (stack.is(WoodlandItems.DRIFT_BOTTLE)) {
+			Valley.change(player, l -> l.with("bottleday", Almanac.day(player.level()) + 1));
+			player.sendSystemMessage(Component.translatable("message.woodland.bottle.found"), true);
 		}
 		if (!player.getInventory().add(stack)) {
 			player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);

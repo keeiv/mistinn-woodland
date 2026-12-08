@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "woodland:block/umbrella_stand"
+    "model": "woodland:item/umbrella_stand"
   }
 }

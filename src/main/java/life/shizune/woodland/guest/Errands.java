@@ -14,6 +14,7 @@ import life.shizune.woodland.registry.WoodlandSounds;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
+import life.shizune.woodland.world.Store;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.chat.Component;
@@ -48,7 +49,13 @@ public final class Errands {
 			case "sell" -> sell(player, ask.about(), many);
 			case "make" -> make(player, ask.about(), many);
 			case "creative" -> creative(player);
-			case "gift", "want", "work", "shop", "more" -> {
+			case "pay", "build", "restyle" -> {
+				GuestEntity burr = near(player, "burr");
+				if (burr != null && Valley.of(player.level()).has(Valley.RUNG)) {
+					Homestead.answer(player, burr, ask);
+				}
+			}
+			case "gift", "want", "work", "shop", "house", "more" -> {
 				GuestEntity guest = near(player, ask.about());
 				if (guest != null) {
 					guest.listen(player);
@@ -77,6 +84,7 @@ public final class Errands {
 			case "want" -> want(player, guest);
 			case "work" -> work(player, guest);
 			case "shop" -> openShop(player);
+			case "house" -> Show.to(player, Show.HOUSE, "", List.of());
 			default -> talk(player, guest);
 		}
 	}
@@ -130,12 +138,13 @@ public final class Errands {
 		say(player, guest, lines);
 	}
 
-	private static void say(final ServerPlayer player, final GuestEntity guest, final List<Component> lines) {
+	static void say(final ServerPlayer player, final GuestEntity guest, final List<Component> lines) {
 		GuestKind kind = guest.kind();
 		List<String> options = new ArrayList<>();
 		if (Valley.of(player.level()).has(Valley.RUNG)) {
 			if (kind == GuestKind.BURR) {
 				options.add("shop");
+				options.add("house");
 			}
 			if (kind == GuestKind.RINGLET && nextWork(Valley.of(player.level())) != null) {
 				options.add("work");
@@ -284,7 +293,7 @@ public final class Errands {
 
 	public static void openShop(final ServerPlayer player) {
 		Ledger person = Valley.of(player);
-		List<Goods.Ware> wares = Goods.today(person, Almanac.day(player.level()));
+		List<Goods.Ware> wares = Goods.today(person, Almanac.day(player.level()), Store.stage(Valley.of(player.level())));
 		for (Goods.Ware ware : wares) {
 			Valley.change(player, l -> l.with("seen/" + Goods.id(ware.item())));
 		}
@@ -296,9 +305,10 @@ public final class Errands {
 	}
 
 	private static void buy(final ServerPlayer player, final String id) {
-		for (Goods.Ware ware : Goods.today(Valley.of(player), Almanac.day(player.level()))) {
+		for (Goods.Ware ware : Goods.today(Valley.of(player), Almanac.day(player.level()), Store.stage(Valley.of(player.level())))) {
 			if (atStall(player) && Goods.id(ware.item()).equals(id) && Valley.of(player).count(Valley.CHESTNUTS) >= ware.price()) {
 				Valley.pay(player, -ware.price());
+				Store.traded(player.level().getServer(), ware.price());
 				Story.give(player, new ItemStack(ware.item(), ware.many()));
 				chink(player);
 				return;
@@ -314,6 +324,7 @@ public final class Errands {
 		if (sellable && sold > 0 && atStall(player)) {
 			take(player, item, sold);
 			Valley.pay(player, price(item) * sold);
+			Store.traded(player.level().getServer(), price(item) * sold);
 			chink(player);
 		}
 	}
@@ -348,7 +359,7 @@ public final class Errands {
 		player.getInventory().clearOrCountMatchingItems(stack -> stack.is(item), false, many, player.inventoryMenu.getCraftSlots());
 	}
 
-	private static void chink(final ServerPlayer player) {
+	static void chink(final ServerPlayer player) {
 		player.level().playSound(null, player.blockPosition(), WoodlandSounds.CHESTNUT, SoundSource.PLAYERS, 0.7F, 1.0F);
 	}
 

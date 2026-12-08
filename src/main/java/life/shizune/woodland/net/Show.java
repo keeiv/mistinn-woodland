@@ -20,6 +20,8 @@ public record Show(String what, String about, List<Component> lines, List<String
 	public static final String SHOP = "shop";
 	/** The workbench. */
 	public static final String BENCH = "bench";
+	/** The shopkeeper opens the house's account. */
+	public static final String HOUSE = "house";
 	/** A word has come back: about is the species. */
 	public static final String WORD = "word";
 	/** The bell carries further: about is the part of the valley that has opened. */

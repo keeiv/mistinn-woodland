@@ -9,6 +9,7 @@ import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.world.Store;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -146,5 +147,10 @@ public final class ShopScreen extends Screen {
 		Component pouch = Component.translatable("hud.woodland.chestnuts", Valley.of(this.minecraft.player).count(Valley.CHESTNUTS));
 		g.text(this.font, pouch, x + this.panelWidth() - 12 - this.font.width(pouch), y + 12, Panel.TEXT, false);
 		g.text(this.font, Component.translatable("screen.woodland.shift"), x + 12, y + H - 12, Panel.DIM, false);
+		int left = this.bench ? 0 : Store.left(Valley.of(this.minecraft.level));
+		if (left > 0) {
+			Component grows = Component.translatable("screen.woodland.shop.grows", left);
+			g.text(this.font, grows, x + this.panelWidth() - 12 - this.font.width(grows), y + H - 12, Panel.SOFT, false);
+		}
 	}
 }

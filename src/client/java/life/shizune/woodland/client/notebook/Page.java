@@ -29,6 +29,11 @@ abstract class Page {
 
 	abstract void draw(GuiGraphicsExtractor g, int x, int y, int mouseX, int mouseY);
 
+	/** A number that changes whenever what can be pressed does. */
+	int state() {
+		return 0;
+	}
+
 	/** A click on the paper itself; true if it meant something. */
 	boolean click() {
 		return false;

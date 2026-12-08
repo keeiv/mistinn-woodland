@@ -18,8 +18,11 @@ public final class Goods {
 	public record Recipe(Item result, int many, Map<Item, Integer> needs) {
 	}
 
-	/** Something on the stall. */
-	public record Ware(Item item, int many, int price) {
+	/** Something in the shop, from the size of shop it needs (see {@link life.shizune.woodland.world.Store}). */
+	public record Ware(Item item, int many, int price, int stage) {
+		private Ware(final Item item, final int many, final int price) {
+			this(item, many, price, 0);
+		}
 	}
 
 	public static final List<Recipe> RECIPES = List.of(
@@ -51,22 +54,28 @@ public final class Goods {
 		new Ware(WoodlandItems.MIST_TEA, 1, 60), new Ware(Items.WHITE_TULIP, 4, 18), new Ware(Items.PINK_TULIP, 4, 18), new Ware(Items.CORNFLOWER, 4, 18),
 		new Ware(Items.LILY_OF_THE_VALLEY, 4, 24), new Ware(Items.ROSE_BUSH, 2, 24), new Ware(Items.PEONY, 2, 24), new Ware(Items.CHERRY_SAPLING, 1, 60),
 		new Ware(Items.BIRCH_SAPLING, 1, 30), new Ware(Items.AZALEA, 2, 30), new Ware(Items.MOSS_BLOCK, 8, 24), new Ware(Items.FLOWER_POT, 2, 16),
-		new Ware(Items.PAINTING, 1, 45), new Ware(Items.BOOKSHELF, 2, 40), new Ware(Items.CANDLE, 4, 24), new Ware(Items.CAMPFIRE, 1, 40));
-	private static final int NEW_A_DAY = 3;
+		new Ware(Items.PAINTING, 1, 45), new Ware(Items.BOOKSHELF, 2, 40), new Ware(Items.CANDLE, 4, 24), new Ware(Items.CAMPFIRE, 1, 40),
+		new Ware(Items.CHISELED_BOOKSHELF, 1, 40, 1), new Ware(Items.SCAFFOLDING, 4, 20, 1), new Ware(Items.ITEM_FRAME, 1, 30, 1), new Ware(Items.DECORATED_POT, 1, 45, 1),
+		new Ware(Items.SUNFLOWER, 2, 24, 1), new Ware(Items.LILAC, 2, 24, 1), new Ware(Items.GLOW_LICHEN, 6, 24, 1),
+		new Ware(Items.JUKEBOX, 1, 160, 2), new Ware(Items.MUSIC_DISC_CAT, 1, 220, 2), new Ware(Items.LECTERN, 1, 60, 2), new Ware(Items.LOOM, 1, 60, 2), new Ware(Items.SEA_LANTERN, 2, 60, 2),
+		new Ware(Items.AMETHYST_CLUSTER, 1, 90, 3), new Ware(Items.ARMOR_STAND, 1, 60, 3), new Ware(Items.SPYGLASS, 1, 180, 3), new Ware(Items.CLOCK, 1, 120, 3));
+	/** Things of the day, by the shop's size. */
+	private static final int[] NEW_A_DAY = {3, 5, 7, 10};
 
 	private Goods() {
 	}
 
 	/**
-	 * What somebody can buy today: the usual, three things of the day, and everything they have seen here before. Nothing
+	 * What somebody can buy today: the usual, the things of the day, and everything they have seen here before. Nothing
 	 * is missed by not coming.
 	 */
-	public static List<Ware> today(final Ledger person, final int day) {
+	public static List<Ware> today(final Ledger person, final int day, final int stage) {
 		List<Ware> wares = new ArrayList<>(ALWAYS);
 		Random dice = new Random(day * 7919L);
 		List<Ware> fresh = new ArrayList<>();
-		while (fresh.size() < NEW_A_DAY) {
-			Ware ware = NOW_AND_THEN.get(dice.nextInt(NOW_AND_THEN.size()));
+		List<Ware> could = NOW_AND_THEN.stream().filter(w -> w.stage <= stage).toList();
+		while (fresh.size() < NEW_A_DAY[Math.clamp(stage, 0, NEW_A_DAY.length - 1)]) {
+			Ware ware = could.get(dice.nextInt(could.size()));
 			if (!fresh.contains(ware)) {
 				fresh.add(ware);
 			}

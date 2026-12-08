@@ -7,16 +7,12 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
-import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.block.state.properties.SlabType;
 
 /** The valley's built places: where each stands, and how it is put together. */
 public final class Places {
@@ -63,7 +59,7 @@ public final class Places {
 		fire(b);
 		houseOfNames(b);
 		cottage(b);
-		stall(b);
+		Store.plan(0).forEach((pos, state) -> b.set(pos.getX(), pos.getY(), pos.getZ(), state));
 		workshop(b);
 		landing(b);
 		garden(b);
@@ -218,12 +214,6 @@ public final class Places {
 		}
 	}
 
-	private static void door(final Blueprint b, final int x, final int y, final int z, final Direction out) {
-		BlockState door = Blocks.SPRUCE_DOOR.defaultBlockState().setValue(DoorBlock.FACING, out.getOpposite());
-		b.set(x, y, z, door.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
-		b.set(x, y + 1, z, door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
-	}
-
 	private static void houseOfNames(final Blueprint b) {
 		house(b, -23, -14, -14, -7, G + 1, Blocks.STRIPPED_OAK_WOOD, Blocks.DARK_OAK_LOG, Blocks.DARK_OAK_STAIRS, Blocks.DARK_OAK_SLAB);
 		// an open front under the eaves: nobody should have to knock to give a word back
@@ -249,36 +239,13 @@ public final class Places {
 	}
 
 	private static void cottage(final Blueprint b) {
-		house(b, 13, -15, 19, -10, G + 1, Blocks.STRIPPED_SPRUCE_WOOD, Blocks.SPRUCE_LOG, Blocks.SPRUCE_STAIRS, Blocks.SPRUCE_SLAB);
-		door(b, 17, G + 2, -10, Direction.SOUTH);
-		b.set(17, G + 1, -9, stair(Blocks.COBBLESTONE_STAIRS, Direction.NORTH));
-		b.set(15, G + 3, -10, Blocks.GLASS_PANE);
-		b.set(13, G + 3, -12, Blocks.GLASS_PANE);
-		b.set(19, G + 3, -12, Blocks.GLASS_PANE);
+		b.plot(12, -16, 20, -9, G + 1, 9);
+		House.plan(0).forEach((pos, state) -> b.set(pos.getX(), pos.getY(), pos.getZ(), state));
 		BlockState bed = Blocks.BED.blue().defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH);
 		b.set(14, G + 2, -13, bed.setValue(BedBlock.PART, BedPart.FOOT));
 		b.set(14, G + 2, -14, bed.setValue(BedBlock.PART, BedPart.HEAD));
 		b.set(18, G + 2, -14, Blocks.CHEST.defaultBlockState());
-		b.set(16, G + 5, -12, Blocks.SPRUCE_FENCE);
 		b.set(16, G + 4, -12, hanging());
-	}
-
-	private static void stall(final Blueprint b) {
-		b.box(-18, G, 12, -13, G, 16, Blocks.COARSE_DIRT);
-		for (int x : new int[] {-18, -13}) {
-			b.box(x, G + 1, 13, x, G + 3, 13, Blocks.SPRUCE_FENCE);
-			b.box(x, G + 1, 16, x, G + 3, 16, Blocks.SPRUCE_FENCE);
-		}
-		for (int x = -18; x <= -13; x++) {
-			Block cloth = x % 2 == 0 ? Blocks.WOOL.brown() : Blocks.WOOL.white();
-			b.box(x, G + 4, 13, x, G + 4, 16, cloth);
-			b.set(x, G + 3, 12, cloth);
-		}
-		for (int x = -17; x <= -14; x++) {
-			b.set(x, G + 1, 13, Blocks.SPRUCE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
-		}
-		b.set(-17, G + 1, 16, Blocks.BARREL).set(-16, G + 1, 16, Blocks.BARREL).set(-17, G + 2, 16, Blocks.BARREL);
-		b.set(-14, G + 1, 16, Blocks.COMPOSTER).set(-15, G + 3, 14, hanging());
 	}
 
 	private static void workshop(final Blueprint b) {

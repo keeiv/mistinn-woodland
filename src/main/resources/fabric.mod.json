@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "woodland",
+	"version": "${version}",
+	"name": "霧宿：森語",
+	"description": "Mistinn: Woodland. An old forest in the fog, a bell that has found its tongue, and the neighbours who come to the sound of it.",
+	"authors": ["森之宿茶室 MoriTeahouse"],
+	"contact": { "homepage": "https://moriteahouse.shizune.life/" },
+	"license": "AGPL-3.0-only",
+	"icon": "assets/woodland/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["life.shizune.woodland.Woodland"],
+		"client": ["life.shizune.woodland.client.WoodlandClient"]
+	},
+	"mixins": [
+		"woodland.mixins.json",
+		{ "config": "woodland.client.mixins.json", "environment": "client" }
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"breaks": { "mistinn": "*" }
+}

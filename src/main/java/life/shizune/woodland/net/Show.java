@@ -1,0 +1,54 @@
+package life.shizune.woodland.net;
+
+import java.util.List;
+import life.shizune.woodland.Woodland;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+
+/** The server asks a client to show something: a talk, a list, a returned word, the fog closing. */
+public record Show(String what, String about, List<Component> lines, List<String> options) implements CustomPacketPayload {
+	/** Somebody speaks: about is the guest, the lines are what they say, the options what can be answered. */
+	public static final String TALK = "talk";
+	/** The shopkeeper's goods: each option is an item and its price. */
+	public static final String SHOP = "shop";
+	/** The workbench. */
+	public static final String BENCH = "bench";
+	/** A word has come back: about is the species. */
+	public static final String WORD = "word";
+	/** The bell carries further: about is the part of the valley that has opened. */
+	public static final String REACH = "reach";
+	/** The fog has turned somebody round. */
+	public static final String FOG = "fog";
+	/** Lines told over the world, one after another. */
+	public static final String TALE = "tale";
+
+	public static final Type<Show> TYPE = new Type<>(Woodland.id("show"));
+	public static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = StreamCodec.composite(
+		ByteBufCodecs.STRING_UTF8, Show::what,
+		ByteBufCodecs.STRING_UTF8, Show::about,
+		ComponentSerialization.STREAM_CODEC.apply(ByteBufCodecs.list()), Show::lines,
+		ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), Show::options,
+		Show::new);
+
+	@Override
+	public Type<Show> type() {
+		return TYPE;
+	}
+
+	public static void to(final ServerPlayer player, final String what, final String about, final List<Component> lines, final String... options) {
+		if (ServerPlayNetworking.canSend(player, TYPE)) {
+			ServerPlayNetworking.send(player, new Show(what, about, lines, List.of(options)));
+		}
+	}
+
+	public static void all(final MinecraftServer server, final String what, final String about, final List<Component> lines) {
+		server.getPlayerList().getPlayers().forEach(player -> to(player, what, about, lines));
+	}
+}

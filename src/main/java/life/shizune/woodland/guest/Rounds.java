@@ -1,0 +1,105 @@
+package life.shizune.woodland.guest;
+
+import java.util.EnumMap;
+import java.util.Map;
+import life.shizune.woodland.registry.WoodlandEntities;
+import life.shizune.woodland.state.Ledger;
+import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.time.Almanac;
+import life.shizune.woodland.world.Places;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Where everybody is by the hour. Guests are not kept in the save: wherever somebody comes, whoever would be there at
+ * that hour is there, so nobody is ever lost or met twice.
+ */
+public final class Rounds {
+	/** When the fire is sat round. */
+	public static final double TEA_FROM = 18.3;
+	public static final double TEA_TO = 21.5;
+
+	/** Between the stools, as many as there are guests. */
+	private static final int[][] SEATS = {{-2, -4}, {4, -2}, {2, 4}, {-4, 2}, {2, -4}, {-4, -2}, {0, -4}, {-2, 4}, {4, 2}};
+
+	private static final Map<GuestKind, GuestEntity> OUT = new EnumMap<>(GuestKind.class);
+
+	private Rounds() {
+	}
+
+	public static void init() {
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> OUT.clear());
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % 40 == 0) {
+				send(server);
+			}
+		});
+	}
+
+	/** The guest out in the world now, if it is near anybody. */
+	public static @Nullable GuestEntity find(final GuestKind kind) {
+		GuestEntity guest = OUT.get(kind);
+		return guest == null || guest.isRemoved() ? null : guest;
+	}
+
+	public static boolean teaHour(final double hour) {
+		return hour >= TEA_FROM && hour < TEA_TO;
+	}
+
+	private static void send(final MinecraftServer server) {
+		ServerLevel level = server.overworld();
+		Ledger valley = Valley.of(server);
+		for (GuestKind kind : GuestKind.values()) {
+			GuestEntity guest = find(kind);
+			if (!kind.here(valley)) {
+				if (guest != null) {
+					guest.discard();
+				}
+				continue;
+			}
+			if (guest == null) {
+				BlockPos at = target(kind, level);
+				if (level.isPositionEntityTicking(at)) {
+					GuestEntity made = new GuestEntity(WoodlandEntities.GUEST, level);
+					made.kind(kind);
+					made.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0.0F, 0.0F);
+					if (level.addFreshEntity(made)) {
+						OUT.put(kind, made);
+					}
+				}
+			}
+		}
+	}
+
+	/** Whether it is asleep on its feet at this hour. The moth turns the day round. */
+	public static boolean dozing(final GuestKind kind, final double hour) {
+		return kind == GuestKind.NIGHTPOST ? hour >= 8.0 && hour < 17.0 : hour >= 23.0 || hour < 5.5;
+	}
+
+	/** Where a guest is, or is on its way to. */
+	public static BlockPos target(final GuestKind kind, final ServerLevel level) {
+		double hour = Almanac.hour(level);
+		if (teaHour(hour)) {
+			return seat(kind);
+		}
+		// around noon everybody drops in on somebody, a different somebody each day
+		Ledger valley = Valley.of(level);
+		if (hour >= 11.5 && hour < 14.0 && kind != GuestKind.NIGHTPOST && kind != GuestKind.WHORL) {
+			GuestKind host = GuestKind.values()[Math.floorMod(Almanac.day(level) * 3 + kind.ordinal() * 5, GuestKind.values().length)];
+			if (host != kind && host.here(valley)) {
+				return host.place.offset(kind.ordinal() % 2 == 0 ? 1 : -1, 0, 1);
+			}
+		}
+		return kind.place;
+	}
+
+	/** A place in the ring round the fire; the stool at the south side is left for whoever comes to listen. */
+	static BlockPos seat(final GuestKind kind) {
+		int[] seat = SEATS[kind.ordinal() % SEATS.length];
+		return Places.FIRE.offset(seat[0], 0, seat[1]);
+	}
+}

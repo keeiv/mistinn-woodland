@@ -1,0 +1,39 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "woodland:music.day",
+        "min_delay": 2400,
+        "max_delay": 6000
+      }
+    },
+    "minecraft:visual/fog_color": "#b8c8c2",
+    "minecraft:visual/sky_color": "#9cb4b4"
+  },
+  "carvers": [],
+  "downfall": 0.8,
+  "effects": {
+    "foliage_color": "#4a725c",
+    "grass_color": "#5a8068",
+    "water_color": "#3d7078"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:trees_old_growth_spruce_taiga",
+      "minecraft:patch_large_fern",
+      "minecraft:patch_taiga_grass"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "temperature": 0.5
+}

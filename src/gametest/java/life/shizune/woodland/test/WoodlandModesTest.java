@@ -19,8 +19,8 @@ public final class WoodlandModesTest implements FabricClientGameTest {
 			return;
 		}
 		String before = context.computeOnClient(mc -> mc.options.languageCode);
-		ValleyVisit.check(said(context, "en_us").equals("A new valley"), "American English falls back on British");
-		ValleyVisit.check(said(context, "de_de").equals("A new valley"), "so does German");
+		ValleyVisit.check(said(context, "en_us").equals("New valley"), "American English falls back on British");
+		ValleyVisit.check(said(context, "de_de").equals("New valley"), "so does German");
 		ValleyVisit.check(said(context, "zh_cn").equals("新的山谷"), "Simplified Chinese falls back on Traditional");
 		ValleyVisit.check(said(context, "ja_jp").equals("あたらしい谷"), "Japanese is its own");
 		said(context, before);

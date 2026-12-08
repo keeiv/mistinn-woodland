@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0,watered=false": {
+      "model": "woodland:block/dusk_bean_0"
+    },
+    "age=0,watered=true": {
+      "model": "woodland:block/dusk_bean_0"
+    },
+    "age=1,watered=false": {
+      "model": "woodland:block/dusk_bean_1"
+    },
+    "age=1,watered=true": {
+      "model": "woodland:block/dusk_bean_1"
+    },
+    "age=2,watered=false": {
+      "model": "woodland:block/dusk_bean_2"
+    },
+    "age=2,watered=true": {
+      "model": "woodland:block/dusk_bean_2"
+    },
+    "age=3,watered=false": {
+      "model": "woodland:block/dusk_bean_3"
+    },
+    "age=3,watered=true": {
+      "model": "woodland:block/dusk_bean_3"
+    }
+  }
+}

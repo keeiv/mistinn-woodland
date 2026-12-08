@@ -30,7 +30,7 @@ public final class Renewal {
 	}
 
 	/** Whether the world is a valley at all: the mod may also be on a server whose world is another. */
-	static boolean valley(final MinecraftServer server) {
+	public static boolean valley(final MinecraftServer server) {
 		return server.overworld().getChunkSource().getGenerator() instanceof ValleyGenerator;
 	}
 

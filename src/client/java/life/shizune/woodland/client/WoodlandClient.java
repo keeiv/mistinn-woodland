@@ -10,6 +10,8 @@ import life.shizune.woodland.client.render.ShadowRenderer;
 import life.shizune.woodland.client.render.WildRenderer;
 import life.shizune.woodland.client.screen.ShopScreen;
 import life.shizune.woodland.client.screen.TalkScreen;
+import life.shizune.woodland.guest.Goods;
+import life.shizune.woodland.guest.Kitchen;
 import life.shizune.woodland.net.Show;
 import life.shizune.woodland.registry.WoodlandEntities;
 import life.shizune.woodland.state.Valley;
@@ -59,8 +61,9 @@ public final class WoodlandClient implements ClientModInitializer {
 	private static void show(final Minecraft mc, final Show show) {
 		switch (show.what()) {
 			case Show.TALK -> mc.gui.setScreen(new TalkScreen(show.about(), show.lines(), show.options()));
-			case Show.SHOP -> mc.gui.setScreen(new ShopScreen(show.options(), false));
-			case Show.BENCH -> mc.gui.setScreen(new ShopScreen(show.options(), true));
+			case Show.SHOP -> mc.gui.setScreen(ShopScreen.shop(show.options()));
+			case Show.BENCH -> mc.gui.setScreen(ShopScreen.make("bench", Goods.RECIPES));
+			case Show.STOVE -> mc.gui.setScreen(ShopScreen.make("stove", Kitchen.DISHES));
 			case Show.HOUSE -> mc.gui.setScreen(new NotebookScreen(NotebookScreen.Tab.HOME));
 			case Show.LETTER -> mc.gui.setScreen(NotebookScreen.letter(show.about(), show.options()));
 			case Show.WORD -> Hud.word(show.about());

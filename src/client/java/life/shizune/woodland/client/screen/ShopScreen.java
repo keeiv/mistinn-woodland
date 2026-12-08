@@ -7,7 +7,6 @@ import java.util.Map;
 import life.shizune.woodland.guest.Goods;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.net.Ask;
-import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.world.Store;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -18,7 +17,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * The stall and the workbench, which are the same list looked at from two sides: what there is on the left, and for the
+ * The stall, the workbench and the stove, which are the same list looked at from two sides: what there is on the left, and for the
  * stall what somebody carries that it would buy on the right. Holding shift does ten at a time.
  */
 public final class ShopScreen extends Screen {
@@ -27,14 +26,25 @@ public final class ShopScreen extends Screen {
 	private static final int ROWS = 9;
 
 	private final List<String> wares;
+	private final List<Goods.Recipe> makes;
 	private final boolean bench;
 	private int scroll;
 	private int seen = -1;
 
-	public ShopScreen(final List<String> wares, final boolean bench) {
-		super(Component.translatable(bench ? "screen.woodland.bench" : "screen.woodland.shop"));
+	private ShopScreen(final String title, final List<String> wares, final List<Goods.Recipe> makes) {
+		super(Component.translatable("screen.woodland." + title));
 		this.wares = wares;
-		this.bench = bench;
+		this.makes = makes;
+		this.bench = !makes.isEmpty();
+	}
+
+	public static ShopScreen shop(final List<String> wares) {
+		return new ShopScreen("shop", wares, List.of());
+	}
+
+	/** The workbench or the stove. */
+	public static ShopScreen make(final String title, final List<Goods.Recipe> makes) {
+		return new ShopScreen(title, List.of(), makes);
 	}
 
 	private int left() {
@@ -57,7 +67,7 @@ public final class ShopScreen extends Screen {
 	protected void init() {
 		int half = this.bench ? this.panelWidth() - 20 : this.panelWidth() / 2 - 14;
 		int y = this.top() + 30;
-		List<Goods.Recipe> recipes = Goods.RECIPES.stream().filter(r -> r.known(Valley.of(this.minecraft.player))).toList();
+		List<Goods.Recipe> recipes = this.makes.stream().filter(r -> r.known(Valley.of(this.minecraft.player))).toList();
 		int rows = this.bench ? recipes.size() : this.wares.size();
 		this.scroll = Math.clamp(this.scroll, 0, Math.max(0, rows - ROWS));
 		for (int i = this.scroll; i < Math.min(rows, this.scroll + ROWS); i++) {
@@ -96,14 +106,14 @@ public final class ShopScreen extends Screen {
 	private void sellRows(final int x, final int w) {
 		List<Item> carried = new ArrayList<>();
 		for (ItemStack stack : this.minecraft.player.getInventory().getNonEquipmentItems()) {
-			boolean named = stack.getItem() instanceof SpeciesItem species && Valley.known(species.species().id());
-			if ((named || WoodlandItems.MATERIALS.contains(stack.getItem())) && !carried.contains(stack.getItem())) {
+			boolean unnamed = stack.getItem() instanceof SpeciesItem species && !Valley.known(species.species().id());
+			if (!unnamed && Goods.price(stack.getItem()) > 0 && !carried.contains(stack.getItem())) {
 				carried.add(stack.getItem());
 			}
 		}
 		int y = this.top() + 30;
 		for (Item item : carried.subList(0, Math.min(ROWS, carried.size()))) {
-			int price = item instanceof SpeciesItem species ? species.species().price() : 4;
+			int price = Goods.price(item);
 			Component name = Component.translatable("screen.woodland.many", new ItemStack(item).getHoverName(), this.minecraft.player.getInventory().countItem(item));
 			this.addRenderableWidget(new Panel.Row(x, y, w, new ItemStack(item), name, Component.literal("+" + price), () -> this.ask("sell", Goods.id(item), this.many())));
 			y += 19;

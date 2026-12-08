@@ -8,6 +8,7 @@ import life.shizune.woodland.nature.Naming;
 import life.shizune.woodland.nature.Species;
 import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.net.Show;
+import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandBlocks;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.registry.WoodlandSounds;
@@ -21,10 +22,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 
 /** Everything people do for and with each other: talking, asking, giving, buying, making, building. */
 public final class Errands {
@@ -169,11 +173,12 @@ public final class Errands {
 		}
 		Component name = held.getHoverName();
 		boolean favourite = held.is(Goods.item("woodland:" + kind.favourite));
+		boolean cooked = WoodlandItems.DISHES.containsValue(held.getItem());
 		held.shrink(1);
 		Valley.change(player, l -> l.with("gift/" + kind.id(), today));
-		befriend(player, kind, favourite ? 4 : 2);
+		befriend(player, kind, favourite ? 4 : cooked ? 3 : 2);
 		guest.hum(0.8F);
-		say(player, guest, List.of(Component.translatable("talk.woodland." + kind.id() + (favourite ? ".gift_loved" : ".gift"), name)));
+		say(player, guest, List.of(Component.translatable("talk.woodland." + kind.id() + (favourite ? ".gift_loved" : cooked ? ".gift_food" : ".gift"), name)));
 	}
 
 	/** A small wish: told once, kept until it is met, never hurried. Each day may bring a new one. */
@@ -201,7 +206,7 @@ public final class Errands {
 		take(player, item, number(wish));
 		Valley.change(player, l -> l.with(key, 0).with("met/" + kind.id(), today));
 		befriend(player, kind, 3);
-		int price = price(item) * number(wish) + 20;
+		int price = Goods.price(item) * number(wish) + 20;
 		Valley.pay(player, price);
 		chink(player);
 		List<Component> lines = new ArrayList<>(List.of(Component.translatable("talk.woodland.want.thanks", price)));
@@ -287,10 +292,6 @@ public final class Errands {
 		say(player, guest, List.of(Component.translatable("talk.woodland.work.done", name)));
 	}
 
-	private static int price(final Item item) {
-		return item instanceof SpeciesItem species ? species.species().price() : WoodlandItems.MATERIALS.contains(item) ? 4 : 0;
-	}
-
 	public static void openShop(final ServerPlayer player) {
 		Ledger person = Valley.of(player);
 		List<Goods.Ware> wares = Goods.today(person, Almanac.day(player.level()), Store.stage(Valley.of(player.level())));
@@ -319,25 +320,34 @@ public final class Errands {
 	/** The shopkeeper only buys what can be named: nobody would know what to write on the label otherwise. */
 	private static void sell(final ServerPlayer player, final String id, final int many) {
 		Item item = Goods.item(id);
-		boolean sellable = price(item) > 0 && (!(item instanceof SpeciesItem species) || !Naming.unnamed(player.level(), species.species()));
+		boolean sellable = Goods.price(item) > 0 && (!(item instanceof SpeciesItem species) || !Naming.unnamed(player.level(), species.species()));
 		int sold = Math.min(many, player.getInventory().countItem(item));
 		if (sellable && sold > 0 && atStall(player)) {
 			take(player, item, sold);
-			Valley.pay(player, price(item) * sold);
-			Store.traded(player.level().getServer(), price(item) * sold);
+			Valley.pay(player, Goods.price(item) * sold);
+			Store.traded(player.level().getServer(), Goods.price(item) * sold);
 			chink(player);
 		}
+	}
+
+	public static void openStove(final ServerPlayer player) {
+		Show.to(player, Show.STOVE, "", List.of());
 	}
 
 	public static void openBench(final ServerPlayer player) {
 		Show.to(player, Show.BENCH, "", List.of());
 	}
 
-	/** Makes as many as asked for, or as there is wood for. */
 	private static void make(final ServerPlayer player, final String id, final int many) {
-		for (Goods.Recipe recipe : Goods.RECIPES) {
+		make(player, id, many, Goods.RECIPES, WoodlandBlocks.WORKBENCH);
+		make(player, id, many, Kitchen.DISHES, Furniture.of("tea_stove"));
+	}
+
+	/** Makes as many as asked for, or as there is enough for, if the place to do it is near. */
+	private static void make(final ServerPlayer player, final String id, final int many, final List<Goods.Recipe> recipes, final Block at) {
+		for (Goods.Recipe recipe : recipes) {
 			if (Goods.id(recipe.result()).equals(id) && recipe.known(Valley.of(player))
-				&& player.level().getBlockStates(player.getBoundingBox().inflate(6.0)).anyMatch(s -> s.is(WoodlandBlocks.WORKBENCH))) {
+				&& player.level().getBlockStates(player.getBoundingBox().inflate(6.0)).anyMatch(s -> s.is(at))) {
 				int times = many;
 				for (Map.Entry<Item, Integer> need : recipe.needs().entrySet()) {
 					times = Math.min(times, player.getInventory().countItem(need.getKey()) / need.getValue());
@@ -349,7 +359,8 @@ public final class Errands {
 					for (int left = recipe.many() * times; left > 0; left -= MOST) {
 						Story.give(player, new ItemStack(recipe.result(), Math.min(left, MOST)));
 					}
-					player.level().playSound(null, player.blockPosition(), net.minecraft.sounds.SoundEvents.UI_STONECUTTER_TAKE_RESULT, SoundSource.BLOCKS, 0.7F, 1.0F);
+					SoundEvent done = recipes == Kitchen.DISHES ? SoundEvents.BREWING_STAND_BREW : SoundEvents.UI_STONECUTTER_TAKE_RESULT;
+					player.level().playSound(null, player.blockPosition(), done, SoundSource.BLOCKS, 0.7F, 1.0F);
 				}
 				return;
 			}

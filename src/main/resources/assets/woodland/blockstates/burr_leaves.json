@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "nuts=0": {
+      "model": "woodland:block/burr_leaves_plain"
+    },
+    "nuts=1": {
+      "model": "woodland:block/burr_leaves"
+    },
+    "nuts=2": {
+      "model": "woodland:block/burr_leaves"
+    }
+  }
+}

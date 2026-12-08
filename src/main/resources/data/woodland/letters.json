@@ -5,7 +5,7 @@
   },
   "burr_1": {
     "when": "friend:4",
-    "gift": "minecraft:pumpkin_pie*2"
+    "gift": "woodland:pumpkin_bun*2"
   },
   "whorl_1": {
     "when": "friend:5",

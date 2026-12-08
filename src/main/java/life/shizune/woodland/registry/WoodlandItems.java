@@ -6,12 +6,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.garden.WateringCanItem;
 import life.shizune.woodland.item.BottleItem;
 import life.shizune.woodland.item.ReedRodItem;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.nature.Species;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -20,6 +22,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.block.Block;
 
 /** The mod's items, and the creative tab that lists them. */
@@ -44,7 +47,16 @@ public final class WoodlandItems {
 	public static final List<Item> TEAS = List.of(PINE_TEA, PLUM_TEA, REED_TEA, MIST_TEA);
 
 	/** 漂流瓶: a bottle with a paper in it. */
-	public static final Item DRIFT_BOTTLE = register("drift_bottle", BottleItem::new, new Item.Properties());
+	public static final Item DRIFT_BOTTLE = register("drift_bottle", BottleItem::new, about(new Item.Properties(), "drift_bottle"));
+
+	/** 澆水壺. */
+	public static final Item WATERING_CAN = register("watering_can", WateringCanItem::new, about(new Item.Properties().stacksTo(1), "watering_can"));
+	/** 星屑: falls on clear nights. */
+	public static final Item STAR_SHARD = register("star_shard", Item::new, new Item.Properties());
+	/** What the garden bears, by its id. */
+	public static final Map<String, Item> CROPS = each(Plants.CROPS, id -> new Item.Properties());
+	/** What can be cooked, by its id. */
+	public static final Map<String, Item> DISHES = each(Dishes.ALL, id -> about(Dishes.food(id), id));
 
 	/** The fifty-six, by their ids. */
 	public static final Map<String, Item> SPECIES = species();
@@ -60,6 +72,10 @@ public final class WoodlandItems {
 		block(WoodlandBlocks.BOUNDARY_STONE);
 		block(WoodlandBlocks.MAILBOX);
 		Furniture.all().forEach(WoodlandItems::block);
+		Plants.flowers().forEach(WoodlandItems::block);
+		for (String crop : Plants.CROPS) {
+			register(crop + "_seeds", p -> new BlockItem(Plants.vegetable(crop), p), new Item.Properties());
+		}
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Woodland.id("main"), FabricCreativeModeTab.builder()
 			.title(Component.translatable("itemGroup.woodland"))
 			.icon(() -> new ItemStack(WoodlandBlocks.VERDIGRIS_BELL))
@@ -71,9 +87,30 @@ public final class WoodlandItems {
 		output.accept(REED_ROD);
 		output.accept(WoodlandBlocks.WORKBENCH);
 		Furniture.all().forEach(output::accept);
+		output.accept(WATERING_CAN);
+		Plants.flowers().forEach(output::accept);
+		for (String crop : Plants.CROPS) {
+			output.accept(Plants.vegetable(crop));
+			output.accept(CROPS.get(crop));
+		}
+		DISHES.values().forEach(output::accept);
 		MATERIALS.forEach(output::accept);
+		output.accept(STAR_SHARD);
 		TEAS.forEach(output::accept);
 		output.accept(DRIFT_BOTTLE);
+	}
+
+	/** Gives an item a line under its name. */
+	private static Item.Properties about(final Item.Properties properties, final String id) {
+		return properties.component(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.woodland." + id + ".about"))));
+	}
+
+	private static Map<String, Item> each(final List<String> ids, final Function<String, Item.Properties> properties) {
+		Map<String, Item> all = new LinkedHashMap<>();
+		for (String id : ids) {
+			all.put(id, register(id, Item::new, properties.apply(id)));
+		}
+		return Collections.unmodifiableMap(all);
 	}
 
 	private static Map<String, Item> species() {

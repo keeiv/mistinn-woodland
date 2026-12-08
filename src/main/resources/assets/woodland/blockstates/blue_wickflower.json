@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "bud=false,watered=false": {
+      "model": "woodland:block/blue_wickflower"
+    },
+    "bud=false,watered=true": {
+      "model": "woodland:block/blue_wickflower"
+    },
+    "bud=true,watered=false": {
+      "model": "woodland:block/flower_bud"
+    },
+    "bud=true,watered=true": {
+      "model": "woodland:block/flower_bud"
+    }
+  }
+}

@@ -206,7 +206,7 @@ public final class Errands {
 		chink(player);
 		List<Component> lines = new ArrayList<>(List.of(Component.translatable("talk.woodland.want.thanks", price)));
 		if (player.getRandom().nextInt(3) == 0) {
-			ItemStack thanks = new ItemStack(WoodlandBlocks.HOME.get(player.getRandom().nextInt(WoodlandBlocks.HOME.size())));
+			ItemStack thanks = new ItemStack(Goods.present(player.getRandom()));
 			lines.add(Component.translatable("talk.woodland.want.present", thanks.getHoverName()));
 			Story.give(player, thanks);
 		}
@@ -316,7 +316,7 @@ public final class Errands {
 		}
 	}
 
-	/** The shopkeeper only buys what can be named: he would not know what to write on the label. */
+	/** The shopkeeper only buys what can be named: nobody would know what to write on the label otherwise. */
 	private static void sell(final ServerPlayer player, final String id, final int many) {
 		Item item = Goods.item(id);
 		boolean sellable = price(item) > 0 && (!(item instanceof SpeciesItem species) || !Naming.unnamed(player.level(), species.species()));
@@ -336,7 +336,8 @@ public final class Errands {
 	/** Makes as many as asked for, or as there is wood for. */
 	private static void make(final ServerPlayer player, final String id, final int many) {
 		for (Goods.Recipe recipe : Goods.RECIPES) {
-			if (Goods.id(recipe.result()).equals(id) && player.level().getBlockStates(player.getBoundingBox().inflate(6.0)).anyMatch(s -> s.is(WoodlandBlocks.WORKBENCH))) {
+			if (Goods.id(recipe.result()).equals(id) && recipe.known(Valley.of(player))
+				&& player.level().getBlockStates(player.getBoundingBox().inflate(6.0)).anyMatch(s -> s.is(WoodlandBlocks.WORKBENCH))) {
 				int times = many;
 				for (Map.Entry<Item, Integer> need : recipe.needs().entrySet()) {
 					times = Math.min(times, player.getInventory().countItem(need.getKey()) / need.getValue());

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/rust_armchair"
+    },
+    "facing=east": {
+      "model": "woodland:block/rust_armchair",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/rust_armchair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/rust_armchair",
+      "y": 270
+    }
+  }
+}

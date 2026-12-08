@@ -63,5 +63,17 @@
         "stream": true
       }
     ]
+  },
+  "block.music_box": {
+    "sounds": [
+      "woodland:music_box"
+    ],
+    "subtitle": "subtitles.woodland.block.music_box"
+  },
+  "block.rain_drum": {
+    "sounds": [
+      "woodland:rain_drum"
+    ],
+    "subtitle": "subtitles.woodland.block.rain_drum"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/toy_boat"
+    },
+    "facing=east": {
+      "model": "woodland:block/toy_boat",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/toy_boat",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/toy_boat",
+      "y": 270
+    }
+  }
+}

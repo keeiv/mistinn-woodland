@@ -1,5 +1,6 @@
 package life.shizune.woodland.block;
 
+import life.shizune.woodland.home.HomeBlock;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.nature.Naming;
 import net.minecraft.core.BlockPos;

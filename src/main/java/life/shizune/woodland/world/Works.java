@@ -1,6 +1,6 @@
 package life.shizune.woodland.world;
 
-import life.shizune.woodland.registry.WoodlandBlocks;
+import life.shizune.woodland.registry.Furniture;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -43,7 +43,7 @@ public final class Works {
 			int y = Math.max(ValleyShape.ground(spot[0], spot[1]), ValleyShape.WATER);
 			b.set(spot[0], y + 1, spot[1], Blocks.MOSSY_COBBLESTONE_WALL);
 			b.set(spot[0], y + 2, spot[1], Blocks.SPRUCE_FENCE);
-			b.set(spot[0], y + 3, spot[1], WoodlandBlocks.MOSS_LANTERN);
+			b.set(spot[0], y + 3, spot[1], Furniture.of("moss_lantern"));
 		}
 		return b.done();
 	}
@@ -57,7 +57,7 @@ public final class Works {
 		for (int x = -5; x <= 5; x++) {
 			b.set(x, y + 5, 12, Blocks.STRIPPED_OAK_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
 			if (x % 2 != 0) {
-				b.set(x, y + 4, 12, WoodlandBlocks.WIND_CHIME);
+				b.set(x, y + 4, 12, Furniture.of("wind_chime"));
 			}
 			b.set(x, y + 6, 12, Blocks.FLOWERING_AZALEA_LEAVES.defaultBlockState().setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true));
 		}

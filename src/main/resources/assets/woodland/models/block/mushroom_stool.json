@@ -1,0 +1,190 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "c": "woodland:block/mushroom_cap",
+    "s": "woodland:block/mushroom_stem",
+    "particle": "woodland:block/mushroom_cap"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            5,
+            8,
+            11,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            5,
+            8,
+            11,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            5,
+            8,
+            11,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            5,
+            8,
+            11,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#s"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        6,
+        1
+      ],
+      "to": [
+        15,
+        9,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#c",
+          "uv": [
+            1,
+            11,
+            15,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#c",
+          "uv": [
+            1,
+            11,
+            15,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#c",
+          "uv": [
+            1,
+            11,
+            15,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#c",
+          "uv": [
+            1,
+            11,
+            15,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#c",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#s",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        9,
+        3
+      ],
+      "to": [
+        13,
+        11,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#c",
+          "uv": [
+            3,
+            2,
+            13,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#c",
+          "uv": [
+            3,
+            2,
+            13,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#c",
+          "uv": [
+            3,
+            2,
+            13,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#c",
+          "uv": [
+            3,
+            2,
+            13,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#c",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 package life.shizune.woodland.block;
 
 import life.shizune.woodland.guest.Story;
+import life.shizune.woodland.home.HomeBlock;
 import life.shizune.woodland.registry.WoodlandItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;

@@ -4,18 +4,28 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
-import life.shizune.woodland.registry.WoodlandBlocks;
+import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import org.jspecify.annotations.Nullable;
 
 /** What can be made at the bench, and what the stall sells. */
 public final class Goods {
-	/** Something made at the bench: what comes of it, how many, and what goes into it. */
-	public record Recipe(Item result, int many, Map<Item, Integer> needs) {
+	/** Something made at the bench: what comes of it, how many, what goes into it, and whether it has to be found out first. */
+	public record Recipe(Item result, int many, Map<Item, Integer> needs, boolean found) {
+		private Recipe(final Item result, final int many, final Map<Item, Integer> needs) {
+			this(result, many, needs, false);
+		}
+
+		/** Whether somebody knows how: most things anybody does, some only who has read it out of a bottle. */
+		public boolean known(final Ledger person) {
+			return !this.found || person.has("recipe/" + id(this.result));
+		}
 	}
 
 	/** Something in the shop, from the size of shop it needs (see {@link life.shizune.woodland.world.Store}). */
@@ -26,16 +36,39 @@ public final class Goods {
 	}
 
 	public static final List<Recipe> RECIPES = List.of(
-		new Recipe(WoodlandBlocks.STUMP_TABLE.asItem(), 1, Map.of(WoodlandItems.BRANCH, 4)),
-		new Recipe(WoodlandBlocks.BARK_STOOL.asItem(), 1, Map.of(WoodlandItems.BRANCH, 2)),
-		new Recipe(WoodlandBlocks.MOSS_LANTERN.asItem(), 1, Map.of(WoodlandItems.RIVER_CLAY, 1, WoodlandItems.DRY_REED, 1)),
-		new Recipe(WoodlandBlocks.REED_MAT.asItem(), 2, Map.of(WoodlandItems.DRY_REED, 2)),
-		new Recipe(WoodlandBlocks.CLAY_VASE.asItem(), 1, Map.of(WoodlandItems.RIVER_CLAY, 2)),
-		new Recipe(WoodlandBlocks.BOOK_PILE.asItem(), 1, Map.of(WoodlandItems.DRY_REED, 3)),
-		new Recipe(WoodlandBlocks.WIND_CHIME.asItem(), 1, Map.of(WoodlandItems.PEBBLE, 2, WoodlandItems.DRY_REED, 1)),
-		new Recipe(WoodlandBlocks.LEAF_SCREEN.asItem(), 1, Map.of(WoodlandItems.BRANCH, 2, WoodlandItems.DRY_REED, 2)),
-		new Recipe(WoodlandBlocks.TEA_STOVE.asItem(), 1, Map.of(WoodlandItems.RIVER_CLAY, 4, WoodlandItems.PEBBLE, 4)),
-		new Recipe(WoodlandBlocks.FOUND_SHELF.asItem(), 1, Map.of(WoodlandItems.BRANCH, 5)),
+		new Recipe(Furniture.of("stump_table").asItem(), 1, Map.of(WoodlandItems.BRANCH, 4)),
+		new Recipe(Furniture.of("bark_stool").asItem(), 1, Map.of(WoodlandItems.BRANCH, 2)),
+		new Recipe(Furniture.of("moss_lantern").asItem(), 1, Map.of(WoodlandItems.RIVER_CLAY, 1, WoodlandItems.DRY_REED, 1)),
+		new Recipe(Furniture.of("reed_mat").asItem(), 2, Map.of(WoodlandItems.DRY_REED, 2)),
+		new Recipe(Furniture.of("clay_vase").asItem(), 1, Map.of(WoodlandItems.RIVER_CLAY, 2)),
+		new Recipe(Furniture.of("book_pile").asItem(), 1, Map.of(WoodlandItems.DRY_REED, 3)),
+		new Recipe(Furniture.of("wind_chime").asItem(), 1, Map.of(WoodlandItems.PEBBLE, 2, WoodlandItems.DRY_REED, 1)),
+		new Recipe(Furniture.of("leaf_screen").asItem(), 1, Map.of(WoodlandItems.BRANCH, 2, WoodlandItems.DRY_REED, 2)),
+		new Recipe(Furniture.of("tea_stove").asItem(), 1, Map.of(WoodlandItems.RIVER_CLAY, 4, WoodlandItems.PEBBLE, 4)),
+		new Recipe(Furniture.of("found_shelf").asItem(), 1, Map.of(WoodlandItems.BRANCH, 5)),
+		new Recipe(Furniture.of("moss_cushion").asItem(), 1, Map.of(WoodlandItems.DRY_REED, 2)),
+		new Recipe(Furniture.of("pale_table").asItem(), 1, Map.of(WoodlandItems.BRANCH, 5)),
+		new Recipe(Furniture.of("garden_bench").asItem(), 1, Map.of(WoodlandItems.BRANCH, 5, WoodlandItems.PEBBLE, 1)),
+		new Recipe(Furniture.of("candle_dish").asItem(), 2, Map.of(WoodlandItems.RIVER_CLAY, 1, WoodlandItems.DRY_REED, 1)),
+		new Recipe(Furniture.of("stepping_stone").asItem(), 4, Map.of(WoodlandItems.PEBBLE, 3)),
+		new Recipe(Furniture.of("fern_stand").asItem(), 1, Map.of(WoodlandItems.RIVER_CLAY, 1, WoodlandItems.DRY_REED, 2)),
+		new Recipe(Furniture.of("rattan_chair").asItem(), 1, Map.of(WoodlandItems.DRY_REED, 6, WoodlandItems.BRANCH, 2), true),
+		new Recipe(Furniture.of("indigo_cushion").asItem(), 1, Map.of(WoodlandItems.DRY_REED, 4), true),
+		new Recipe(Furniture.of("mushroom_stool").asItem(), 1, Map.of(WoodlandItems.RIVER_CLAY, 4), true),
+		new Recipe(Furniture.of("acorn_stool").asItem(), 1, Map.of(WoodlandItems.BRANCH, 4), true),
+		new Recipe(Furniture.of("tea_table").asItem(), 1, Map.of(WoodlandItems.BRANCH, 4, WoodlandItems.RIVER_CLAY, 2), true),
+		new Recipe(Furniture.of("writing_desk").asItem(), 1, Map.of(WoodlandItems.BRANCH, 7), true),
+		new Recipe(Furniture.of("paper_lamp").asItem(), 1, Map.of(WoodlandItems.DRY_REED, 4, WoodlandItems.BRANCH, 1), true),
+		new Recipe(Furniture.of("mushroom_lamp").asItem(), 1, Map.of(WoodlandItems.RIVER_CLAY, 4, WoodlandItems.DRY_REED, 1), true),
+		new Recipe(Furniture.of("leaf_mat").asItem(), 2, Map.of(WoodlandItems.DRY_REED, 3), true),
+		new Recipe(Furniture.of("petal_mat").asItem(), 2, Map.of(WoodlandItems.DRY_REED, 3), true),
+		new Recipe(Furniture.of("toy_boat").asItem(), 1, Map.of(WoodlandItems.BRANCH, 3, WoodlandItems.DRY_REED, 1), true),
+		new Recipe(Furniture.of("umbrella_stand").asItem(), 1, Map.of(WoodlandItems.RIVER_CLAY, 3, WoodlandItems.DRY_REED, 1), true),
+		new Recipe(Furniture.of("coat_rack").asItem(), 1, Map.of(WoodlandItems.BRANCH, 4), true),
+		new Recipe(Furniture.of("fruit_bowl").asItem(), 1, Map.of(WoodlandItems.RIVER_CLAY, 4), true),
+		new Recipe(Furniture.of("stone_snail").asItem(), 1, Map.of(WoodlandItems.PEBBLE, 8), true),
+		new Recipe(Furniture.of("rain_drum").asItem(), 1, Map.of(WoodlandItems.BRANCH, 4, WoodlandItems.RIVER_CLAY, 2), true),
+		new Recipe(Furniture.of("puddle_mirror").asItem(), 1, Map.of(WoodlandItems.PEBBLE, 4, WoodlandItems.RIVER_CLAY, 2), true),
 		new Recipe(Items.SPRUCE_PLANKS, 8, Map.of(WoodlandItems.BRANCH, 2)),
 		new Recipe(Items.OAK_PLANKS, 8, Map.of(WoodlandItems.BRANCH, 2)),
 		new Recipe(Items.SPRUCE_FENCE, 6, Map.of(WoodlandItems.BRANCH, 1)),
@@ -55,6 +88,9 @@ public final class Goods {
 		new Ware(Items.LILY_OF_THE_VALLEY, 4, 24), new Ware(Items.ROSE_BUSH, 2, 24), new Ware(Items.PEONY, 2, 24), new Ware(Items.CHERRY_SAPLING, 1, 60),
 		new Ware(Items.BIRCH_SAPLING, 1, 30), new Ware(Items.AZALEA, 2, 30), new Ware(Items.MOSS_BLOCK, 8, 24), new Ware(Items.FLOWER_POT, 2, 16),
 		new Ware(Items.PAINTING, 1, 45), new Ware(Items.BOOKSHELF, 2, 40), new Ware(Items.CANDLE, 4, 24), new Ware(Items.CAMPFIRE, 1, 40),
+		new Ware(Furniture.of("cloth_table").asItem(), 1, 90, 0), new Ware(Furniture.of("brass_clock").asItem(), 1, 120, 0), new Ware(Furniture.of("tea_cabinet").asItem(), 1, 140, 1),
+		new Ware(Furniture.of("rust_armchair").asItem(), 1, 180, 1), new Ware(Furniture.of("display_table").asItem(), 1, 80, 1), new Ware(Furniture.of("wardrobe").asItem(), 1, 200, 2),
+		new Ware(Furniture.of("music_box").asItem(), 1, 260, 2), new Ware(Furniture.of("glass_case").asItem(), 1, 120, 2), new Ware(Furniture.of("curio_cabinet").asItem(), 1, 240, 3),
 		new Ware(Items.CHISELED_BOOKSHELF, 1, 40, 1), new Ware(Items.SCAFFOLDING, 4, 20, 1), new Ware(Items.ITEM_FRAME, 1, 30, 1), new Ware(Items.DECORATED_POT, 1, 45, 1),
 		new Ware(Items.SUNFLOWER, 2, 24, 1), new Ware(Items.LILAC, 2, 24, 1), new Ware(Items.GLOW_LICHEN, 6, 24, 1),
 		new Ware(Items.JUKEBOX, 1, 160, 2), new Ware(Items.MUSIC_DISC_CAT, 1, 220, 2), new Ware(Items.LECTERN, 1, 60, 2), new Ware(Items.LOOM, 1, 60, 2), new Ware(Items.SEA_LANTERN, 2, 60, 2),
@@ -86,6 +122,18 @@ public final class Goods {
 			}
 		}
 		return wares;
+	}
+
+	/** A piece of furniture as a thank-you: something anybody could make. */
+	static Item present(final RandomSource random) {
+		List<Recipe> home = RECIPES.stream().filter(r -> id(r.result).startsWith("woodland:")).toList();
+		return home.get(random.nextInt(home.size())).result;
+	}
+
+	/** Something that can be made but that somebody does not know how to yet; nothing when they know it all. */
+	public static @Nullable Recipe unknown(final Ledger person, final RandomSource random) {
+		List<Recipe> left = RECIPES.stream().filter(r -> !r.known(person)).toList();
+		return left.isEmpty() ? null : left.get(random.nextInt(left.size()));
 	}
 
 	public static String id(final Item item) {

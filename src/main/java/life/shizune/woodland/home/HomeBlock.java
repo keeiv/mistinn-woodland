@@ -1,4 +1,4 @@
-package life.shizune.woodland.block;
+package life.shizune.woodland.home;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

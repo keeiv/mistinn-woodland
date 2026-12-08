@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/wardrobe"
+    },
+    "facing=east": {
+      "model": "woodland:block/wardrobe",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/wardrobe",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/wardrobe",
+      "y": 270
+    }
+  }
+}

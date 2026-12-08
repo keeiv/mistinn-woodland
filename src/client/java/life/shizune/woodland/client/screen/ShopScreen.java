@@ -57,10 +57,11 @@ public final class ShopScreen extends Screen {
 	protected void init() {
 		int half = this.bench ? this.panelWidth() - 20 : this.panelWidth() / 2 - 14;
 		int y = this.top() + 30;
-		int rows = this.bench ? Goods.RECIPES.size() : this.wares.size();
+		List<Goods.Recipe> recipes = Goods.RECIPES.stream().filter(r -> r.known(Valley.of(this.minecraft.player))).toList();
+		int rows = this.bench ? recipes.size() : this.wares.size();
 		this.scroll = Math.clamp(this.scroll, 0, Math.max(0, rows - ROWS));
 		for (int i = this.scroll; i < Math.min(rows, this.scroll + ROWS); i++) {
-			this.addRenderableWidget(this.bench ? this.recipe(Goods.RECIPES.get(i), y, half) : this.ware(this.wares.get(i).split(" "), y, half));
+			this.addRenderableWidget(this.bench ? this.recipe(recipes.get(i), y, half) : this.ware(this.wares.get(i).split(" "), y, half));
 			y += 19;
 		}
 		if (!this.bench) {

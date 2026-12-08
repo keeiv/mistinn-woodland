@@ -3,7 +3,7 @@ package life.shizune.woodland.world;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import life.shizune.woodland.registry.WoodlandBlocks;
+import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import net.minecraft.core.BlockPos;
@@ -97,9 +97,9 @@ public final class Store {
 		b.set(-14, G + 1, 16, Blocks.COMPOSTER).set(-15, G + 3, 14, hanging());
 		if (east > -13) {
 			counter(b, -12, -10, 13);
-			b.set(-12, G + 2, 13, Blocks.POTTED_FERN).set(-10, G + 2, 13, WoodlandBlocks.CLAY_VASE);
-			b.set(-12, G + 1, 16, Blocks.BARREL).set(-11, G + 1, 16, WoodlandBlocks.FOUND_SHELF).set(-10, G + 1, 16, WoodlandBlocks.FOUND_SHELF);
-			b.set(-11, G + 3, 14, hanging()).set(-12, G + 2, 16, WoodlandBlocks.MOSS_LANTERN);
+			b.set(-12, G + 2, 13, Blocks.POTTED_FERN).set(-10, G + 2, 13, Furniture.of("clay_vase"));
+			b.set(-12, G + 1, 16, Blocks.BARREL).set(-11, G + 1, 16, Furniture.of("found_shelf")).set(-10, G + 1, 16, Furniture.of("found_shelf"));
+			b.set(-11, G + 3, 14, hanging()).set(-12, G + 2, 16, Furniture.of("moss_lantern"));
 		}
 	}
 
@@ -122,10 +122,10 @@ public final class Store {
 			}
 		}
 		counter(b, -17, -13, 15);
-		b.set(-17, G + 2, 15, WoodlandBlocks.MOSS_LANTERN).set(-13, G + 2, 15, Blocks.POTTED_FERN);
+		b.set(-17, G + 2, 15, Furniture.of("moss_lantern")).set(-13, G + 2, 15, Blocks.POTTED_FERN);
 		b.box(-17, G + 1, 17, -16, G + 2, 17, Blocks.BARREL).box(-14, G + 1, 17, -12, G + 1, 17, Blocks.BARREL);
 		b.box(-14, G + 2, 17, -12, G + 2, 17, Blocks.BOOKSHELF);
-		b.set(-11, G + 1, 17, WoodlandBlocks.FOUND_SHELF).set(-11, G + 1, 13, WoodlandBlocks.STUMP_TABLE).set(-11, G + 2, 13, WoodlandBlocks.CLAY_VASE);
+		b.set(-11, G + 1, 17, Furniture.of("found_shelf")).set(-11, G + 1, 13, Furniture.of("stump_table")).set(-11, G + 2, 13, Furniture.of("clay_vase"));
 		for (int x = -17; x <= -11; x++) {
 			b.set(x, G + 4, 14, Blocks.STRIPPED_OAK_LOG.defaultBlockState().setValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS, net.minecraft.core.Direction.Axis.X));
 		}
@@ -145,7 +145,7 @@ public final class Store {
 		b.box(-10, G + 1, 14, -10, G + 2, 15, Blocks.CAVE_AIR);
 		b.set(-8, G + 2, 12, Blocks.GLASS_PANE).set(-7, G + 2, 12, Blocks.GLASS_PANE).set(-5, G + 2, 14, Blocks.GLASS_PANE).set(-5, G + 2, 15, Blocks.GLASS_PANE);
 		b.box(-9, G + 4, 14, -6, G + 4, 14, Blocks.STRIPPED_OAK_LOG).set(-8, G + 3, 14, hanging());
-		b.set(-9, G + 1, 16, WoodlandBlocks.TEA_STOVE).set(-7, G + 1, 16, WoodlandBlocks.STUMP_TABLE).set(-7, G + 2, 16, WoodlandBlocks.BOOK_PILE);
-		b.set(-6, G + 1, 16, WoodlandBlocks.BARK_STOOL).set(-6, G + 1, 13, WoodlandBlocks.LEAF_SCREEN).set(-8, G + 1, 14, WoodlandBlocks.REED_MAT).set(-7, G + 1, 14, WoodlandBlocks.REED_MAT);
+		b.set(-9, G + 1, 16, Furniture.of("tea_stove")).set(-7, G + 1, 16, Furniture.of("stump_table")).set(-7, G + 2, 16, Furniture.of("book_pile"));
+		b.set(-6, G + 1, 16, Furniture.of("bark_stool")).set(-6, G + 1, 13, Furniture.of("leaf_screen")).set(-8, G + 1, 14, Furniture.of("reed_mat")).set(-7, G + 1, 14, Furniture.of("reed_mat"));
 	}
 }

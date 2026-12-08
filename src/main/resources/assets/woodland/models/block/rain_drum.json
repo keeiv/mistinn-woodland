@@ -1,0 +1,72 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "s": "woodland:block/rain_drum_side",
+    "t": "woodland:block/rain_drum_top",
+    "particle": "woodland:block/rain_drum_side"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        11,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            2,
+            3,
+            14,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            2,
+            3,
+            14,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            2,
+            3,
+            14,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            2,
+            3,
+            14,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#t"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "m": "woodland:block/puddle_mirror",
+    "particle": "woodland:block/puddle_mirror"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        15
+      ],
+      "to": [
+        16,
+        16,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#m"
+        },
+        "south": {
+          "texture": "#m"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        3,
+        15
+      ],
+      "to": [
+        12,
+        13,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#m",
+          "uv": [
+            4,
+            14,
+            12,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#m",
+          "uv": [
+            4,
+            14,
+            12,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#m",
+          "uv": [
+            4,
+            14,
+            12,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#m",
+          "uv": [
+            4,
+            14,
+            12,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#m",
+          "uv": [
+            4,
+            14,
+            12,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#m",
+          "uv": [
+            4,
+            14,
+            12,
+            15
+          ]
+        }
+      }
+    }
+  ]
+}

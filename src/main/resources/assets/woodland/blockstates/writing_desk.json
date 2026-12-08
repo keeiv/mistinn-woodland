@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/writing_desk"
+    },
+    "facing=east": {
+      "model": "woodland:block/writing_desk",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/writing_desk",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/writing_desk",
+      "y": 270
+    }
+  }
+}

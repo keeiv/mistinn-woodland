@@ -2,11 +2,12 @@ package life.shizune.woodland.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.client.notebook.NotebookScreen;
+import life.shizune.woodland.client.render.DisplayRenderer;
 import life.shizune.woodland.client.render.FloatRenderer;
 import life.shizune.woodland.client.render.GuestRenderer;
 import life.shizune.woodland.client.render.ShadowRenderer;
 import life.shizune.woodland.client.render.WildRenderer;
-import life.shizune.woodland.client.notebook.NotebookScreen;
 import life.shizune.woodland.client.screen.ShopScreen;
 import life.shizune.woodland.client.screen.TalkScreen;
 import life.shizune.woodland.net.Show;
@@ -19,7 +20,9 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 
 /** The client's side of the valley. */
 public final class WoodlandClient implements ClientModInitializer {
@@ -34,6 +37,8 @@ public final class WoodlandClient implements ClientModInitializer {
 		EntityRenderers.register(WoodlandEntities.WILD, WildRenderer::new);
 		EntityRenderers.register(WoodlandEntities.SHADOW, ShadowRenderer::new);
 		EntityRenderers.register(WoodlandEntities.FLOAT, FloatRenderer::new);
+		EntityRenderers.register(WoodlandEntities.SEAT, NoopRenderer::new);
+		BlockEntityRenderers.register(WoodlandEntities.DISPLAY, DisplayRenderer::new);
 		Hud.init();
 		ClientPlayNetworking.registerGlobalReceiver(Show.TYPE, (show, context) -> show(context.client(), show));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> {

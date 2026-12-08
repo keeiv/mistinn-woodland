@@ -1,7 +1,13 @@
 package life.shizune.woodland.registry;
 
+import java.util.Set;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.guest.GuestEntity;
+import life.shizune.woodland.home.DisplayBlock;
+import life.shizune.woodland.home.DisplayEntity;
+import life.shizune.woodland.home.SeatEntity;
+import life.shizune.woodland.home.StorageBlock;
+import life.shizune.woodland.home.StorageEntity;
 import life.shizune.woodland.nature.FloatEntity;
 import life.shizune.woodland.nature.ShadowEntity;
 import life.shizune.woodland.nature.WildEntity;
@@ -15,8 +21,11 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
-/** The mod's entities. None of them is saved: the valley sends its creatures and guests out again wherever somebody is. */
+/** The mod's entities, and what cupboards and stands keep. None of the entities is saved: the valley sends its creatures and guests out again wherever somebody is. */
 public final class WoodlandEntities {
 	/** 林客: everybody who lives in the valley. */
 	public static final EntityType<GuestEntity> GUEST = register("guest",
@@ -31,12 +40,23 @@ public final class WoodlandEntities {
 	public static final EntityType<FloatEntity> FLOAT = register("float",
 		EntityType.Builder.<FloatEntity>of(FloatEntity::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(2).noSave().noSummon().fireImmune());
 
+	/** What holds somebody sitting down. */
+	public static final EntityType<SeatEntity> SEAT = register("seat",
+		EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC).sized(0.1F, 0.1F).passengerAttachments(0.0F).clientTrackingRange(6).noSummon().fireImmune());
+
+	public static final BlockEntityType<StorageEntity> STORAGE = block("storage", StorageEntity::new, StorageBlock.class);
+	public static final BlockEntityType<DisplayEntity> DISPLAY = block("display", DisplayEntity::new, DisplayBlock.class);
+
 	private WoodlandEntities() {
 	}
 
 	public static void init() {
 		FabricDefaultAttributeRegistry.register(GUEST, PathfinderMob.createMobAttributes().add(Attributes.MOVEMENT_SPEED, 0.2).add(Attributes.FOLLOW_RANGE, 64.0)
 			.add(Attributes.STEP_HEIGHT, 1.0));
+	}
+
+	private static <T extends BlockEntity> BlockEntityType<T> block(final String name, final BlockEntityType.BlockEntitySupplier<T> make, final Class<? extends Block> kind) {
+		return Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Woodland.id(name), new BlockEntityType<>(make, Set.copyOf(Furniture.ofKind(kind))));
 	}
 
 	private static <T extends Entity> EntityType<T> register(final String name, final EntityType.Builder<T> builder) {

@@ -17,6 +17,10 @@ public final class WoodlandSounds {
 	public static final SoundEvent HUM = register("guest.hum");
 	public static final SoundEvent PAGE = register("page.turn");
 	public static final SoundEvent CHESTNUT = register("chestnut.count");
+	/** The keeper's tune out of a small box. */
+	public static final SoundEvent MUSIC_BOX = register("block.music_box");
+	/** Rain, as a drum remembers it. */
+	public static final SoundEvent RAIN_DRUM = register("block.rain_drum");
 	public static final Holder<SoundEvent> MUSIC_DAY = registerHolder("music.day");
 	public static final Holder<SoundEvent> MUSIC_NIGHT = registerHolder("music.night");
 	public static final Holder<SoundEvent> MUSIC_TITLE = registerHolder("music.title");

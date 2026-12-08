@@ -1,7 +1,7 @@
 # 來源 / Credits
 
-霧宿：森語的所有素材都是為這個專案做的，沒有使用其他遊戲、材質包或錄音。<br>
-Everything in Mistinn: Woodland was made for this project. Nothing comes from another game, a resource pack or a recording.
+霧宿：森語的素材都是為這個專案做的；筆記本的三張圖來自同一位作者的《霧宿：追放》。沒有使用別人的遊戲、材質包或錄音。<br>
+Everything in Mistinn: Woodland was made for this project, except three pictures for the notebook, which come from Mistinn: Exile by the same author. Nothing comes from anybody else's game, a resource pack or a recording.
 
 ## 聲音與音樂 / Sound and music
 
@@ -23,6 +23,12 @@ All synthesised by script from sine waves and filtered noise, with no samples. E
 
 物品、方塊、林客與標題畫面的像素圖以腳本一筆一筆畫成；林客與家具的模型是這個專案自己的形狀。<br>
 The pixel art for items, blocks, guests and the title screen is drawn stroke by stroke by script. The models of the guests and the furniture are this project's own shapes.
+
+| 來自《追放》 / From Exile | 用在哪裡 / Where it is used |
+|---|---|
+| `gui/notebook/spread.png` | 筆記本的皮面與紙頁；右下角的錨換成了鐘 / the notebook's leather and paper; the anchor in the corner is now a bell |
+| `gui/notebook/tabs.png` | 筆記本的書籤 / its tabs |
+| `gui/notebook/veil.png` | 地圖上還沒散的霧 / the fog still lying on the map |
 
 開場的森之宿茶室與 NULL MERIDIAN 標誌屬於各自的工作室。<br>
 The MoriTeahouse and NULL MERIDIAN marks in the opening belong to their studios.

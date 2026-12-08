@@ -2,6 +2,7 @@ package life.shizune.woodland.client;
 
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.world.FogEdge;
 import life.shizune.woodland.world.Zone;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -18,6 +19,8 @@ public final class Mist {
 	private static final float FAR = 76.0F;
 	/** How far one sees before the bell has rung. */
 	private static final float SILENT = 26.0F;
+	/** How near the ridge the fog begins for somebody in creative or watching. */
+	private static final double RIDGE_NEAR = 24.0;
 
 	private static float end = -1.0F;
 
@@ -28,13 +31,35 @@ public final class Mist {
 		end = -1.0F;
 	}
 
+	/** For those who may climb out of the valley it stays clear, until the ridge at the end of the map is near. */
+	private static void ridge(final FogData fog, final double left) {
+		end = -1.0F;
+		if (left < RIDGE_NEAR) {
+			float far = (float) Mth.lerp(Mth.clamp(left / RIDGE_NEAR, 0.0, 1.0), 5.0, FAR * 2.0);
+			fog.environmentalStart = Math.min(fog.environmentalStart, far * 0.2F);
+			close(fog, far);
+		}
+	}
+
+	private static void close(final FogData fog, final float far) {
+		fog.environmentalEnd = Math.min(fog.environmentalEnd, far);
+		fog.renderDistanceStart = Math.min(fog.renderDistanceStart, far * 0.6F);
+		fog.renderDistanceEnd = Math.min(fog.renderDistanceEnd, far);
+		fog.skyEnd = Math.min(fog.skyEnd, far);
+		fog.cloudEnd = Math.min(fog.cloudEnd, far);
+	}
+
 	public static void apply(final FogData fog, final Camera camera) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null || mc.player == null) {
 			return;
 		}
 		Ledger valley = Valley.of(mc.level);
-		if (!valley.has("made") || mc.player.isCreative() || mc.player.isSpectator()) {
+		if (!valley.has("made")) {
+			return;
+		}
+		if (mc.player.isCreative() || mc.player.isSpectator()) {
+			ridge(fog, -FogEdge.beyond(mc.player, camera.position().x, camera.position().z));
 			return;
 		}
 		double outside = Zone.outside(camera.position().x, camera.position().z, Valley.parts(valley));
@@ -44,10 +69,6 @@ public final class Mist {
 		// it draws back like a sheet, over a few seconds
 		end = end < 0.0F ? want : end + (want - end) * 0.012F;
 		fog.environmentalStart = Math.min(fog.environmentalStart, end * 0.25F);
-		fog.environmentalEnd = Math.min(fog.environmentalEnd, end);
-		fog.renderDistanceStart = Math.min(fog.renderDistanceStart, end * 0.6F);
-		fog.renderDistanceEnd = Math.min(fog.renderDistanceEnd, end);
-		fog.skyEnd = Math.min(fog.skyEnd, end);
-		fog.cloudEnd = Math.min(fog.cloudEnd, end);
+		close(fog, end);
 	}
 }

@@ -6,7 +6,7 @@ import life.shizune.woodland.client.render.FloatRenderer;
 import life.shizune.woodland.client.render.GuestRenderer;
 import life.shizune.woodland.client.render.ShadowRenderer;
 import life.shizune.woodland.client.render.WildRenderer;
-import life.shizune.woodland.client.screen.NotebookScreen;
+import life.shizune.woodland.client.notebook.NotebookScreen;
 import life.shizune.woodland.client.screen.ShopScreen;
 import life.shizune.woodland.client.screen.TalkScreen;
 import life.shizune.woodland.net.Show;
@@ -46,7 +46,7 @@ public final class WoodlandClient implements ClientModInitializer {
 			}
 			Valley.see(Valley.of(mc.level));
 			while (NOTEBOOK.consumeClick()) {
-				mc.gui.setScreen(new NotebookScreen(false));
+				mc.gui.setScreen(new NotebookScreen());
 			}
 		});
 	}

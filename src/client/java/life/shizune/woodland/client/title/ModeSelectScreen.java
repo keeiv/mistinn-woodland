@@ -5,6 +5,7 @@ import java.util.List;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.guest.Story;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.Screen;
@@ -20,15 +21,17 @@ import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPreset;
 
-/** Asked when a valley is made: the story or the free valley, and which clock it keeps. */
+/**
+ * Asked when a valley is made, the way Mistinn: Exile asks: the story or the free valley, each on a dark card over the
+ * darkened title picture. Whichever is picked goes on to whose time the valley keeps ({@link ClockSelectScreen}).
+ */
 public final class ModeSelectScreen extends Screen {
 	public static final ResourceKey<WorldPreset> PRESET = ResourceKey.create(Registries.WORLD_PRESET, Woodland.id("valley"));
+	static final int CARD_H = 124;
 	private static final int CARD_W = 190;
-	private static final int CARD_H = 144;
-	private static final int GAP = 16;
+	private static final int GAP = 14;
 
 	private final Screen back;
-	private boolean ownClock;
 
 	public ModeSelectScreen(final Screen back) {
 		super(Component.translatable("mode.woodland.title"));
@@ -37,22 +40,21 @@ public final class ModeSelectScreen extends Screen {
 
 	@Override
 	protected void init() {
-		int card = Math.min(CARD_W, (this.width - GAP - 24) / 2);
-		int x = (this.width - 2 * card - GAP) / 2;
-		int y = this.height / 2 - CARD_H / 2 - 12;
-		this.addRenderableWidget(new ChoiceCard(x, y, card, CARD_H, Component.translatable("mode.woodland.story"), Component.translatable("mode.woodland.story.desc"),
-			"valley", 0x3F8F78, () -> create(this.minecraft, false, this.ownClock)));
-		this.addRenderableWidget(new ChoiceCard(x + card + GAP, y, card, CARD_H, Component.translatable("mode.woodland.free"),
-			Component.translatable("mode.woodland.free.desc"), "new", 0xE0913A, () -> create(this.minecraft, true, this.ownClock)));
-		this.addRenderableWidget(new MenuButton(x, y + CARD_H + 12, 2 * card + GAP, this.clock(), () -> {
-			this.ownClock = !this.ownClock;
-			this.rebuildWidgets();
-		}));
-		this.addRenderableWidget(new MenuButton(x, y + CARD_H + 36, 120, Component.translatable("gui.back"), this::onClose));
+		int[] at = row(this.width, this.height);
+		this.addRenderableWidget(new ChoiceCard(at[0], at[2], at[3], CARD_H, "mode.woodland.story", ChoiceCard.GOLD, () -> this.pick(false)));
+		this.addRenderableWidget(new ChoiceCard(at[1], at[2], at[3], CARD_H, "mode.woodland.free", ChoiceCard.VERDIGRIS, () -> this.pick(true)));
 	}
 
-	private Component clock() {
-		return Component.translatable(this.ownClock ? "clock.woodland.own" : "clock.woodland.forest");
+	/** Picks a mode as a click would, and goes on to the clock. */
+	public void pick(final boolean free) {
+		this.minecraft.gui.setScreen(new ClockSelectScreen(this, own -> create(this.minecraft, free, own)));
+	}
+
+	/** Where two cards stand side by side: both lefts, their top and their width. */
+	static int[] row(final int width, final int height) {
+		int card = Math.min(CARD_W, (width - GAP - 24) / 2);
+		int x = (width - 2 * card - GAP) / 2;
+		return new int[] {x, x + card + GAP, height / 2 - CARD_H / 2 + 6, card};
 	}
 
 	/** Makes a valley and goes there. */
@@ -83,13 +85,25 @@ public final class ModeSelectScreen extends Screen {
 
 	@Override
 	public void extractBackground(final GuiGraphicsExtractor g, final int mouseX, final int mouseY, final float a) {
-		WoodBackdrop.draw(g, this.width, this.height, WoodBackdrop.look(mouseX, this.width), WoodBackdrop.look(mouseY, this.height));
-		g.fill(0, 0, this.width, this.height, 0x60081212);
+		backdrop(g, this.width, this.height, mouseX, mouseY);
+	}
+
+	/** The clearing behind both questions, darkened. */
+	static void backdrop(final GuiGraphicsExtractor g, final int width, final int height, final int mouseX, final int mouseY) {
+		WoodBackdrop.draw(g, width, height, WoodBackdrop.look(mouseX, width), WoodBackdrop.look(mouseY, height));
+		g.fill(0, 0, width, height, 0x70080A0E);
+	}
+
+	/** The question over the cards, and a word about it under them. */
+	static void words(final GuiGraphicsExtractor g, final Font font, final int width, final int height, final Component title, final Component hint) {
+		int top = row(width, height)[2];
+		g.text(font, title, (width - font.width(title)) / 2, top - 22, 0xFFE4DED0, true);
+		g.text(font, hint, (width - font.width(hint)) / 2, top + CARD_H + 10, 0xFF8E887C, false);
 	}
 
 	@Override
 	public void extractRenderState(final GuiGraphicsExtractor g, final int mouseX, final int mouseY, final float a) {
 		super.extractRenderState(g, mouseX, mouseY, a);
-		g.centeredText(this.font, this.title, this.width / 2, this.height / 2 - CARD_H / 2 - 32, 0xFFEDE6D0);
+		words(g, this.font, this.width, this.height, this.title, Component.translatable("mode.woodland.hint"));
 	}
 }

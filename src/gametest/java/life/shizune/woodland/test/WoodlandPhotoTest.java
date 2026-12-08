@@ -2,8 +2,9 @@ package life.shizune.woodland.test;
 
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Supplier;
-import life.shizune.woodland.client.screen.NotebookScreen;
+import life.shizune.woodland.client.notebook.NotebookScreen;
 import life.shizune.woodland.client.title.IntroScreen;
 import life.shizune.woodland.client.title.ModeSelectScreen;
 import life.shizune.woodland.client.title.NullMeridianIntroScreen;
@@ -40,6 +41,9 @@ public final class WoodlandPhotoTest implements FabricClientGameTest {
 			speak(context, language);
 			this.still(context, () -> new WoodlandTitleScreen(), "title_" + language, 40);
 			this.still(context, () -> new ModeSelectScreen(null), "modes_" + language, 5);
+			context.runOnClient(mc -> ((ModeSelectScreen) mc.gui.screen()).pick(false));
+			context.waitTicks(5);
+			take(context, "clock_" + language);
 		}
 		context.runOnClient(mc -> IntroScreen.freeze(3.2F));
 		this.still(context, () -> new TeahouseIntroScreen(() -> { }), "intro_teahouse", 5);
@@ -112,8 +116,9 @@ public final class WoodlandPhotoTest implements FabricClientGameTest {
 		visit.on(Errands::openBench);
 		context.waitTicks(10);
 		visit.photo("screen_bench_" + language);
-		this.still(context, () -> new NotebookScreen(false), "screen_words_" + language, 5);
-		this.still(context, () -> new NotebookScreen(true), "screen_people_" + language, 5);
+		for (NotebookScreen.Tab tab : NotebookScreen.tabs()) {
+			this.still(context, () -> new NotebookScreen(tab), "screen_" + tab.name().toLowerCase(Locale.ROOT) + "_" + language, 5);
+		}
 		context.setScreen(() -> null);
 	}
 

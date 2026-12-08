@@ -13,7 +13,7 @@ import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 /** The small good each dish does, for a few minutes: nothing anybody needs, only something nice to have. */
 final class Dishes {
 	static final List<String> ALL = List.of("rice_ball", "root_candy", "bean_soup", "pumpkin_bun", "stick_bread", "mist_porridge",
-		"bean_cake", "tea_jelly", "petal_biscuit", "walnut_mochi", "pumpkin_pot", "picnic_box");
+		"bean_cake", "tea_jelly", "petal_biscuit", "walnut_mochi", "pumpkin_pot", "picnic_box", "birthday_cake");
 	private static final int MINUTE = 1200;
 
 	private Dishes() {

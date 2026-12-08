@@ -7,7 +7,8 @@
 	"entrypoints": {
 		"fabric-gametest": ["life.shizune.woodland.test.WoodlandServerBootTest"],
 		"fabric-client-gametest": ["life.shizune.woodland.test.WoodlandSmokeTest", "life.shizune.woodland.test.WoodlandTitleTest", "life.shizune.woodland.test.WoodlandModesTest", "life.shizune.woodland.test.WoodlandFurnitureTest", "life.shizune.woodland.test.WoodlandPostTest", "life.shizune.woodland.test.WoodlandGardenTest",
-			"life.shizune.woodland.test.WoodlandCallerTest", "life.shizune.woodland.test.WoodlandWorksTest", "life.shizune.woodland.test.WoodlandWishTest", "life.shizune.woodland.test.WoodlandEveningTest", "life.shizune.woodland.test.WoodlandSeasonTest", "life.shizune.woodland.test.WoodlandOutsideTest", "life.shizune.woodland.test.WoodlandPlayTest", "life.shizune.woodland.test.WoodlandHouseTest", "life.shizune.woodland.test.WoodlandStoryTest", "life.shizune.woodland.test.WoodlandPhotoTest"]
+			"life.shizune.woodland.test.WoodlandCallerTest", "life.shizune.woodland.test.WoodlandWorksTest", "life.shizune.woodland.test.WoodlandWishTest", "life.shizune.woodland.test.WoodlandEveningTest", "life.shizune.woodland.test.WoodlandSeasonTest", "life.shizune.woodland.test.WoodlandOutsideTest", "life.shizune.woodland.test.WoodlandPlayTest",
+			"life.shizune.woodland.test.WoodlandHallTest", "life.shizune.woodland.test.WoodlandOldTest", "life.shizune.woodland.test.WoodlandHouseTest", "life.shizune.woodland.test.WoodlandStoryTest", "life.shizune.woodland.test.WoodlandPhotoTest"]
 	},
 	"mixins": ["woodland-test.mixins.json"],
 	"depends": { "woodland": "*" }

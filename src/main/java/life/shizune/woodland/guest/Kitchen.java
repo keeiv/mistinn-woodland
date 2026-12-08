@@ -16,6 +16,7 @@ public final class Kitchen {
 		dish("pumpkin_bun", false, Map.of(crop("fist_pumpkin"), 1, crop("mist_rice"), 1)),
 		dish("stick_bread", false, Map.of(crop("mist_rice"), 2, WoodlandItems.BRANCH, 1)),
 		dish("mist_porridge", false, Map.of(crop("mist_rice"), 1, WoodlandItems.PINE_TEA, 1)),
+		dish("birthday_cake", false, Map.of(crop("mist_rice"), 1, crop("honeyroot"), 1, crop("dusk_bean"), 1)),
 		dish("bean_cake", true, Map.of(crop("dusk_bean"), 2, crop("mist_rice"), 1)),
 		dish("tea_jelly", true, Map.of(WoodlandItems.PLUM_TEA, 1, crop("honeyroot"), 1)),
 		dish("petal_biscuit", true, Map.of(crop("mist_rice"), 1, Plants.flower(Hue.PINK, "chimebell").asItem(), 1)),

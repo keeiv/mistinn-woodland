@@ -32,6 +32,16 @@ final class ValleyVisit implements AutoCloseable {
 		context.waitTicks(40);
 	}
 
+	/** A valley that is already among the saves. */
+	ValleyVisit(final ClientGameTestContext context, final String world) {
+		this.context = context;
+		context.runOnClient(mc -> mc.createWorldOpenFlows().openWorld(world, () -> {
+			throw new AssertionError("the world would not open");
+		}));
+		context.waitFor(mc -> mc.player != null && mc.level != null && mc.gui.screen() == null, OPENING);
+		context.waitTicks(40);
+	}
+
 	/** Something done on the server's own thread, with the one player there; a failure in it fails the test. */
 	<T> T server(final Function<ServerPlayer, T> what) {
 		CompletableFuture<T> done = new CompletableFuture<>();

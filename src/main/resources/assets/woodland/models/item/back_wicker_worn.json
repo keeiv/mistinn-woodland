@@ -1,0 +1,136 @@
+{
+  "textures": {
+    "s": "woodland:block/pack_wicker",
+    "t": "woodland:block/pack_wicker_top",
+    "particle": "woodland:block/pack_wicker"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        3,
+        2.5
+      ],
+      "to": [
+        11.5,
+        13,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            4,
+            3,
+            11,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            4,
+            3,
+            11,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            4,
+            3,
+            11,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            4,
+            3,
+            11,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#s",
+          "uv": [
+            4,
+            4,
+            11,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        12,
+        2
+      ],
+      "to": [
+        12,
+        13.6,
+        8.2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            4,
+            0,
+            12,
+            1.6
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            4,
+            0,
+            12,
+            1.6
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            4,
+            0,
+            12,
+            1.6
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            4,
+            0,
+            12,
+            1.6
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            2,
+            3,
+            14,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#s",
+          "uv": [
+            4,
+            0,
+            12,
+            6
+          ]
+        }
+      }
+    }
+  ]
+}

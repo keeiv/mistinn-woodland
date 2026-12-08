@@ -2,6 +2,7 @@ package life.shizune.woodland.nature;
 
 import java.util.ArrayList;
 import java.util.List;
+import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
@@ -130,6 +131,10 @@ public final class Nature {
 	private static void material(final ServerLevel level, final Player player) {
 		Vec3 spot = spot(level, player, 9.0, 30.0);
 		if (spot == null || !level.getFluidState(BlockPos.containing(spot.x, spot.y - 0.5, spot.z)).isEmpty()) {
+			return;
+		}
+		if (level.isRainingAt(BlockPos.containing(spot)) && level.getRandom().nextInt(10) == 0) {
+			level.addFreshEntity(WildEntity.material(level, new ItemStack(Furniture.of("hum_seed")), spot));
 			return;
 		}
 		// reeds and clay near water, branches and pebbles anywhere

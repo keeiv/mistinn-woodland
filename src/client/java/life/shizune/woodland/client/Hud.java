@@ -6,9 +6,11 @@ import java.util.Deque;
 import java.util.List;
 import java.util.Locale;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.client.render.ShadowLampRenderer;
 import life.shizune.woodland.client.screen.Lines;
 import life.shizune.woodland.client.screen.Panel;
 import life.shizune.woodland.client.screen.TalkScreen;
+import life.shizune.woodland.nature.Species;
 import life.shizune.woodland.net.Show;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
@@ -107,6 +109,14 @@ final class Hud {
 		Ledger valley = Valley.of(mc.level);
 		if (valley.has(Valley.RUNG) && (mc.gui.screen() == null || mc.gui.screen() instanceof TalkScreen)) {
 			corner(g, mc.font, valley, mc);
+		}
+		Species shadow = ShadowLampRenderer.read();
+		if (shadow != null && mc.gui.screen() == null) {
+			Component name = Component.translatable("item.woodland." + shadow.id());
+			int half = mc.font.width(name) / 2;
+			int y = g.guiHeight() / 2 + 14;
+			g.fill(g.guiWidth() / 2 - half - 6, y - 3, g.guiWidth() / 2 + half + 6, y + 11, 0x96081414);
+			g.text(mc.font, name, g.guiWidth() / 2 - half, y, Panel.TEXT, true);
 		}
 		told(g, mc.font);
 	}

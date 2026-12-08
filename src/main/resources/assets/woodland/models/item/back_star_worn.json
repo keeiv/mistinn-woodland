@@ -1,0 +1,88 @@
+{
+  "textures": {
+    "s": "woodland:block/pack_star",
+    "particle": "woodland:block/pack_star"
+  },
+  "elements": [
+    {
+      "from": [
+        2.5,
+        2.5,
+        6.9
+      ],
+      "to": [
+        13.5,
+        13.5,
+        6.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s"
+        },
+        "south": {
+          "texture": "#s"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        2.5,
+        6
+      ],
+      "to": [
+        13.5,
+        13.5,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s"
+        },
+        "south": {
+          "texture": "#s"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        2.5,
+        5.1
+      ],
+      "to": [
+        13.5,
+        13.5,
+        5.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s"
+        },
+        "south": {
+          "texture": "#s"
+        }
+      }
+    },
+    {
+      "from": [
+        2.5,
+        2.5,
+        7.8
+      ],
+      "to": [
+        13.5,
+        13.5,
+        7.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s"
+        },
+        "south": {
+          "texture": "#s"
+        }
+      }
+    }
+  ]
+}

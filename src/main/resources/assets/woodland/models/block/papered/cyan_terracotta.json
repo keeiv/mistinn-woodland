@@ -1,0 +1,27 @@
+{
+  "ambientocclusion": true,
+  "textures": {
+    "t": "minecraft:block/cyan_terracotta",
+    "particle": "minecraft:block/cyan_terracotta"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "cullface": "north"
+        }
+      }
+    }
+  ]
+}

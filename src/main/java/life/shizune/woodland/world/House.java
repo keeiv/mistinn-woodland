@@ -3,6 +3,8 @@ package life.shizune.woodland.world;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
+import life.shizune.woodland.registry.Wallpapers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
@@ -21,12 +23,14 @@ public final class House {
 	private static final int[] PRICES = {400, 900, 1800, 3200, 5000, 8000};
 	public static final int MOST = PRICES.length;
 	/** What can be chosen about it, in the order it is kept in. */
-	public static final List<String> PARTS = List.of("wall", "roof", "door", "floor");
+	public static final List<String> PARTS = List.of("wall", "roof", "door", "floor", "paper");
 	/** What changing one of those costs while the house is not paid off. */
 	public static final int RESTYLE = 60;
 
 	private static final int F = ValleyShape.GROUND + 1;
 	private static final int BITS = 4;
+	/** The last of the {@link #PARTS}: which paper the rooms have, with none at nought. */
+	private static final int PAPER = 4;
 
 	private static final List<Block> WALLS = List.of(Blocks.STRIPPED_SPRUCE_WOOD, Blocks.CALCITE, Blocks.BIRCH_PLANKS, Blocks.BRICKS, Blocks.MUD_BRICKS, Blocks.STRIPPED_CHERRY_WOOD,
 		Blocks.DYED_TERRACOTTA.cyan(), Blocks.MOSSY_STONE_BRICKS);
@@ -53,7 +57,7 @@ public final class House {
 
 	/** Which of the choices a code holds for one of the {@link #PARTS}. */
 	public static int choice(final int code, final int part) {
-		return (code >> BITS * (part + 1) & (1 << BITS) - 1) % WALLS.size();
+		return (code >> BITS * (part + 1) & (1 << BITS) - 1) % choices(part);
 	}
 
 	public static int with(final int code, final int part, final int choice) {
@@ -61,8 +65,19 @@ public final class House {
 		return code & ~((1 << BITS) - 1 << shift) | choice << shift;
 	}
 
-	public static List<Block> choices(final int part) {
-		return List.of(WALLS, ROOFS, DOORS, FLOORS).get(part);
+	/** How many things there are to choose from for a part. */
+	public static int choices(final int part) {
+		return part == PAPER ? Wallpapers.ALL.size() + 1 : WALLS.size();
+	}
+
+	/** What a choice looks like in the hand; not for paper, which has none. */
+	public static Block shown(final int part, final int choice) {
+		return List.of(WALLS, ROOFS, DOORS, FLOORS).get(part).get(choice);
+	}
+
+	/** Everything there can be paper on. */
+	public static List<Block> papered() {
+		return Stream.concat(WALLS.stream(), Stream.of(Blocks.COBBLESTONE)).toList();
 	}
 
 	/** The price of the next piece after a stage. */
@@ -73,7 +88,7 @@ public final class House {
 	static Map<BlockPos, BlockState> plan(final int code) {
 		int stage = stage(code);
 		Carpentry.Look look = new Carpentry.Look(WALLS.get(choice(code, 0)), POSTS.get(choice(code, 0)), Blocks.COBBLESTONE, FLOORS.get(choice(code, 3)),
-			ROOFS.get(choice(code, 1)), RIDGES.get(choice(code, 1)));
+			ROOFS.get(choice(code, 1)), RIDGES.get(choice(code, 1)), choice(code, PAPER));
 		Blueprint b = new Blueprint();
 		List<Carpentry.Wing> wings = new ArrayList<>();
 		wings.add(stage == 0 ? new Carpentry.Wing(13, -15, 19, -10, F + 3, true) : new Carpentry.Wing(13, -17, 21, -10, stage >= 5 ? F + 7 : F + 3, true));

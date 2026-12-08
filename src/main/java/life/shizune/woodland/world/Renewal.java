@@ -13,6 +13,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -31,6 +32,8 @@ public final class Renewal {
 			if (server.getTickCount() % 20 == 0 && valley(server)) {
 				House.SITE.work(server.overworld());
 				Store.SITE.work(server.overworld());
+				Hall.want(server);
+				Hall.SITE.work(server.overworld());
 				if (Valley.of(server).has("work/footbath")) {
 					steam(server.overworld());
 				}
@@ -68,6 +71,24 @@ public final class Renewal {
 			Rim.build(server.overworld());
 			Valley.change(server, l -> l.with("renewed/3"));
 		}
+		if (valley(server) && !Valley.of(server).has("renewed/4")) {
+			seams(server.overworld());
+			Valley.change(server, l -> l.with("renewed/4"));
+		}
+	}
+
+	/** Panes and fences at the edge of a chunk were set before their neighbours were there, and only reached half way. */
+	private static void seams(final ServerLevel level) {
+		Blueprint.VALLEY.blocks().forEach((pos, state) -> {
+			boolean edge = (pos.getX() & 15) % 15 == 0 || (pos.getZ() & 15) % 15 == 0;
+			BlockState there = edge && !state.isAir() ? level.getBlockState(pos) : state;
+			if (edge && !state.isAir() && there.is(state.getBlock())) {
+				BlockState joined = Block.updateFromNeighbourShapes(there, level, pos);
+				if (joined != there && !joined.isAir()) {
+					level.setBlock(pos, joined, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+				}
+			}
+		});
 	}
 
 	/** The bed, the chest and the lamp in the first room are the traveller's own, and the lamp has a beam to hang from. */

@@ -106,5 +106,13 @@
   "harmony_3": {
     "when": "friend:14",
     "gift": "woodland:picture_bell"
+  },
+  "whorl_hall": {
+    "when": "hall:1",
+    "gift": "woodland:shadow_lamp"
+  },
+  "kettle_mist": {
+    "when": "names:6",
+    "gift": "woodland:mist_candy*2"
   }
 }

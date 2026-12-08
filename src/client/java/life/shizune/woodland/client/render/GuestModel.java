@@ -60,6 +60,9 @@ final class GuestModel extends EntityModel<GuestState> {
 				part.xRot += Mth.sin(age * 0.05F + side) * 0.06F + pace * 0.18F * Mth.sin(stride * 2.0F);
 				// a twitch now and then
 				part.zRot += side * Math.max(0.0F, Mth.sin(age * 0.031F + side * 2.0F) - 0.97F) * 8.0F;
+			} else if (name.startsWith("wisp") || name.equals("sprout")) {
+				part.xRot += Mth.sin(age * 0.11F + part.z) * 0.12F;
+				part.zRot += Mth.sin(age * 0.08F + part.z * 2.0F) * 0.1F;
 			} else if (name.startsWith("tail")) {
 				part.yRot += Mth.sin(age * 0.06F) * 0.12F + Mth.sin(stride) * 0.2F * pace;
 			}

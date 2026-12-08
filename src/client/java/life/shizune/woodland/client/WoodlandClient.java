@@ -3,13 +3,17 @@ package life.shizune.woodland.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.client.notebook.NotebookScreen;
+import life.shizune.woodland.client.render.BackLayer;
 import life.shizune.woodland.client.render.BoatRenderer;
 import life.shizune.woodland.client.render.DisplayRenderer;
 import life.shizune.woodland.client.render.FloatRenderer;
 import life.shizune.woodland.client.render.GuestRenderer;
+import life.shizune.woodland.client.render.MistlingRenderer;
+import life.shizune.woodland.client.render.ShadowLampRenderer;
 import life.shizune.woodland.client.render.ShadowRenderer;
 import life.shizune.woodland.client.render.WildRenderer;
 import life.shizune.woodland.client.screen.BrewScreen;
+import life.shizune.woodland.client.screen.MistlingScreen;
 import life.shizune.woodland.client.screen.ShopScreen;
 import life.shizune.woodland.client.screen.TalkScreen;
 import life.shizune.woodland.client.screen.TuneScreen;
@@ -25,11 +29,13 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import org.jspecify.annotations.Nullable;
 
 /** The client's side of the valley. */
@@ -49,8 +55,15 @@ public final class WoodlandClient implements ClientModInitializer {
 		EntityRenderers.register(WoodlandEntities.SHADOW, ShadowRenderer::new);
 		EntityRenderers.register(WoodlandEntities.BOAT, BoatRenderer::new);
 		EntityRenderers.register(WoodlandEntities.FLOAT, FloatRenderer::new);
+		EntityRenderers.register(WoodlandEntities.MISTLING, MistlingRenderer::new);
 		EntityRenderers.register(WoodlandEntities.SEAT, NoopRenderer::new);
 		BlockEntityRenderers.register(WoodlandEntities.DISPLAY, DisplayRenderer::new);
+		BlockEntityRenderers.register(WoodlandEntities.SHADOW_LAMP, ShadowLampRenderer::new);
+		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+			if (renderer instanceof AvatarRenderer<?> avatar) {
+				helper.register(new BackLayer<>(avatar, context));
+			}
+		});
 		Hud.init();
 		Colours.init();
 		ClientPlayNetworking.registerGlobalReceiver(Show.TYPE, (show, context) -> show(context.client(), show));
@@ -98,6 +111,7 @@ public final class WoodlandClient implements ClientModInitializer {
 			case Show.TUNE -> mc.gui.setScreen(new TuneScreen(show.about(), show.options()));
 			case Show.BREW -> mc.gui.setScreen(new BrewScreen());
 			case Show.SPARK -> Sparks.open(mc, show.options());
+			case Show.MISTLING -> mc.gui.setScreen(new MistlingScreen());
 			case Show.TALE -> Hud.tell(show);
 			default -> Woodland.LOGGER.warn("The server asked to show {}, which this version does not know", show.what());
 		}

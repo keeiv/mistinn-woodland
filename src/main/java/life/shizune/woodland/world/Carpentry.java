@@ -1,6 +1,8 @@
 package life.shizune.woodland.world;
 
+import java.util.ArrayList;
 import java.util.List;
+import life.shizune.woodland.registry.Wallpapers;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -48,7 +50,7 @@ final class Carpentry {
 	}
 
 	/** What a building is made of. */
-	record Look(Block wall, Block post, Block foot, Block floor, Block roof, Block ridge) {
+	record Look(Block wall, Block post, Block foot, Block floor, Block roof, Block ridge, int paper) {
 	}
 
 	private Carpentry() {
@@ -89,9 +91,26 @@ final class Carpentry {
 			b.set(x, floor, z, covered ? look.floor : Blocks.GRASS_BLOCK);
 		}
 		for (int y = floor + 1; covered && y < height; y++) {
-			b.set(x, y, z, within ? Blocks.AIR : corner ? look.post : y == floor + 1 ? look.foot : look.wall);
+			if (within || corner) {
+				b.set(x, y, z, within ? Blocks.AIR : look.post);
+			} else {
+				b.set(x, y, z, Wallpapers.on(y == floor + 1 ? look.foot : look.wall, look.paper, rooms(wings, x, y, z)));
+			}
 		}
 		b.set(x, height, z, over.roof(x, z, look));
+	}
+
+	/** The sides of a wall that look into a room at this height. */
+	private static List<Direction> rooms(final List<Wing> wings, final int x, final int y, final int z) {
+		List<Direction> rooms = new ArrayList<>();
+		for (Direction side : Direction.Plane.HORIZONTAL) {
+			int nx = x + side.getStepX();
+			int nz = z + side.getStepZ();
+			if (wings.stream().anyMatch(w -> w.within(nx, nz)) && wings.stream().mapToInt(w -> w.rise(nx, nz) < 0 ? 0 : w.top + 1 + w.rise(nx, nz)).max().orElse(0) > y) {
+				rooms.add(side);
+			}
+		}
+		return rooms;
 	}
 
 	/** A door with both its halves, opening outwards to a side. */

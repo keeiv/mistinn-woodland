@@ -210,6 +210,8 @@ def consistency():
     for block in sorted(p.stem for p in (MOD / "blockstates").glob("*.json")):
         # a wall sign is named after its sign, as the game does
         shown = block.replace("_wall_", "_") if "_wall_" in block and block.endswith("sign") else block
+        # every papered wall is simply a papered wall
+        shown = "papered" if block.startswith("papered_") else shown
         for code in lang:
             if f"block.woodland.{shown}" not in lang[code]:
                 problems.append(f"block {block}: no name in {code}.json. Players would read block.woodland.{shown} instead.")

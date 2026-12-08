@@ -49,6 +49,8 @@ public final class Errands {
 		Overheard.init();
 		Hiding.init();
 		Music.init();
+		Mistlings.init();
+		NameDays.init();
 		ServerPlayNetworking.registerGlobalReceiver(Ask.TYPE, (ask, context) -> answer(context.player(), ask));
 	}
 
@@ -75,6 +77,7 @@ public final class Errands {
 					Homestead.answer(player, burr, ask);
 				}
 			}
+			case "mistname", "miststay" -> Mistlings.answer(player, ask.what(), ask.about());
 			case "note" -> Music.note(player, many - 1);
 			case "brewed" -> {
 				GuestEntity kettle = near(player, "kettle");
@@ -221,6 +224,9 @@ public final class Errands {
 		}
 		if (held.isEmpty() || held.is(WoodlandItems.REED_ROD) || held.is(WoodlandItems.BELL_HEART) || held.is(WoodlandItems.PARCEL) || WoodlandItems.LOST.contains(held.getItem())) {
 			say(player, guest, List.of(Component.translatable("talk.woodland.gift.empty")));
+			return;
+		}
+		if (NameDays.cake(player, guest, held)) {
 			return;
 		}
 		Component name = held.getHoverName();

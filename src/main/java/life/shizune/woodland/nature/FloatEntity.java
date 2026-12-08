@@ -10,6 +10,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.InterpolationHandler;
+import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -39,6 +41,11 @@ public final class FloatEntity extends Entity {
 		Vec3 look = owner.getLookAngle();
 		this.setPos(owner.getEyePosition().add(look.scale(0.6)));
 		this.setDeltaMovement(look.scale(0.62).add(0.0, 0.22, 0.0));
+	}
+
+	@Override
+	protected InterpolationHandler createInterpolationHandler() {
+		return LinearInterpolationHandler.create(this, 2);
 	}
 
 	@Override

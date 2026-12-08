@@ -15,6 +15,8 @@ All synthesised by script from sine waves and filtered noise, with no samples. E
 | `hum.ogg` | 林客哼的音，音高依各人而定 / a guest's hum, pitched for each of them |
 | `page.ogg` | 翻頁 / a page turning |
 | `chestnut.ogg` | 數栗子 / chestnuts counted |
+| `music_box.ogg` | 音樂盒 / the music box |
+| `rain_drum.ogg` | 雨鼓 / the rain drum |
 | `music/title.ogg` | 標題畫面 / the title screen |
 | `music/day_1.ogg`, `music/day_2.ogg` | 白天 / day |
 | `music/night_1.ogg`, `music/night_2.ogg` | 夜晚 / night |

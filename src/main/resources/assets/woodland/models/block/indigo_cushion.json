@@ -1,0 +1,130 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "c": "woodland:block/cloth_indigo",
+    "particle": "woodland:block/cloth_indigo"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        3,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#c",
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ]
+        },
+        "south": {
+          "texture": "#c",
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ]
+        },
+        "east": {
+          "texture": "#c",
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ]
+        },
+        "west": {
+          "texture": "#c",
+          "uv": [
+            1,
+            6,
+            15,
+            9
+          ]
+        },
+        "up": {
+          "texture": "#c",
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#c"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        3,
+        2
+      ],
+      "to": [
+        14,
+        4,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#c",
+          "uv": [
+            2,
+            5,
+            14,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#c",
+          "uv": [
+            2,
+            5,
+            14,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#c",
+          "uv": [
+            2,
+            5,
+            14,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#c",
+          "uv": [
+            2,
+            5,
+            14,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#c",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 package life.shizune.woodland.block;
 
 import life.shizune.woodland.guest.Errands;
+import life.shizune.woodland.home.HomeBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;

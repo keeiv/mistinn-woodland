@@ -53,7 +53,7 @@ public final class WoodlandItems {
 		block(WoodlandBlocks.VERDIGRIS_BELL);
 		block(WoodlandBlocks.NAME_DESK);
 		block(WoodlandBlocks.WORKBENCH);
-		WoodlandBlocks.HOME.forEach(WoodlandItems::block);
+		Furniture.all().forEach(WoodlandItems::block);
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Woodland.id("main"), FabricCreativeModeTab.builder()
 			.title(Component.translatable("itemGroup.woodland"))
 			.icon(() -> new ItemStack(WoodlandBlocks.VERDIGRIS_BELL))
@@ -64,7 +64,7 @@ public final class WoodlandItems {
 	private static void list(final CreativeModeTab.ItemDisplayParameters parameters, final CreativeModeTab.Output output) {
 		output.accept(REED_ROD);
 		output.accept(WoodlandBlocks.WORKBENCH);
-		WoodlandBlocks.HOME.forEach(output::accept);
+		Furniture.all().forEach(output::accept);
 		MATERIALS.forEach(output::accept);
 		TEAS.forEach(output::accept);
 	}

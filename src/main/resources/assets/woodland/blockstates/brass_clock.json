@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/brass_clock"
+    },
+    "facing=east": {
+      "model": "woodland:block/brass_clock",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/brass_clock",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/brass_clock",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/tea_cabinet"
+    },
+    "facing=east": {
+      "model": "woodland:block/tea_cabinet",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/tea_cabinet",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/tea_cabinet",
+      "y": 270
+    }
+  }
+}

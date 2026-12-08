@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/picture_fish"
+    },
+    "facing=east": {
+      "model": "woodland:block/picture_fish",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/picture_fish",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/picture_fish",
+      "y": 270
+    }
+  }
+}

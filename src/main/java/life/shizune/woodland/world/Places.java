@@ -1,5 +1,6 @@
 package life.shizune.woodland.world;
 
+import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -313,7 +314,7 @@ public final class Places {
 			}
 		}
 		b.set(-34, f + 1, 37, Blocks.SMOKER).set(-33, f + 1, 37, Blocks.BARREL).set(-35, f + 1, 37, Blocks.WATER_CAULDRON.defaultBlockState());
-		b.set(-36, f + 1, 34, WoodlandBlocks.STUMP_TABLE).set(-32, f + 1, 34, WoodlandBlocks.STUMP_TABLE);
+		b.set(-36, f + 1, 34, Furniture.of("stump_table")).set(-32, f + 1, 34, Furniture.of("stump_table"));
 		b.set(-34, f + 5, 35, Blocks.DARK_OAK_FENCE).set(-34, f + 6, 35, Blocks.DARK_OAK_FENCE).set(-34, f + 4, 35, hanging());
 	}
 

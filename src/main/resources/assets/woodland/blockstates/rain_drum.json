@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/rain_drum"
+    },
+    "facing=east": {
+      "model": "woodland:block/rain_drum",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/rain_drum",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/rain_drum",
+      "y": 270
+    }
+  }
+}

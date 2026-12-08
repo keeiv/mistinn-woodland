@@ -1,0 +1,98 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "b": "woodland:block/toy_boat_side",
+    "particle": "woodland:block/toy_boat_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "to": [
+        16,
+        16,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#b"
+        },
+        "south": {
+          "texture": "#b"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        1,
+        6
+      ],
+      "to": [
+        13,
+        4,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#b",
+          "uv": [
+            3,
+            12,
+            13,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#b",
+          "uv": [
+            3,
+            12,
+            13,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#b",
+          "uv": [
+            6,
+            12,
+            10,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#b",
+          "uv": [
+            6,
+            12,
+            10,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#b",
+          "uv": [
+            3,
+            12,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#b",
+          "uv": [
+            3,
+            14,
+            13,
+            15
+          ]
+        }
+      }
+    }
+  ],
+  "ambientocclusion": false
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/rattan_chair"
+    },
+    "facing=east": {
+      "model": "woodland:block/rattan_chair",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/rattan_chair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/rattan_chair",
+      "y": 270
+    }
+  }
+}

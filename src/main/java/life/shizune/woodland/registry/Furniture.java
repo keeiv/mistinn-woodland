@@ -1,0 +1,124 @@
+package life.shizune.woodland.registry;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import life.shizune.woodland.home.CharmBlock;
+import life.shizune.woodland.home.DisplayBlock;
+import life.shizune.woodland.home.HomeBlock;
+import life.shizune.woodland.home.HungBlock;
+import life.shizune.woodland.home.LampBlock;
+import life.shizune.woodland.home.SeatBlock;
+import life.shizune.woodland.home.StorageBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+
+/**
+ * What people put in their homes and gardens. Everything here is kept by its id: where each piece comes from, the bench,
+ * the shop or somebody passing through, is written in {@link life.shizune.woodland.guest.Goods}.
+ */
+public final class Furniture {
+	private static final Map<String, Block> ALL = new LinkedHashMap<>();
+
+	static {
+		plain("stump_table", SoundType.WOOD, 0, 16, 12);
+		seat("bark_stool", SoundType.WOOD, 12, 8, 8);
+		lamp("moss_lantern", SoundType.MOSS, 14, 8, 11);
+		plain("reed_mat", SoundType.WOOL, 0, 16, 1);
+		plain("clay_vase", SoundType.DECORATED_POT, 0, 8, 13);
+		plain("book_pile", SoundType.WOOL, 0, 12, 9);
+		plain("wind_chime", SoundType.COPPER, 0, 8, 16);
+		plain("leaf_screen", SoundType.GRASS, 0, 16, 16);
+		plain("tea_stove", SoundType.STONE, 10, 14, 14);
+		plain("found_shelf", SoundType.WOOD, 0, 16, 16);
+		seat("moss_cushion", SoundType.MOSS, 12, 5, 4);
+		seat("indigo_cushion", SoundType.WOOL, 14, 4, 3);
+		seat("rattan_chair", SoundType.WOOD, 14, 9, 9);
+		seat("rust_armchair", SoundType.WOOL, 16, 8, 8);
+		seat("garden_bench", SoundType.WOOD, 16, 9, 9);
+		seat("mushroom_stool", SoundType.WOOL, 14, 11, 10);
+		seat("acorn_stool", SoundType.WOOD, 12, 10, 10);
+		plain("pale_table", SoundType.WOOD, 0, 16, 15);
+		plain("tea_table", SoundType.WOOD, 0, 16, 8);
+		plain("cloth_table", SoundType.WOOL, 0, 16, 15);
+		plain("writing_desk", SoundType.WOOD, 0, 16, 14);
+		add("tea_cabinet", p -> new StorageBlock(p, 16, 16), SoundType.WOOD);
+		add("wardrobe", p -> new StorageBlock(p, 16, 32), SoundType.WOOD);
+		add("curio_cabinet", p -> new StorageBlock(p, 16, 16), SoundType.WOOD);
+		lamp("paper_lamp", SoundType.WOOL, 14, 10, 14);
+		lamp("candle_dish", SoundType.CANDLE, 11, 8, 9);
+		lamp("mushroom_lamp", SoundType.WOOL, 12, 12, 13);
+		lamp("star_lamp", SoundType.LANTERN, 13, 8, 14);
+		lamp("star_globe", SoundType.COPPER, 10, 12, 14);
+		lamp("star_mobile", SoundType.COPPER, 11, 12, 16);
+		for (String rug : List.of("rug_bell", "rug_rings", "rug_rain", "rug_petal", "rug_round", "leaf_mat", "petal_mat")) {
+			plain(rug, SoundType.WOOL, 0, 16, 1);
+		}
+		plain("stepping_stone", SoundType.STONE, 0, 14, 1);
+		for (String hung : List.of("picture_valley", "picture_bell", "picture_moth", "picture_fish", "picture_sea", "puddle_mirror")) {
+			add(hung, HungBlock::new, SoundType.WOOD);
+		}
+		plain("fern_stand", SoundType.GRASS, 0, 10, 15);
+		plain("coat_rack", SoundType.WOOD, 0, 6, 16);
+		plain("umbrella_stand", SoundType.DECORATED_POT, 0, 8, 14);
+		plain("fruit_bowl", SoundType.DECORATED_POT, 0, 12, 5);
+		plain("toy_boat", SoundType.WOOD, 0, 10, 12);
+		charm("brass_clock", SoundType.COPPER, 12, 13, CharmBlock.Charm.CLOCK);
+		charm("music_box", SoundType.WOOD, 12, 8, CharmBlock.Charm.TUNE);
+		charm("rain_drum", SoundType.WOOD, 12, 11, CharmBlock.Charm.DRUM);
+		charm("telescope", SoundType.COPPER, 12, 15, CharmBlock.Charm.STARS);
+		plain("stone_snail", SoundType.STONE, 0, 14, 11);
+		add("display_table", p -> new DisplayBlock(p, 16, 14, 14), SoundType.WOOD);
+		add("glass_case", p -> new DisplayBlock(p, 14, 16, 3), SoundType.GLASS);
+	}
+
+	private Furniture() {
+	}
+
+	/** Loads the class. */
+	public static void init() {
+	}
+
+	public static Block of(final String id) {
+		Block block = ALL.get(id);
+		if (block == null) {
+			throw new IllegalArgumentException("no such furniture as " + id);
+		}
+		return block;
+	}
+
+	public static List<Block> all() {
+		return List.copyOf(ALL.values());
+	}
+
+	/** Those made by one class: cupboards and stands need to know which blocks they may be. */
+	static List<Block> ofKind(final Class<? extends Block> kind) {
+		List<Block> found = new ArrayList<>(ALL.values());
+		found.removeIf(block -> !kind.isInstance(block));
+		return found;
+	}
+
+	private static void add(final String id, final Function<BlockBehaviour.Properties, Block> make, final SoundType sound) {
+		ALL.put(id, WoodlandBlocks.register(id, make, BlockBehaviour.Properties.of().strength(0.4F).sound(sound).noOcclusion()));
+	}
+
+	private static void plain(final String id, final SoundType sound, final int light, final int width, final int height) {
+		ALL.put(id, WoodlandBlocks.register(id, p -> new HomeBlock(p, width, height), BlockBehaviour.Properties.of().strength(0.4F).sound(sound).noOcclusion().lightLevel(s -> light)));
+	}
+
+	private static void seat(final String id, final SoundType sound, final int width, final int height, final int seat) {
+		add(id, p -> new SeatBlock(p, width, height, seat), sound);
+	}
+
+	private static void charm(final String id, final SoundType sound, final int width, final int height, final CharmBlock.Charm charm) {
+		add(id, p -> new CharmBlock(p, width, height, charm), sound);
+	}
+
+	private static void lamp(final String id, final SoundType sound, final int light, final int width, final int height) {
+		ALL.put(id, WoodlandBlocks.register(id, p -> new LampBlock(p, width, height),
+			BlockBehaviour.Properties.of().strength(0.4F).sound(sound).noOcclusion().lightLevel(s -> s.getValue(LampBlock.LIT) ? light : 0)));
+	}
+}

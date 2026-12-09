@@ -66,6 +66,21 @@ public class WoodlandLighthouseTest implements FabricClientGameTest {
 				context.waitFor(mc -> FarLight.bright(mc.level.getGameTime()) > 0.9F, 400);
 				visit.photo("lighthouse_from_" + i);
 			}
+			// a lit night stays lit past midnight: the forest's day turns at six in the morning, not at twelve
+			int edge = -1;
+			for (int day = 1; day < 40 && edge < 0; day++) {
+				if (FarLight.tonight(day) && !FarLight.tonight(day - 1)) {
+					edge = day;
+				}
+			}
+			int both = edge;
+			visit.command("time set " + (both * 24000L + 16000L));
+			context.waitTicks(5);
+			boolean evening = context.computeOnClient(FarLight::lit);
+			visit.command("time set " + (both * 24000L + 20000L));
+			context.waitTicks(5);
+			boolean small = context.computeOnClient(FarLight::lit);
+			ValleyVisit.check(evening && small, "a lit night stays lit after midnight (night " + both + ": 22:00 " + evening + ", 02:00 " + small + ")");
 			int dark = 0;
 			for (int day = 0; day < 300; day++) {
 				dark += FarLight.tonight(day) ? 0 : 1;

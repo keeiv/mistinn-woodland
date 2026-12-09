@@ -169,6 +169,7 @@ public final class Talk {
 			case "dived" -> Valley.of(player).count("step/dived") > 0;
 			case "belltune" -> !BellTune.of(valley).equals(BellTune.NONE);
 			case "ownmail" -> Valley.of(player).count("posted") > 0;
+			case "letter" -> Valley.of(player).count("letter/" + value) > 0;
 			case "owed" -> valley.count(Homestead.OWED) > 0;
 			case "home" -> valley.has(Valley.HOME);
 			case "before" -> !valley.has(Valley.HOME);

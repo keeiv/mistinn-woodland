@@ -12,6 +12,7 @@ import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.world.Blueprint;
 import life.shizune.woodland.world.Hall;
+import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.Places;
 import life.shizune.woodland.world.ValleyShape;
 import life.shizune.woodland.world.Zone;
@@ -171,6 +172,9 @@ final class MapPage extends Page {
 
 	/** Whoever holds the book, as an arrow pointing where they look. */
 	private static void traveller(final GuiGraphicsExtractor g, final Minecraft mc, final int x, final int top) {
+		if (Isles.here(mc.level)) {
+			return;
+		}
 		g.pose().pushMatrix();
 		g.pose().translate(x + Math.clamp(mapX(mc.player.getX()), 0, WIDE - 1), top + Math.clamp(mapZ(mc.player.getZ()), 0, WIDE - 1));
 		g.pose().rotate((mc.player.getYRot() + 180.0F) * Mth.DEG_TO_RAD);

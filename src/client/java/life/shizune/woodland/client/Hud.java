@@ -92,8 +92,12 @@ final class Hud {
 		TO_TELL.add(new Told(Component.translatable("place.woodland." + zone), Component.translatable("hud.woodland.reach"), ItemStack.EMPTY, STAY, true));
 	}
 
-	static void turned() {
+	/** The fog closes for a moment; it has something to say when it turns somebody round, and nothing when they only pass through. */
+	static void turned(final boolean round) {
 		turned = System.nanoTime();
+		if (!round) {
+			return;
+		}
 		TO_TELL.addFirst(new Told(Component.translatable("message.woodland.fog." + (1 + (int) (Math.random() * 4.0))), null, ItemStack.EMPTY, 3.0F, false));
 	}
 

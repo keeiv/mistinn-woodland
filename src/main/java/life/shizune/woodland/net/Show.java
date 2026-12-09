@@ -40,6 +40,12 @@ public record Show(String what, String about, List<Component> lines, List<String
 	public static final String SPARK = "spark";
 	/** A name for the mistling. */
 	public static final String MISTLING = "mistling";
+	/** The bell on a raft has been touched. */
+	public static final String ISLES = "isles";
+	/** The easel: about is the drawing to go on with, its cells and then its title. */
+	public static final String EASEL = "easel";
+	/** Somebody makes a gesture: about is which, the option whose it is. */
+	public static final String GESTURE = "gesture";
 	/** Lines told over the world, one after another. */
 	public static final String TALE = "tale";
 

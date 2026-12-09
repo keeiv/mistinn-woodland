@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/landing_bell"
+    },
+    "facing=east": {
+      "model": "woodland:block/landing_bell",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/landing_bell",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/landing_bell",
+      "y": 270
+    }
+  }
+}

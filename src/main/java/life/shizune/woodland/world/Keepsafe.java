@@ -97,7 +97,7 @@ public final class Keepsafe {
 
 	/** Whether somebody may take this block away: anything in creative or a free world, else only what was set down by hand. */
 	public static boolean mayTake(final Level level, final BlockPos pos, final Player player) {
-		return player.hasInfiniteMaterials() || Valley.of(level).has(Valley.FREE) || placed(level, pos);
+		return player.hasInfiniteMaterials() || Valley.of(level).has(Valley.FREE) || placed(level, pos) || Isles.picks(level, pos);
 	}
 
 	public static boolean placed(final Level level, final BlockPos pos) {

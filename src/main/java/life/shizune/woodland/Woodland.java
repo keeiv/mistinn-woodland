@@ -1,8 +1,10 @@
 package life.shizune.woodland;
 
+import life.shizune.woodland.draw.Drawing;
 import life.shizune.woodland.garden.Glimmer;
 import life.shizune.woodland.guest.Callers;
 import life.shizune.woodland.guest.Errands;
+import life.shizune.woodland.guest.Gestures;
 import life.shizune.woodland.guest.Post;
 import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.guest.Story;
@@ -16,6 +18,8 @@ import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.world.FogEdge;
 import life.shizune.woodland.world.Groundcover;
+import life.shizune.woodland.world.IsleGenerator;
+import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.Keepsafe;
 import life.shizune.woodland.world.Renewal;
 import life.shizune.woodland.world.ValleyBiomes;
@@ -38,20 +42,24 @@ public final class Woodland implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		Drawing.init();
 		WoodlandBlocks.init();
 		WoodlandItems.init();
 		WoodlandEntities.init();
 		WoodlandSounds.init();
 		Registry.register(BuiltInRegistries.BIOME_SOURCE, id("valley"), ValleyBiomes.CODEC);
 		Registry.register(BuiltInRegistries.CHUNK_GENERATOR, id("valley"), ValleyGenerator.CODEC);
+		Registry.register(BuiltInRegistries.CHUNK_GENERATOR, id("adrift"), IsleGenerator.CODEC);
 		Valley.init();
 		Almanac.init();
 		Keepsafe.init();
 		FogEdge.init();
 		Renewal.init();
+		Isles.init();
 		Groundcover.init();
 		Nature.init();
 		Errands.init();
+		Gestures.init();
 		Glimmer.init();
 		Post.init();
 		Rounds.init();

@@ -20,6 +20,7 @@
     "half": "names:20",
     "friend": "friend:8",
     "home": "home",
+    "isle": "once isles:2",
     "caller": "caller",
     "hat": "hat",
     "house": "once house:3",
@@ -52,6 +53,7 @@
     "lamps": "work:lamps",
     "friend": "friend:8",
     "home": "home",
+    "isle": "isles:1",
     "caller": "caller",
     "hat": "hat",
     "owed": "owed",
@@ -82,6 +84,7 @@
     "bower": "work:bower",
     "friend": "friend:8",
     "home": "home",
+    "isle": "once isles:1",
     "caller": "caller",
     "hat": "hat",
     "house": "once house:1",
@@ -113,6 +116,8 @@
     "patter": "with:patter",
     "friend": "friend:8",
     "home": "home",
+    "isle_1": "once isles:1",
+    "isle_2": "isles:3",
     "caller": "caller",
     "hat": "hat",
     "pier": "once work:pier",
@@ -142,6 +147,7 @@
     "kettle": "with:kettle",
     "friend": "friend:8",
     "home": "home",
+    "isle": "once isles:3",
     "caller": "caller",
     "hat": "hat",
     "greenhouse": "once work:greenhouse",
@@ -171,6 +177,7 @@
     "frond": "with:frond",
     "friend": "friend:8",
     "home": "home",
+    "isle": "once isles:2",
     "caller": "caller",
     "hat": "hat",
     "footbath": "once work:footbath",
@@ -183,6 +190,7 @@
     "mistling": "once mistling"
   },
   "nightpost": {
+    "isle": "once isles:4",
     "first": "once",
     "absent": "once names:20",
     "any_1": "",
@@ -213,6 +221,7 @@
     "mistling": "once mistling"
   },
   "patter": {
+    "isle": "once isles:2",
     "first": "once",
     "absent": "once names:24",
     "any_1": "",
@@ -244,6 +253,7 @@
     "hum": "rain"
   },
   "harmony": {
+    "isle": "once isles:3",
     "first": "once",
     "where": "once friend:2",
     "why": "once friend:4",

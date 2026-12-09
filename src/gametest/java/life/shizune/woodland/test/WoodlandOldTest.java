@@ -3,13 +3,16 @@ package life.shizune.woodland.test;
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.registry.WoodlandBlocks;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.world.Hall;
 import life.shizune.woodland.world.House;
+import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.Rim;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Blocks;
@@ -57,6 +60,12 @@ public final class WoodlandOldTest implements FabricClientGameTest {
 			visit.photo("old_house");
 			visit.stand(0.5, 110.0, 20.0, 180.0F, 70.0F);
 			visit.photo("old_above");
+			visit.on(p -> Isles.SITE.rebuild(p.level(), 0, 1));
+			visit.stand(17.5, 64.0, 11.5, 180.0F, 0.0F);
+			context.runOnClient(mc -> ClientPlayNetworking.send(new Ask("sail", "new", 1)));
+			context.waitTicks(120);
+			ValleyVisit.check(visit.server(p -> Isles.here(p.level()) && Valley.of(p.level()).has(Valley.HOME)), "the raft goes out from there as well");
+			visit.photo("old_isle");
 		}
 	}
 }

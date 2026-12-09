@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/bamboo_mat"
+    },
+    "facing=east": {
+      "model": "woodland:block/bamboo_mat",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/bamboo_mat",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/bamboo_mat",
+      "y": 270
+    }
+  }
+}

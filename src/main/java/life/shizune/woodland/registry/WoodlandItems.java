@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.draw.ClothItem;
 import life.shizune.woodland.garden.WateringCanItem;
 import life.shizune.woodland.guest.Evening;
 import life.shizune.woodland.item.BottleItem;
@@ -43,6 +44,15 @@ public final class WoodlandItems {
 	public static final Item RIVER_CLAY = register("river_clay", Item::new, new Item.Properties());
 	/** What lies about every day for the taking. */
 	public static final List<Item> MATERIALS = List.of(BRANCH, PEBBLE, DRY_REED, RIVER_CLAY);
+
+	/** 素布: to draw on. */
+	public static final Item CLOTH = register("cloth", Item::new, new Item.Properties());
+	/** What lies about on the isles. */
+	public static final Item SEA_GLASS = register("sea_glass", Item::new, new Item.Properties());
+	public static final Item DRIFTWOOD = register("driftwood", Item::new, new Item.Properties());
+	public static final Item ISLE_BAMBOO = register("isle_bamboo", Item::new, new Item.Properties());
+	/** 筏牌: the picture on the way to somewhere new. */
+	public static final Item RAFT_TOKEN = register("raft_token", Item::new, new Item.Properties().stacksTo(1));
 
 	public static final Item PINE_TEA = register("pine_tea", Item::new, new Item.Properties());
 	public static final Item PLUM_TEA = register("plum_tea", Item::new, new Item.Properties());
@@ -107,6 +117,8 @@ public final class WoodlandItems {
 		block(WoodlandBlocks.WORKBENCH);
 		block(WoodlandBlocks.BOUNDARY_STONE);
 		block(WoodlandBlocks.MAILBOX);
+		block(WoodlandBlocks.LANDING_BELL);
+		register("drawn_cloth", p -> new ClothItem(WoodlandBlocks.DRAWN_CLOTH, p), new Item.Properties().useBlockDescriptionPrefix());
 		Furniture.all().forEach(WoodlandItems::block);
 		Plants.flowers().forEach(WoodlandItems::block);
 		for (String crop : Plants.CROPS) {
@@ -138,6 +150,10 @@ public final class WoodlandItems {
 		}
 		DISHES.values().forEach(output::accept);
 		MATERIALS.forEach(output::accept);
+		output.accept(CLOTH);
+		output.accept(SEA_GLASS);
+		output.accept(DRIFTWOOD);
+		output.accept(ISLE_BAMBOO);
 		output.accept(STAR_SHARD);
 		EVENINGS.values().forEach(output::accept);
 		TEAS.forEach(output::accept);

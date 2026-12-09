@@ -3,6 +3,8 @@ package life.shizune.woodland.client;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.world.FogEdge;
+import life.shizune.woodland.world.Isle;
+import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.Zone;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -23,6 +25,9 @@ public final class Mist {
 	private static final float SILENT = 26.0F;
 	/** How near the ridge the fog begins for somebody in creative or watching. */
 	private static final double RIDGE_NEAR = 24.0;
+
+	/** How far one sees from the middle of an isle: past its shore, and never to another. */
+	private static final float SEA = 92.0F;
 
 	private static final Vector3fc NIGHT = new Vector3f(0.075F, 0.105F, 0.18F);
 
@@ -64,6 +69,13 @@ public final class Mist {
 		}
 		// a night here is deep blue, never black
 		fog.color.set(Math.max(fog.color.x, NIGHT.x()), Math.max(fog.color.y, NIGHT.y()), Math.max(fog.color.z, NIGHT.z()), fog.color.w);
+		if (Isles.here(mc.level)) {
+			double left = -Isle.at(camera.position().x).outside(camera.position().x, camera.position().z);
+			close(fog, (float) Mth.lerp(Mth.clamp(left / Isle.REACH, 0.0, 1.0), NEAR, SEA));
+			fog.environmentalStart = Math.min(fog.environmentalStart, SEA * 0.2F);
+			end = -1.0F;
+			return;
+		}
 		if (mc.player.isCreative() || mc.player.isSpectator()) {
 			ridge(fog, -FogEdge.beyond(mc.player, camera.position().x, camera.position().z));
 			return;

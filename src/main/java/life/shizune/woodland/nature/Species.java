@@ -14,22 +14,27 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.time.Season;
 import life.shizune.woodland.world.Zone;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
 
 /**
  * One of the eighty-four things whose words the forest lent away: what it is, where it lives, and when it shows itself.
  * The list is {@code data/woodland/species.json}, in the order the notebook shows it.
  */
-public record Species(String id, Kind kind, Zone zone, String seasons, String hours, boolean rain, Move move) {
+public record Species(String id, Kind kind, @Nullable Zone zone, Set<String> isles, String seasons, String hours, boolean rain, Move move) {
 	/** Fish, insects, and what the wind and the stream bring. */
 	public enum Kind { FISH, INSECT, FIND }
 
 	/** How it goes about in the world. */
 	public enum Move { SWIM, FLUTTER, CRAWL, HOP, SKATE, LIE }
 
+	/** How far out the isles count when a price is made. */
+	private static final int ISLES = 12;
+	private static final String ADRIFT = "adrift:";
 	private static final Map<String, Species> ALL = read();
 
 	private static Map<String, Species> read() {
@@ -37,7 +42,11 @@ public record Species(String id, Kind kind, Zone zone, String seasons, String ho
 		try (InputStream in = Objects.requireNonNull(Species.class.getResourceAsStream("/data/woodland/species.json"), "species.json is missing")) {
 			for (JsonElement row : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonArray()) {
 				JsonArray r = row.getAsJsonArray();
-				Species species = new Species(r.get(0).getAsString(), Kind.valueOf(upper(r, 1)), Zone.valueOf(upper(r, 2)), r.get(3).getAsString(),
+				// "adrift:" and the kinds of isle it keeps to, for those that never come to the valley
+				String place = r.get(2).getAsString();
+				boolean adrift = place.startsWith(ADRIFT);
+				Species species = new Species(r.get(0).getAsString(), Kind.valueOf(upper(r, 1)), adrift ? null : Zone.valueOf(upper(r, 2)),
+					adrift ? Set.of(place.substring(ADRIFT.length()).split(",")) : Set.of(), r.get(3).getAsString(),
 					r.get(4).getAsString(), r.get(5).getAsString().equals("rain"), Move.valueOf(upper(r, 6)));
 				all.put(species.id, species);
 			}
@@ -82,6 +91,6 @@ public record Species(String id, Kind kind, Zone zone, String seasons, String ho
 			case "night" -> 12;
 			default -> 5;
 		};
-		return price + (this.rain ? 25 : 0) + this.zone.ordinal() * 3;
+		return price + (this.rain ? 25 : 0) + (this.zone == null ? ISLES : this.zone.ordinal()) * 3;
 	}
 }

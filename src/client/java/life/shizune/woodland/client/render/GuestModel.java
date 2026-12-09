@@ -2,6 +2,7 @@ package life.shizune.woodland.client.render;
 
 import java.util.HashMap;
 import java.util.Map;
+import life.shizune.woodland.client.Poses;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.util.Mth;
@@ -67,5 +68,6 @@ final class GuestModel extends EntityModel<GuestState> {
 				part.yRot += Mth.sin(age * 0.06F) * 0.12F + Mth.sin(stride) * 0.2F * pace;
 			}
 		});
+		Poses.guest(this.parts, state.maker, state.ageInTicks);
 	}
 }

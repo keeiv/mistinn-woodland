@@ -183,7 +183,7 @@ public final class Wishes {
 				List<Integer> could = new ArrayList<>(List.of(HAT, COLOURS + random.nextInt(Hue.values().length - 1)));
 				List<Species> all = List.copyOf(Species.all());
 				for (int i = 0; i < all.size(); i++) {
-					if (valley.has("name/" + all.get(i).id()) && all.get(i).about(level)) {
+					if (all.get(i).zone() != null && valley.has("name/" + all.get(i).id()) && all.get(i).about(level)) {
 						could.add(i);
 					}
 				}

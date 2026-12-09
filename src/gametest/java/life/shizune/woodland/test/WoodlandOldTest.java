@@ -3,6 +3,10 @@ package life.shizune.woodland.test;
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import life.shizune.woodland.guest.Errands;
+import life.shizune.woodland.guest.GuestEntity;
+import life.shizune.woodland.guest.GuestKind;
+import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.registry.WoodlandBlocks;
 import life.shizune.woodland.state.Valley;
@@ -55,6 +59,23 @@ public final class WoodlandOldTest implements FabricClientGameTest {
 			visit.photo("old_clearing");
 			visit.stand(-13.5, 66.0, 8.5, 0.0F, 4.0F);
 			visit.photo("old_shop");
+			// talking still works on an old save, whose marks were kept the old way
+			String talked = visit.server(p -> {
+				int spoke = 0;
+				int here = 0;
+				for (GuestKind kind : GuestKind.values()) {
+					GuestEntity guest = Rounds.find(kind);
+					if (guest != null) {
+						here++;
+						Errands.talk(p, guest);
+						spoke += Valley.of(p).count("spoke/" + kind.id()) > 0 || Valley.of(p).count("talked/" + kind.id()) > 0 ? 1 : 0;
+					}
+				}
+				return spoke + " of " + here;
+			});
+			context.setScreen(() -> null);
+			ValleyVisit.check(!talked.startsWith("0 ") && talked.substring(0, talked.indexOf(' ')).equals(talked.substring(talked.lastIndexOf(' ') + 1)),
+				"and everybody there can be talked to: " + talked);
 			visit.on(p -> House.SITE.rebuild(p.level(), 0, 6));
 			visit.stand(32.0, 74.0, 0.5, 130.0F, 20.0F);
 			visit.photo("old_house");

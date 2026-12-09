@@ -163,7 +163,8 @@ public final class Errands {
 			String recalled = Questions.recall(player, kind);
 			if (recalled != null || Questions.ask(player, guest, false)) {
 				befriend(player, kind, 1);
-				Valley.change(player, l -> l.with(key, today * 4 + 1));
+				// the first word of the day has been had, as if a line had been picked
+				Valley.change(player, l -> l.with(key, today * 4 + 1).with("spoke/" + kind.id(), today));
 				if (recalled != null) {
 					say(player, guest, List.of(Component.translatable(recalled, player.getDisplayName())));
 				}

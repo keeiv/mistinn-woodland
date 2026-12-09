@@ -277,7 +277,8 @@ public final class Contest {
 		return place < free.size() ? free.get(place) : home;
 	}
 
-	private static List<BlockPos> standable(final Level level, final BlockPos home) {
+	/** Dry ground with room to stand around a place, nearest first, in the chunks that are loaded. */
+	static List<BlockPos> standable(final Level level, final BlockPos home) {
 		List<BlockPos> free = new ArrayList<>();
 		for (int[] step : AROUND) {
 			BlockPos column = home.offset(step[0], 0, step[1]);

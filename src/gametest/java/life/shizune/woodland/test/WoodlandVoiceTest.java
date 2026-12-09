@@ -24,6 +24,26 @@ public class WoodlandVoiceTest implements FabricClientGameTest {
 			return;
 		}
 		try (ValleyVisit visit = new ValleyVisit(context, true)) {
+			// a few talks a day for five days, as somebody plays: the first of the day is about the day, later ones are chat
+			int[] counts = new int[4];
+			for (int day = 0; day < 5; day++) {
+				visit.server(p -> {
+					for (GuestKind kind : GuestKind.values()) {
+						for (int time = 0; time < 4; time++) {
+							String key = Talk.pick(p, kind);
+							String id = key == null ? "" : key.substring(key.lastIndexOf('.') + 1);
+							boolean chat = Talk.lines(kind).stream().anyMatch(l -> l.id().equals(id) && l.everyday());
+							counts[(time == 0 ? 0 : 2) + (chat ? 1 : 0)]++;
+						}
+					}
+					return true;
+				});
+				visit.command("time add 24000");
+				context.waitTicks(5);
+			}
+			Woodland.LOGGER.info("[woodland test] first talks: {} particular, {} chat; later talks: {} particular, {} chat", counts[0], counts[1], counts[2], counts[3]);
+			ValleyVisit.check(counts[3] >= counts[2] * 3, "after the first word of the day, guests mostly chat");
+			ValleyVisit.check(counts[0] >= counts[1], "and the first word of the day is mostly about the day");
 			List<String> said = visit.server(p -> {
 				int today = Almanac.day(p.level()) + 1;
 				List<String> lines = new ArrayList<>();

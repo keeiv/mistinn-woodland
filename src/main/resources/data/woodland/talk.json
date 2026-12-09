@@ -54,11 +54,11 @@
     "journal": "journal",
     "journal5": "bells:5",
     "happen_windy": "happen:windy",
-    "chat_1": "",
+    "chat_1": "with:burr",
     "chat_2": "",
-    "chat_3": "",
+    "chat_3": "with:nightpost",
     "chat_4": "",
-    "chat_5": "",
+    "chat_5": "with:kettle",
     "chat_6": "",
     "chat_7": ""
   },
@@ -114,12 +114,12 @@
     "shook_1": "shook",
     "contest": "contest",
     "happen_sale": "happen:sale",
-    "chat_1": "",
+    "chat_1": "with:kettle",
     "chat_2": "",
-    "chat_3": "",
+    "chat_3": "with:nightpost",
     "chat_4": "",
     "chat_5": "",
-    "chat_6": "",
+    "chat_6": "with:ringlet",
     "chat_7": ""
   },
   "ringlet": {
@@ -173,11 +173,11 @@
     "contest": "contest",
     "chat_1": "",
     "chat_2": "",
-    "chat_3": "",
-    "chat_4": "",
+    "chat_3": "with:nightpost",
+    "chat_4": "with:frond",
     "chat_5": "",
     "chat_6": "",
-    "chat_7": ""
+    "chat_7": "with:burr"
   },
   "longreed": {
     "first": "once",
@@ -231,13 +231,13 @@
     "contest_fish": "contest:fish",
     "cup_fish": "cup:fish",
     "happen_lively": "happen:lively",
-    "chat_1": "",
-    "chat_2": "",
+    "chat_1": "with:patter",
+    "chat_2": "with:nightpost",
     "chat_3": "",
-    "chat_4": "",
+    "chat_4": "with:kettle",
     "chat_5": "",
     "chat_6": "",
-    "chat_7": ""
+    "chat_7": "with:ringlet"
   },
   "frond": {
     "first": "once",
@@ -291,13 +291,13 @@
     "contest_insect": "contest:insect",
     "cup_insect": "cup:insect",
     "happen_lively": "happen:lively",
-    "chat_1": "",
+    "chat_1": "with:ringlet",
     "chat_2": "",
     "chat_3": "",
     "chat_4": "",
     "chat_5": "",
     "chat_6": "",
-    "chat_7": ""
+    "chat_7": "with:kettle"
   },
   "kettle": {
     "first": "once",
@@ -352,10 +352,10 @@
     "contest": "contest",
     "happen_tasting": "happen:tasting",
     "chat_1": "",
-    "chat_2": "",
-    "chat_3": "",
-    "chat_4": "",
-    "chat_5": "",
+    "chat_2": "with:nightpost",
+    "chat_3": "with:burr with:nightpost",
+    "chat_4": "with:burr",
+    "chat_5": "with:longreed",
     "chat_6": "",
     "chat_7": ""
   },
@@ -410,8 +410,8 @@
     "happen_windy": "happen:windy",
     "chat_1": "",
     "chat_2": "",
-    "chat_3": "",
-    "chat_4": "",
+    "chat_3": "with:longreed with:patter",
+    "chat_4": "with:burr",
     "chat_5": "",
     "chat_6": "",
     "chat_7": ""
@@ -467,12 +467,12 @@
     "cabin_3": "cabin",
     "lantern_1": "lantern",
     "contest": "contest",
-    "chat_1": "",
-    "chat_2": "",
+    "chat_1": "with:longreed",
+    "chat_2": "with:nightpost",
     "chat_3": "",
-    "chat_4": "",
+    "chat_4": "with:burr with:whorl",
     "chat_5": "",
-    "chat_6": "",
+    "chat_6": "with:longreed",
     "chat_7": ""
   },
   "harmony": {
@@ -521,9 +521,9 @@
     "chat_1": "",
     "chat_2": "",
     "chat_3": "",
-    "chat_4": "",
+    "chat_4": "with:burr",
     "chat_5": "",
     "chat_6": "",
-    "chat_7": ""
+    "chat_7": "with:kettle"
   }
 }

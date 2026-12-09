@@ -571,7 +571,7 @@
   "block.woodland.shadow_lamp": "Shadow Lamp",
   "block.woodland.great_shadow_lamp": "Great Shadow Lamp",
   "message.woodland.happen.sale": "Burr has everything a fifth cheaper today. He says it is the weather.",
-  "message.woodland.happen.lively": "Today %s is busy: more shadows in the water and more small things in the grass than usual.",
+  "message.woodland.happen.lively": "Today %s is busy: more shadows in the water and more small things in the grass than usual, and what has no name yet comes out more often.",
   "message.woodland.happen.tasting": "Kettle is trying something new today. Sit by the fire at tea and there will be a taste for you.",
   "message.woodland.happen.tasted": "Kettle hands you some %s. \"Try it. Be honest.\"",
   "goal.woodland.happen.sale": "Burr's stall is a fifth cheaper today",

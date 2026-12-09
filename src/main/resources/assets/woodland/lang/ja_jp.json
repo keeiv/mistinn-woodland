@@ -571,7 +571,7 @@
   "block.woodland.shadow_lamp": "影灯り",
   "block.woodland.great_shadow_lamp": "大きな影灯り",
   "message.woodland.happen.sale": "今日はイガじいの店、なんでも二割引き。天気がいいからだそうだ。",
-  "message.woodland.happen.lively": "今日は%sがにぎやか。水の影も、草のあいだの小さなものも、いつもより多い。",
+  "message.woodland.happen.lively": "今日は%sがにぎやか。水の影も、草のあいだの小さなものも、いつもより多い。名前のまだないものも、よく顔を出す。",
   "message.woodland.happen.tasting": "今日はオキビが新しい作り方をためしている。夜のお茶のとき火のそばに座れば、ひと口わけてくれる。",
   "message.woodland.happen.tasted": "オキビが%sをわたしてくれた。「食べてみて。正直にね。」",
   "goal.woodland.happen.sale": "イガじいの店は今日二割引き",

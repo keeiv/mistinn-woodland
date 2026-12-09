@@ -205,7 +205,7 @@
   "message.woodland.contest.today.insect": "今日は草むらの会。夕方六時まで、つかまえた虫は%sが書きとめてくれる。ちがう三つを足して、めずらしいほどいい。",
   "message.woodland.contest.noted": "%1$sが%2$sを書きとめた。いちばんの三つで、%3$s。",
   "message.woodland.contest.result": "%1$sが帳面を読みあげた。きみの三つは %2$s、%4$s人のうち %3$s番め。お礼に栗を %5$s。",
-  "message.woodland.contest.best": "いちばんは%1$sの %2$s。また、こんど。",
+  "message.woodland.contest.best": "いちばんは%1$s。%3$s、%4$s、%5$sで %2$s。また、こんど。",
   "message.woodland.contest.cup": "%1$sが%2$sをわたしてくれた。家に飾ろう。",
   "goal.woodland.contest.fish": "水辺の会。きみの三つは %s。夕方六時に読みあげ",
   "goal.woodland.contest.insect": "草むらの会。きみの三つは %s。夕方六時に読みあげ",

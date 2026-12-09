@@ -67,8 +67,8 @@ public final class Contest {
 		}
 	}
 
-	/** One who took part: a neighbour's name, or the one asking, and what the three came to. */
-	private record Entry(@Nullable GuestKind guest, int score) {
+	/** One who took part: a neighbour's name, or the one asking, the three caught and what they came to. */
+	private record Entry(@Nullable GuestKind guest, int score, List<Species> caught) {
 	}
 
 	private Contest() {
@@ -180,10 +180,11 @@ public final class Contest {
 	private static void read(final ServerPlayer player, final int at) {
 		Ledger person = Valley.of(player);
 		Kind kind = Kind.values()[Math.floorMod(person.count("contest/kind"), Kind.values().length)];
-		int mine = best(person).stream().mapToInt(Species::price).sum();
+		List<Species> three = best(person);
+		int mine = three.stream().mapToInt(Species::price).sum();
 		Season season = Season.values()[Math.floorMod(person.count("contest/season"), Season.values().length)];
 		List<Entry> entries = new ArrayList<>(rivals(Valley.of(player.level()), kind, season, at, person.count("contest/wet") == at));
-		entries.add(new Entry(null, mine));
+		entries.add(new Entry(null, mine, three));
 		entries.sort(Comparator.comparingInt(Entry::score).reversed().thenComparing(e -> e.guest() == null ? 0 : 1));
 		int place = entries.indexOf(entries.stream().filter(e -> e.guest() == null).findFirst().orElseThrow()) + 1;
 		boolean won = place == 1;
@@ -198,7 +199,13 @@ public final class Contest {
 		} else {
 			Entry first = entries.getFirst();
 			GuestKind best = Objects.requireNonNull(first.guest());
-			player.sendSystemMessage(Component.translatable("message.woodland.contest.best", Component.translatable("guest.woodland." + best.id()), first.score()), false);
+			Object[] said = new Object[2 + BEST];
+			said[0] = Component.translatable("guest.woodland." + best.id());
+			said[1] = first.score();
+			for (int i = 0; i < BEST; i++) {
+				said[2 + i] = Component.translatable("item.woodland." + first.caught().get(i).id());
+			}
+			player.sendSystemMessage(Component.translatable("message.woodland.contest.best", said), false);
 		}
 		Valley.pay(player, thanks);
 		Errands.befriend(player, kind.host, 2);
@@ -221,11 +228,12 @@ public final class Contest {
 				break;
 			}
 			List<Species> drawn = new ArrayList<>(pool);
-			int score = 0;
+			List<Species> caught = new ArrayList<>();
 			for (int i = 0; i < BEST; i++) {
-				score += drawn.remove(random.nextInt(drawn.size())).price();
+				caught.add(drawn.remove(random.nextInt(drawn.size())));
 			}
-			rivals.add(new Entry(guest, score));
+			caught.sort(Comparator.comparingInt(Species::price).reversed());
+			rivals.add(new Entry(guest, caught.stream().mapToInt(Species::price).sum(), List.copyOf(caught)));
 		}
 		return rivals;
 	}

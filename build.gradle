@@ -35,6 +35,27 @@ loom {
 	}
 }
 
+// Shaders (-Pshaders): Sodium and Iris join the client game test, as the launcher installs them, so a shader pack can be
+// looked at in the valley. The pack and its settings are put in the run folder by hand; they are not part of this repository.
+def shaders = project.hasProperty("shaders")
+
+repositories {
+	if (shaders) {
+		exclusiveContent {
+			forRepository { maven { url = "https://api.modrinth.com/maven" } }
+			filter { includeGroup "maven.modrinth" }
+		}
+	}
+}
+
+if (shaders) {
+	loom.runs.configureEach {
+		if (name == "clientGameTest") {
+			vmArg "-Dwoodland.shaders=true"
+		}
+	}
+}
+
 // Client game tests: a real client plays the valley and saves screenshots (run with: build.ps1 runClientGameTest).
 // Server game tests (runGameTest) start a dedicated server with the mod on it; the test run accepts the EULA for its
 // own folder.
@@ -44,6 +65,8 @@ fabricApi {
 		modId = "woodland-test"
 		enableGameTests = true
 		enableClientGameTests = true
+		// a run with shaders keeps its folder: the shader pack and its settings are put there by hand
+		clearRunDirectory = !shaders
 	}
 }
 
@@ -79,6 +102,10 @@ for (flag in ["visible", "loud"]) {
 }
 
 dependencies {
+	if (shaders) {
+		runtimeOnly "maven.modrinth:sodium:mc26.3-0.9.4-fabric"
+		runtimeOnly "maven.modrinth:iris:1.12.3+26.3-fabric"
+	}
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"

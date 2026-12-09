@@ -5,12 +5,13 @@ import java.util.List;
 import java.util.Map;
 import life.shizune.woodland.guest.ValleyFolk;
 import net.minecraft.client.Minecraft;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Two guests who stand together say something to each other now and then, when somebody is about to hear it: one
+ * Two guests (or a guest and somebody passing through) who stand together say something to each other now and then, when somebody is about to hear it: one
  * says a small thing to the other by name, and the other answers in its own way. Over their heads, as a greeting is,
  * and seldom, so that it is overheard rather than performed.
  */
@@ -25,8 +26,6 @@ public final class Asides {
 	/** How seldom: a minute between any two, five between the same two. */
 	private static final int APART = 1200;
 	private static final int SAME = 6000;
-	private static final int LINES = 4;
-	private static final int ANSWERS = 3;
 
 	/** When the last one was, and when each pair last talked. */
 	private static long last = -APART;
@@ -56,7 +55,7 @@ public final class Asides {
 			return false;
 		}
 		List<ValleyFolk> near = mc.level.getEntitiesOfClass(ValleyFolk.class, mc.player.getBoundingBox().inflate(HEARD),
-			f -> Greetings.isGuest(f.id()) && !f.dozing());
+			f -> (Greetings.isGuest(f.id()) || Greetings.isCaller(f.id())) && !f.dozing());
 		for (ValleyFolk one : near) {
 			for (ValleyFolk other : near) {
 				if (one == other || one.distanceTo(other) > TOGETHER || one.id().equals(other.id())) {
@@ -79,13 +78,19 @@ public final class Asides {
 		last = now;
 		PAIRS.put(pair, now);
 		Component name = Component.translatable("guest.woodland." + other.id());
-		Greetings.say(one.getId(), one.id(), Component.translatable("aside.woodland." + one.id() + "." + (1 + random.nextInt(LINES)), name), SAID, other.getId());
-		reply = new Reply(other.getId(), other.id(), Component.translatable("reply.woodland." + other.id() + "." + (1 + random.nextInt(ANSWERS))), now + SAID + PAUSE, one.getId());
+		Greetings.say(one.getId(), one.id(), Component.translatable("aside.woodland." + one.id() + "." + (1 + random.nextInt(many("aside.woodland." + one.id()))), name),
+			SAID, other.getId());
+		reply = new Reply(other.getId(), other.id(), Component.translatable("reply.woodland." + other.id() + "." + (1 + random.nextInt(many("reply.woodland." + other.id())))),
+			now + SAID + PAUSE, one.getId());
 	}
 
-	/** Who would say what to whom, for the game test: the opener's key and the answer's. */
-	public static String[] keys(final String one, final String other, final int line, final int answer) {
-		return new String[] {"aside.woodland." + one + "." + line, "reply.woodland." + other + "." + answer, "guest.woodland." + other};
+	/** How many lines are written under a key, numbered from one: guests have four openers, some callers three. */
+	public static int many(final String key) {
+		int n = 0;
+		while (Language.getInstance().has(key + "." + (n + 1))) {
+			n++;
+		}
+		return Math.max(1, n);
 	}
 
 	/** On leaving a world: nothing half said. */

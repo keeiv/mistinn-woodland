@@ -29,7 +29,9 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityAttachment;
+import net.minecraft.world.phys.Vec3;
 
 /** Draws everybody who lives in the valley or passes through it, each with its own shape and paint. */
 public final class GuestRenderer extends MobRenderer<ValleyFolk, GuestState, GuestModel> {
@@ -98,6 +100,16 @@ public final class GuestRenderer extends MobRenderer<ValleyFolk, GuestState, Gue
 			state.nameTag = Component.literal(first);
 			state.scoreText = lines.size() > 1 && all.length() > first.length() ? Component.literal(all.substring(first.length()).strip()) : null;
 			state.nameTagAttachment = guest.getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, guest.getYRot(partialTicks));
+		}
+		// whoever speaks turns its head to whom it speaks to, as far as a neck goes
+		Vec3 to = Greetings.looksAt(guest.getId(), partialTicks);
+		if (to != null) {
+			Vec3 from = guest.getEyePosition(partialTicks);
+			Vec3 d = to.subtract(from);
+			float yaw = (float) (Mth.atan2(d.z, d.x) * Mth.RAD_TO_DEG) - 90.0F;
+			float turned = Greetings.turned(partialTicks);
+			state.yRot = Mth.lerp(turned, state.yRot, Mth.clamp(Mth.wrapDegrees(yaw - state.bodyRot), -70.0F, 70.0F));
+			state.xRot = Mth.lerp(turned, state.xRot, (float) -(Mth.atan2(d.y, d.horizontalDistance()) * Mth.RAD_TO_DEG));
 		}
 	}
 

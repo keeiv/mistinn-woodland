@@ -61,6 +61,12 @@ public final class Poses {
 		}
 	}
 
+	/** The gesture somebody is making now, if any. */
+	public static @Nullable Gesture making(final int id) {
+		Made made = MADE.get(id);
+		return made == null ? null : made.gesture;
+	}
+
 	private static float age(final Made made, final float now) {
 		return Math.max(0.0F, now - made.since);
 	}

@@ -205,7 +205,7 @@
   "message.woodland.contest.today.insect": "It's Grass Day. Until six this evening %s writes down every small creature you catch; your three finest different ones are added up, and the harder to come by, the better.",
   "message.woodland.contest.noted": "%1$s writes down your %2$s. Your three finest now come to %3$s.",
   "message.woodland.contest.result": "%1$s reads out the notebook: your three came to %2$s, place %3$s of %4$s. %5$s chestnuts, with thanks.",
-  "message.woodland.contest.best": "The best was %1$s's, at %2$s. Next time, perhaps.",
+  "message.woodland.contest.best": "The best was %1$s's: %3$s, %4$s and %5$s, %2$s in all. Next time, perhaps.",
   "message.woodland.contest.cup": "%1$s hands you a %2$s. Somewhere at home, perhaps.",
   "goal.woodland.contest.fish": "Waterside Day: your three come to %s; read out at six",
   "goal.woodland.contest.insect": "Grass Day: your three come to %s; read out at six",

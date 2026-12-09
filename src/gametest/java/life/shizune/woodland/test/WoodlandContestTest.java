@@ -115,6 +115,13 @@ public class WoodlandContestTest implements FabricClientGameTest {
 			visit.on(p -> ValleyVisit.check(Contest.open(p.level()) == Contest.Kind.INSECT, "the fifth day of spring is Grass Day"));
 			gather(context, visit, Places.GARDEN, Contest.Kind.INSECT, "and on Grass Day they come to the garden, and Frond stays");
 			visit.photo("contest_garden");
+			visit.on(p -> Contest.caught(p, Species.all().stream().filter(s -> s.kind() == Species.Kind.INSECT && s.zone() != null && s.inSeason(Season.SPRING))
+				.min(Comparator.comparingInt(Species::price)).orElseThrow()));
+			visit.command("time set " + ((Contest.DAY - 1) * (long) Almanac.DAY + 12500L));
+			context.waitTicks(140);
+			visit.on(p -> ValleyVisit.check(Valley.of(p).count("contests") == 2 && Valley.of(p).count("contestwins") == 1 && Valley.of(p).count("cups/insect") == 0,
+				"one small creature does not win Grass Day, and the best three are read out"));
+			visit.photo("contest_lost");
 		}
 	}
 

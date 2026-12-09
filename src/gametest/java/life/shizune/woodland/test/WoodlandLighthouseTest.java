@@ -1,5 +1,6 @@
 package life.shizune.woodland.test;
 
+import life.shizune.woodland.client.FarBell;
 import life.shizune.woodland.client.FarLight;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.Talk;
@@ -35,6 +36,14 @@ public class WoodlandLighthouseTest implements FabricClientGameTest {
 			visit.on(p -> Valley.change(p, l -> l.with(FarLight.WORD, 1)));
 			context.waitTicks(10);
 			ValleyVisit.check(context.computeOnClient(FarLight::lit), "after, it is lit at night");
+			// that first lit night, early in the evening, the far bell answers, once
+			visit.command("time set " + (night * 24000L + 14600L));
+			context.waitTicks(10);
+			context.waitFor(mc -> FarBell.ringing(), 100);
+			context.waitFor(mc -> !FarBell.ringing(), 400);
+			ValleyVisit.check(visit.server(p -> Valley.of(p).has(FarBell.ANSWERED)), "the far bell answers the first night it is lit");
+			visit.command("time set " + (night * 24000L + 16000L));
+			context.waitTicks(10);
 			int lit = 0;
 			for (int i = 0; i < 200; i++) {
 				lit += FarLight.bright(i) > 0.6F ? 1 : 0;

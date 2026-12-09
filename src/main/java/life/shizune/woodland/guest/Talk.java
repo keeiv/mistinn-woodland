@@ -90,7 +90,8 @@ public final class Talk {
 		int today = Almanac.day(player.level());
 		// the first word of the day is about the day: the hour, the weather, the season, what has happened; after that
 		// it is everyday chat, or news of how things stand, but not the day again
-		boolean again = person.count("talked/" + kind.id()) == today + 1;
+		// its own mark, apart from the one counting talks for the day, which is kept another way
+		boolean again = person.count("spoke/" + kind.id()) == today + 1;
 		Line best = again ? best(player, kind, person, today, true) : null;
 		if (best == null) {
 			best = best(player, kind, person, today, false);
@@ -99,7 +100,7 @@ public final class Talk {
 			return null;
 		}
 		String key = kind.id() + "." + best.id;
-		Valley.change(player, l -> l.with("heard/" + key, Math.max(1, today + 1)).with("talked/" + kind.id(), today + 1));
+		Valley.change(player, l -> l.with("heard/" + key, Math.max(1, today + 1)).with("spoke/" + kind.id(), today + 1));
 		return "talk.woodland." + key;
 	}
 

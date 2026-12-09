@@ -51,6 +51,8 @@ public final class WoodlandPlayTest implements FabricClientGameTest {
 				}
 				context.waitFor(mc -> mc.gui.screen() instanceof TalkScreen, 200);
 				ValleyVisit.check(visit.server(p -> song.known(Valley.of(p))), "learnt " + song);
+				int pieces = song.ordinal() + 1;
+				ValleyVisit.check(visit.server(p -> Valley.of(p).has("piece/dawn") && Valley.of(p).many("piece/") == pieces), "and one more piece for the gramophone: " + pieces);
 				if (song == Song.GREET) {
 					visit.photo("play_learnt");
 				}

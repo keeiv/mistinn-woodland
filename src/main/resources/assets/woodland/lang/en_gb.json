@@ -973,7 +973,7 @@
   "piece.woodland.title": "\"Giving the Words Back\"",
   "piece.woodland.home": "\"You're Back\"",
   "talk.woodland.piece": "\"This one's yours! It's called %s!\" The beat is tapped into your palm. \"If you've a shell gramophone at home, play it to the walls!\"",
-  "message.woodland.piece": "The shell gramophone plays %s.",
+  "message.woodland.piece": "The shell gramophone has %s on now. You can hear it in the cottage.",
   "message.woodland.piece.none": "The shell gramophone stops. The house hums to itself.",
   "step.woodland.piece9": "Was given all of Patter's pieces.",
   "block.woodland.shell_gramophone": "Shell Gramophone",

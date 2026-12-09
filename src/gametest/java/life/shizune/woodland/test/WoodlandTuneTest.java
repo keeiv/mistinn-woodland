@@ -1,6 +1,7 @@
 package life.shizune.woodland.test;
 
 import java.util.List;
+import java.util.stream.IntStream;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.guest.Piece;
 import life.shizune.woodland.registry.Furniture;
@@ -12,6 +13,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.Music;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
@@ -36,6 +40,8 @@ public final class WoodlandTuneTest implements FabricClientGameTest {
 			hear(context, "music.rain", "in the rain");
 			visit.stand(17.5, 67.0, -10.8, 160.0F, 8.0F);
 			hear(context, "music.home", "at home, rain or not");
+			ValleyVisit.check(context.computeOnClient(mc -> IntStream.range(0, 200).allMatch(i -> bubbles(mc, SoundEvents.AMBIENT_UNDERWATER_LOOP_ADDITIONS_RARE, i)
+				&& bubbles(mc, SoundEvents.AMBIENT_UNDERWATER_LOOP_ADDITIONS_ULTRA_RARE, i))), "nothing growls under water, there are only bubbles");
 			visit.on(p -> {
 				Valley.change(p, l -> l.with("piece/isle"));
 				Piece.turn(p);
@@ -76,6 +82,10 @@ public final class WoodlandTuneTest implements FabricClientGameTest {
 		visit.photo("corner_music");
 		visit.stand(16.0, ValleyShape.GROUND + 1, 6.0, 180.0F, 22.0F);
 		visit.photo("corner_study");
+	}
+
+	private static boolean bubbles(final Minecraft mc, final SoundEvent sound, final int dice) {
+		return mc.getSoundManager().getSoundEvent(sound.location()).getSound(RandomSource.create(dice)).getLocation().getPath().contains("bubbles");
 	}
 
 	private static void hear(final ClientGameTestContext context, final String piece, final String when) {

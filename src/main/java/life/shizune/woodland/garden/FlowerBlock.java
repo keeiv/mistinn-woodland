@@ -27,6 +27,8 @@ public final class FlowerBlock extends VegetationBlock {
 	private static final VoxelShape SHAPE = Block.column(8.0, 0.0, 13.0);
 	/** Flowers within two steps past which no more come up. */
 	private static final int CROWD = 9;
+	/** Out of how many chances a watered one sets its bud: a quarter of an hour or so. */
+	private static final int SLOW = 12;
 
 	private final String kind;
 	private final Hue hue;
@@ -62,7 +64,7 @@ public final class FlowerBlock extends VegetationBlock {
 			if (level.isRainingAt(pos.above())) {
 				level.setBlockAndUpdate(pos, state.setValue(WATERED, true));
 			}
-		} else if (random.nextInt(4) == 0) {
+		} else if (random.nextInt(SLOW) == 0) {
 			this.breed(level, pos, random);
 			level.setBlockAndUpdate(pos, state.setValue(WATERED, false));
 		}

@@ -1,5 +1,6 @@
 package life.shizune.woodland.test;
 
+import life.shizune.woodland.client.FarBell;
 import life.shizune.woodland.client.Greetings;
 import life.shizune.woodland.client.screen.Voices;
 import life.shizune.woodland.guest.Caller;
@@ -57,7 +58,28 @@ public class WoodlandGreetTest implements FabricClientGameTest {
 			context.waitFor(mc -> Greetings.over(burr(mc).getId()) == null, 200);
 			context.waitTicks(200);
 			ValleyVisit.check(context.computeOnClient(mc -> Greetings.over(burr(mc).getId()) == null), "and not again straight away");
+			// the far bell: some nights, not most; and Patter does not keep time with it
+			int nights = 0;
+			for (int day = 0; day < 700; day++) {
+				nights += FarBell.tonight(day) ? 1 : 0;
+			}
+			int rings = nights;
+			ValleyVisit.check(rings > 60 && rings < 140, "the far bell rings on about one night in seven: " + rings + " in 700");
+			visit.stand(GuestKind.PATTER.place.getX() + 0.5, GuestKind.PATTER.place.getY(), GuestKind.PATTER.place.getZ() + 4.5, 180.0F, 10.0F);
+			context.waitTicks(10);
+			context.runOnClient(mc -> FarBell.start(mc, 99));
+			context.waitTicks(5);
+			ValleyVisit.check(context.computeOnClient(mc -> FarBell.ringing() && patter(mc) != null && Greetings.over(patter(mc).getId()) != null
+				&& Greetings.over(patter(mc).getId()).getContents() instanceof TranslatableContents t && t.getKey().equals("greet.woodland.patter.three")),
+				"it rings, and Patter stops and lets it go by");
+			context.waitTicks(20);
+			visit.photo("far_bell_patter");
+			context.waitFor(mc -> !FarBell.ringing(), 400);
 		}
+	}
+
+	private static ValleyFolk patter(final Minecraft mc) {
+		return mc.level.getEntitiesOfClass(ValleyFolk.class, mc.player.getBoundingBox().inflate(16.0)).stream().filter(f -> f.id().equals("patter")).findFirst().orElse(null);
 	}
 
 	private static ValleyFolk burr(final Minecraft mc) {

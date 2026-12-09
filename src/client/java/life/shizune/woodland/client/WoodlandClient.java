@@ -92,6 +92,7 @@ public final class WoodlandClient implements ClientModInitializer {
 			mc.execute(OpeningFilm::forget);
 			mc.execute(Greetings::clear);
 			mc.execute(Notices::clear);
+			mc.execute(FarBell::clear);
 			mc.execute(Drawings::clear);
 			Turning.look(null);
 		});
@@ -102,6 +103,7 @@ public final class WoodlandClient implements ClientModInitializer {
 			Valley.see(Valley.of(mc.level));
 			OpeningFilm.tick(mc);
 			Greetings.tick(mc);
+			FarBell.tick(mc);
 			season(mc);
 			Umbrellas.tick(mc.player);
 			Poses.tick(mc);

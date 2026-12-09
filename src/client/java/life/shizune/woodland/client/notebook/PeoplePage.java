@@ -9,6 +9,7 @@ import life.shizune.woodland.guest.Contest;
 import life.shizune.woodland.guest.Goods;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.NameDays;
+import life.shizune.woodland.guest.Questions;
 import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
@@ -119,6 +120,20 @@ final class PeoplePage extends Page {
 			lines.add(Component.literal(line));
 		}
 		lines.add(Component.translatable("screen.woodland.people.phrase", Component.translatable("guest.woodland." + kind.id() + ".phrase")).withStyle(ChatFormatting.GREEN));
+		// what one has told it, when it asked
+		boolean told = false;
+		for (int which = 1; which <= Questions.EACH; which++) {
+			String id = kind.id() + "." + which;
+			int answer = person.count("q/" + id);
+			if (answer > 0) {
+				if (!told) {
+					lines.add(Component.translatable("screen.woodland.people.told").withStyle(ChatFormatting.AQUA));
+					told = true;
+				}
+				lines.add(Component.translatable("screen.woodland.people.told.one", Component.translatable("topic.woodland." + id),
+					Component.translatable("option.woodland.q." + id + (answer == 1 ? ".a" : ".b"))).withStyle(ChatFormatting.AQUA));
+			}
+		}
 		lines.add(person.count("friend/" + kind.id()) >= KNOWN
 			? Component.translatable("screen.woodland.people.likes", new ItemStack(Goods.item("woodland:" + kind.favourite)).getHoverName()).withStyle(ChatFormatting.YELLOW)
 			: Component.translatable("screen.woodland.people.likes.unknown").withStyle(ChatFormatting.GRAY));

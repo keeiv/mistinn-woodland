@@ -1,6 +1,76 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "woodland:block/brass_clock"
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "paint",
+    "cases": [
+      {
+        "when": "white",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/white/brass_clock"
+        }
+      },
+      {
+        "when": "red",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/red/brass_clock"
+        }
+      },
+      {
+        "when": "yellow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/yellow/brass_clock"
+        }
+      },
+      {
+        "when": "blue",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/blue/brass_clock"
+        }
+      },
+      {
+        "when": "pink",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/pink/brass_clock"
+        }
+      },
+      {
+        "when": "orange",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/orange/brass_clock"
+        }
+      },
+      {
+        "when": "purple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/purple/brass_clock"
+        }
+      },
+      {
+        "when": "night",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/night/brass_clock"
+        }
+      },
+      {
+        "when": "leaf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/leaf/brass_clock"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "woodland:block/brass_clock"
+    }
   }
 }

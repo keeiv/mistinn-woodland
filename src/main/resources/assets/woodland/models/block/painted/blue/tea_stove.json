@@ -1,0 +1,9 @@
+{
+  "parent": "woodland:block/tea_stove",
+  "textures": {
+    "f": "woodland:block/tea_stove_front_blue",
+    "s": "woodland:block/tea_stove_side_blue",
+    "t": "woodland:block/tea_stove_top_blue",
+    "particle": "woodland:block/tea_stove_front_blue"
+  }
+}

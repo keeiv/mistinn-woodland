@@ -97,6 +97,7 @@ public final class Goods {
 		new Recipe(Furniture.of("reed_cello").asItem(), 1, Map.of(WoodlandItems.DRY_REED, 10, WoodlandItems.BRANCH, 4)),
 		new Recipe(Furniture.of("music_stand").asItem(), 1, Map.of(WoodlandItems.BRANCH, 3, WoodlandItems.DRY_REED, 2)),
 		new Recipe(WoodlandItems.CLOTH, 2, Map.of(WoodlandItems.DRY_REED, 1)),
+		new Recipe(WoodlandItems.PAINT_BOX, 1, Map.of(WoodlandItems.BRANCH, 3, WoodlandItems.RIVER_CLAY, 2)),
 		new Recipe(Furniture.of("easel").asItem(), 1, Map.of(WoodlandItems.BRANCH, 5, WoodlandItems.RIVER_CLAY, 1)),
 		new Recipe(Furniture.of("driftwood_plank").asItem(), 6, Map.of(WoodlandItems.DRIFTWOOD, 1)),
 		new Recipe(Furniture.of("driftwood_bench").asItem(), 1, Map.of(WoodlandItems.DRIFTWOOD, 3)),

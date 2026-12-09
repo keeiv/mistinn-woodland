@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/cloth_table",
+  "textures": {
+    "c": "woodland:block/cloth_cream_pink",
+    "particle": "woodland:block/cloth_cream_pink"
+  }
+}

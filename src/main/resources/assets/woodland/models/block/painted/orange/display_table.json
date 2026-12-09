@@ -1,0 +1,8 @@
+{
+  "parent": "woodland:block/display_table",
+  "textures": {
+    "t": "woodland:block/display_top_orange",
+    "s": "woodland:block/display_side_orange",
+    "particle": "woodland:block/display_top_orange"
+  }
+}

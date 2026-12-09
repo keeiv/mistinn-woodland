@@ -1,0 +1,8 @@
+{
+  "parent": "woodland:block/spice_shelf",
+  "textures": {
+    "s": "woodland:block/spice_shelf_blue",
+    "p": "woodland:block/pale_plank_blue",
+    "particle": "woodland:block/spice_shelf_blue"
+  }
+}

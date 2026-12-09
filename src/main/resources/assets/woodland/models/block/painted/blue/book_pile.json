@@ -1,0 +1,6 @@
+{
+  "parent": "woodland:block/book_pile",
+  "textures": {
+    "t": "woodland:block/book_top_blue"
+  }
+}

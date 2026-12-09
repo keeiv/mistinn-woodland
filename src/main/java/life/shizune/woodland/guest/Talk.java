@@ -125,6 +125,7 @@ public final class Talk {
 			case "isles" -> Valley.of(player.level()).count(Isles.FOUND) >= Integer.parseInt(value);
 			case "mistling" -> Valley.of(player).has(Mistlings.OURS);
 			case "mended" -> Valley.of(player).many("mended/") >= Integer.parseInt(value);
+			case "painted" -> Valley.of(player).count("painted") > 0;
 			case "drawn" -> Valley.of(player).count("drawn") > 0;
 			case "dived" -> Valley.of(player).count("step/dived") > 0;
 			case "belltune" -> !BellTune.of(valley).equals(BellTune.NONE);

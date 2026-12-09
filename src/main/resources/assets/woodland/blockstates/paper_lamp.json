@@ -1,33 +1,303 @@
 {
   "variants": {
-    "facing=north,lit=false": {
+    "facing=north,lit=false,paint=plain": {
       "model": "woodland:block/paper_lamp"
     },
-    "facing=north,lit=true": {
+    "facing=north,lit=false,paint=white": {
+      "model": "woodland:block/painted/white/paper_lamp"
+    },
+    "facing=north,lit=false,paint=red": {
+      "model": "woodland:block/painted/red/paper_lamp"
+    },
+    "facing=north,lit=false,paint=yellow": {
+      "model": "woodland:block/painted/yellow/paper_lamp"
+    },
+    "facing=north,lit=false,paint=blue": {
+      "model": "woodland:block/painted/blue/paper_lamp"
+    },
+    "facing=north,lit=false,paint=pink": {
+      "model": "woodland:block/painted/pink/paper_lamp"
+    },
+    "facing=north,lit=false,paint=orange": {
+      "model": "woodland:block/painted/orange/paper_lamp"
+    },
+    "facing=north,lit=false,paint=purple": {
+      "model": "woodland:block/painted/purple/paper_lamp"
+    },
+    "facing=north,lit=false,paint=night": {
+      "model": "woodland:block/painted/night/paper_lamp"
+    },
+    "facing=north,lit=false,paint=leaf": {
+      "model": "woodland:block/painted/leaf/paper_lamp"
+    },
+    "facing=north,lit=true,paint=plain": {
       "model": "woodland:block/paper_lamp"
     },
-    "facing=east,lit=false": {
+    "facing=north,lit=true,paint=white": {
+      "model": "woodland:block/painted/white/paper_lamp"
+    },
+    "facing=north,lit=true,paint=red": {
+      "model": "woodland:block/painted/red/paper_lamp"
+    },
+    "facing=north,lit=true,paint=yellow": {
+      "model": "woodland:block/painted/yellow/paper_lamp"
+    },
+    "facing=north,lit=true,paint=blue": {
+      "model": "woodland:block/painted/blue/paper_lamp"
+    },
+    "facing=north,lit=true,paint=pink": {
+      "model": "woodland:block/painted/pink/paper_lamp"
+    },
+    "facing=north,lit=true,paint=orange": {
+      "model": "woodland:block/painted/orange/paper_lamp"
+    },
+    "facing=north,lit=true,paint=purple": {
+      "model": "woodland:block/painted/purple/paper_lamp"
+    },
+    "facing=north,lit=true,paint=night": {
+      "model": "woodland:block/painted/night/paper_lamp"
+    },
+    "facing=north,lit=true,paint=leaf": {
+      "model": "woodland:block/painted/leaf/paper_lamp"
+    },
+    "facing=east,lit=false,paint=plain": {
       "model": "woodland:block/paper_lamp",
       "y": 90
     },
-    "facing=east,lit=true": {
+    "facing=east,lit=false,paint=white": {
+      "model": "woodland:block/painted/white/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=false,paint=red": {
+      "model": "woodland:block/painted/red/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=false,paint=yellow": {
+      "model": "woodland:block/painted/yellow/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=false,paint=blue": {
+      "model": "woodland:block/painted/blue/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=false,paint=pink": {
+      "model": "woodland:block/painted/pink/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=false,paint=orange": {
+      "model": "woodland:block/painted/orange/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=false,paint=purple": {
+      "model": "woodland:block/painted/purple/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=false,paint=night": {
+      "model": "woodland:block/painted/night/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=false,paint=leaf": {
+      "model": "woodland:block/painted/leaf/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=true,paint=plain": {
       "model": "woodland:block/paper_lamp",
       "y": 90
     },
-    "facing=south,lit=false": {
+    "facing=east,lit=true,paint=white": {
+      "model": "woodland:block/painted/white/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=true,paint=red": {
+      "model": "woodland:block/painted/red/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=true,paint=yellow": {
+      "model": "woodland:block/painted/yellow/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=true,paint=blue": {
+      "model": "woodland:block/painted/blue/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=true,paint=pink": {
+      "model": "woodland:block/painted/pink/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=true,paint=orange": {
+      "model": "woodland:block/painted/orange/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=true,paint=purple": {
+      "model": "woodland:block/painted/purple/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=true,paint=night": {
+      "model": "woodland:block/painted/night/paper_lamp",
+      "y": 90
+    },
+    "facing=east,lit=true,paint=leaf": {
+      "model": "woodland:block/painted/leaf/paper_lamp",
+      "y": 90
+    },
+    "facing=south,lit=false,paint=plain": {
       "model": "woodland:block/paper_lamp",
       "y": 180
     },
-    "facing=south,lit=true": {
+    "facing=south,lit=false,paint=white": {
+      "model": "woodland:block/painted/white/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=false,paint=red": {
+      "model": "woodland:block/painted/red/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=false,paint=yellow": {
+      "model": "woodland:block/painted/yellow/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=false,paint=blue": {
+      "model": "woodland:block/painted/blue/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=false,paint=pink": {
+      "model": "woodland:block/painted/pink/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=false,paint=orange": {
+      "model": "woodland:block/painted/orange/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=false,paint=purple": {
+      "model": "woodland:block/painted/purple/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=false,paint=night": {
+      "model": "woodland:block/painted/night/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=false,paint=leaf": {
+      "model": "woodland:block/painted/leaf/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=true,paint=plain": {
       "model": "woodland:block/paper_lamp",
       "y": 180
     },
-    "facing=west,lit=false": {
+    "facing=south,lit=true,paint=white": {
+      "model": "woodland:block/painted/white/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=true,paint=red": {
+      "model": "woodland:block/painted/red/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=true,paint=yellow": {
+      "model": "woodland:block/painted/yellow/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=true,paint=blue": {
+      "model": "woodland:block/painted/blue/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=true,paint=pink": {
+      "model": "woodland:block/painted/pink/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=true,paint=orange": {
+      "model": "woodland:block/painted/orange/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=true,paint=purple": {
+      "model": "woodland:block/painted/purple/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=true,paint=night": {
+      "model": "woodland:block/painted/night/paper_lamp",
+      "y": 180
+    },
+    "facing=south,lit=true,paint=leaf": {
+      "model": "woodland:block/painted/leaf/paper_lamp",
+      "y": 180
+    },
+    "facing=west,lit=false,paint=plain": {
       "model": "woodland:block/paper_lamp",
       "y": 270
     },
-    "facing=west,lit=true": {
+    "facing=west,lit=false,paint=white": {
+      "model": "woodland:block/painted/white/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=false,paint=red": {
+      "model": "woodland:block/painted/red/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=false,paint=yellow": {
+      "model": "woodland:block/painted/yellow/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=false,paint=blue": {
+      "model": "woodland:block/painted/blue/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=false,paint=pink": {
+      "model": "woodland:block/painted/pink/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=false,paint=orange": {
+      "model": "woodland:block/painted/orange/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=false,paint=purple": {
+      "model": "woodland:block/painted/purple/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=false,paint=night": {
+      "model": "woodland:block/painted/night/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=false,paint=leaf": {
+      "model": "woodland:block/painted/leaf/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=true,paint=plain": {
       "model": "woodland:block/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=true,paint=white": {
+      "model": "woodland:block/painted/white/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=true,paint=red": {
+      "model": "woodland:block/painted/red/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=true,paint=yellow": {
+      "model": "woodland:block/painted/yellow/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=true,paint=blue": {
+      "model": "woodland:block/painted/blue/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=true,paint=pink": {
+      "model": "woodland:block/painted/pink/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=true,paint=orange": {
+      "model": "woodland:block/painted/orange/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=true,paint=purple": {
+      "model": "woodland:block/painted/purple/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=true,paint=night": {
+      "model": "woodland:block/painted/night/paper_lamp",
+      "y": 270
+    },
+    "facing=west,lit=true,paint=leaf": {
+      "model": "woodland:block/painted/leaf/paper_lamp",
       "y": 270
     }
   }

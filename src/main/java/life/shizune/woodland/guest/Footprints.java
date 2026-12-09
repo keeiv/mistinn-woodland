@@ -8,6 +8,7 @@ import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 import life.shizune.woodland.garden.FlowerBlock;
 import life.shizune.woodland.garden.Hue;
+import life.shizune.woodland.home.Paint;
 import life.shizune.woodland.nature.Species;
 import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandItems;
@@ -125,6 +126,8 @@ public final class Footprints {
 		person(all, "isle12", p -> Valley.of(p).many("islekind/") >= IsleKind.values().length);
 		counted(all, "drawn", "drawn", 1, 30);
 		person(all, "gesture10", p -> Valley.of(p).many("gesture/") >= Gesture.values().length);
+		person(all, "painted", p -> Valley.of(p).count("painted") > 0);
+		person(all, "paints", p -> Valley.of(p).many(Paint.KNOWN) >= Paint.values().length - 1);
 		counted(all, "cake", "cakes", 1, 9);
 		person(all, "year", p -> Valley.of(p).count("years") >= 1);
 		counted(all, "snowball", "snowballs", 1);

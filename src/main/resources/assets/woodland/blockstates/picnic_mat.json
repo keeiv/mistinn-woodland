@@ -1,18 +1,153 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,paint=plain": {
       "model": "woodland:block/picnic_mat"
     },
-    "facing=east": {
+    "facing=north,paint=white": {
+      "model": "woodland:block/painted/white/picnic_mat"
+    },
+    "facing=north,paint=red": {
+      "model": "woodland:block/painted/red/picnic_mat"
+    },
+    "facing=north,paint=yellow": {
+      "model": "woodland:block/painted/yellow/picnic_mat"
+    },
+    "facing=north,paint=blue": {
+      "model": "woodland:block/painted/blue/picnic_mat"
+    },
+    "facing=north,paint=pink": {
+      "model": "woodland:block/painted/pink/picnic_mat"
+    },
+    "facing=north,paint=orange": {
+      "model": "woodland:block/painted/orange/picnic_mat"
+    },
+    "facing=north,paint=purple": {
+      "model": "woodland:block/painted/purple/picnic_mat"
+    },
+    "facing=north,paint=night": {
+      "model": "woodland:block/painted/night/picnic_mat"
+    },
+    "facing=north,paint=leaf": {
+      "model": "woodland:block/painted/leaf/picnic_mat"
+    },
+    "facing=east,paint=plain": {
       "model": "woodland:block/picnic_mat",
       "y": 90
     },
-    "facing=south": {
+    "facing=east,paint=white": {
+      "model": "woodland:block/painted/white/picnic_mat",
+      "y": 90
+    },
+    "facing=east,paint=red": {
+      "model": "woodland:block/painted/red/picnic_mat",
+      "y": 90
+    },
+    "facing=east,paint=yellow": {
+      "model": "woodland:block/painted/yellow/picnic_mat",
+      "y": 90
+    },
+    "facing=east,paint=blue": {
+      "model": "woodland:block/painted/blue/picnic_mat",
+      "y": 90
+    },
+    "facing=east,paint=pink": {
+      "model": "woodland:block/painted/pink/picnic_mat",
+      "y": 90
+    },
+    "facing=east,paint=orange": {
+      "model": "woodland:block/painted/orange/picnic_mat",
+      "y": 90
+    },
+    "facing=east,paint=purple": {
+      "model": "woodland:block/painted/purple/picnic_mat",
+      "y": 90
+    },
+    "facing=east,paint=night": {
+      "model": "woodland:block/painted/night/picnic_mat",
+      "y": 90
+    },
+    "facing=east,paint=leaf": {
+      "model": "woodland:block/painted/leaf/picnic_mat",
+      "y": 90
+    },
+    "facing=south,paint=plain": {
       "model": "woodland:block/picnic_mat",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,paint=white": {
+      "model": "woodland:block/painted/white/picnic_mat",
+      "y": 180
+    },
+    "facing=south,paint=red": {
+      "model": "woodland:block/painted/red/picnic_mat",
+      "y": 180
+    },
+    "facing=south,paint=yellow": {
+      "model": "woodland:block/painted/yellow/picnic_mat",
+      "y": 180
+    },
+    "facing=south,paint=blue": {
+      "model": "woodland:block/painted/blue/picnic_mat",
+      "y": 180
+    },
+    "facing=south,paint=pink": {
+      "model": "woodland:block/painted/pink/picnic_mat",
+      "y": 180
+    },
+    "facing=south,paint=orange": {
+      "model": "woodland:block/painted/orange/picnic_mat",
+      "y": 180
+    },
+    "facing=south,paint=purple": {
+      "model": "woodland:block/painted/purple/picnic_mat",
+      "y": 180
+    },
+    "facing=south,paint=night": {
+      "model": "woodland:block/painted/night/picnic_mat",
+      "y": 180
+    },
+    "facing=south,paint=leaf": {
+      "model": "woodland:block/painted/leaf/picnic_mat",
+      "y": 180
+    },
+    "facing=west,paint=plain": {
       "model": "woodland:block/picnic_mat",
+      "y": 270
+    },
+    "facing=west,paint=white": {
+      "model": "woodland:block/painted/white/picnic_mat",
+      "y": 270
+    },
+    "facing=west,paint=red": {
+      "model": "woodland:block/painted/red/picnic_mat",
+      "y": 270
+    },
+    "facing=west,paint=yellow": {
+      "model": "woodland:block/painted/yellow/picnic_mat",
+      "y": 270
+    },
+    "facing=west,paint=blue": {
+      "model": "woodland:block/painted/blue/picnic_mat",
+      "y": 270
+    },
+    "facing=west,paint=pink": {
+      "model": "woodland:block/painted/pink/picnic_mat",
+      "y": 270
+    },
+    "facing=west,paint=orange": {
+      "model": "woodland:block/painted/orange/picnic_mat",
+      "y": 270
+    },
+    "facing=west,paint=purple": {
+      "model": "woodland:block/painted/purple/picnic_mat",
+      "y": 270
+    },
+    "facing=west,paint=night": {
+      "model": "woodland:block/painted/night/picnic_mat",
+      "y": 270
+    },
+    "facing=west,paint=leaf": {
+      "model": "woodland:block/painted/leaf/picnic_mat",
       "y": 270
     }
   }

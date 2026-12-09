@@ -1,0 +1,8 @@
+{
+  "parent": "woodland:block/garden_bench",
+  "textures": {
+    "p": "woodland:block/pale_plank_night",
+    "w": "woodland:block/dark_plank_night",
+    "particle": "woodland:block/pale_plank_night"
+  }
+}

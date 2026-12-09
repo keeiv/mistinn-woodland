@@ -1,0 +1,8 @@
+{
+  "parent": "woodland:block/tea_cabinet",
+  "textures": {
+    "f": "woodland:block/tea_cabinet_front_pink",
+    "w": "woodland:block/dark_plank_pink",
+    "particle": "woodland:block/tea_cabinet_front_pink"
+  }
+}

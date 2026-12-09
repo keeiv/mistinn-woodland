@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/fish_streamer",
+  "textures": {
+    "f": "woodland:block/fish_streamer_night",
+    "particle": "woodland:block/fish_streamer_night"
+  }
+}

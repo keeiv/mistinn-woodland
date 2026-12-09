@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/rattan_chair",
+  "textures": {
+    "r": "woodland:block/rattan_yellow",
+    "particle": "woodland:block/rattan_yellow"
+  }
+}

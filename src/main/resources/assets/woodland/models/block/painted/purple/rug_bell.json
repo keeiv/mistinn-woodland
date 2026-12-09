@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/rug_bell",
+  "textures": {
+    "t": "woodland:block/rug_bell_purple",
+    "particle": "woodland:block/rug_bell_purple"
+  }
+}

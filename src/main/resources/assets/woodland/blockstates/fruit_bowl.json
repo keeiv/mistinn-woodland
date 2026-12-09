@@ -1,18 +1,153 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,paint=plain": {
       "model": "woodland:block/fruit_bowl"
     },
-    "facing=east": {
+    "facing=north,paint=white": {
+      "model": "woodland:block/painted/white/fruit_bowl"
+    },
+    "facing=north,paint=red": {
+      "model": "woodland:block/painted/red/fruit_bowl"
+    },
+    "facing=north,paint=yellow": {
+      "model": "woodland:block/painted/yellow/fruit_bowl"
+    },
+    "facing=north,paint=blue": {
+      "model": "woodland:block/painted/blue/fruit_bowl"
+    },
+    "facing=north,paint=pink": {
+      "model": "woodland:block/painted/pink/fruit_bowl"
+    },
+    "facing=north,paint=orange": {
+      "model": "woodland:block/painted/orange/fruit_bowl"
+    },
+    "facing=north,paint=purple": {
+      "model": "woodland:block/painted/purple/fruit_bowl"
+    },
+    "facing=north,paint=night": {
+      "model": "woodland:block/painted/night/fruit_bowl"
+    },
+    "facing=north,paint=leaf": {
+      "model": "woodland:block/painted/leaf/fruit_bowl"
+    },
+    "facing=east,paint=plain": {
       "model": "woodland:block/fruit_bowl",
       "y": 90
     },
-    "facing=south": {
+    "facing=east,paint=white": {
+      "model": "woodland:block/painted/white/fruit_bowl",
+      "y": 90
+    },
+    "facing=east,paint=red": {
+      "model": "woodland:block/painted/red/fruit_bowl",
+      "y": 90
+    },
+    "facing=east,paint=yellow": {
+      "model": "woodland:block/painted/yellow/fruit_bowl",
+      "y": 90
+    },
+    "facing=east,paint=blue": {
+      "model": "woodland:block/painted/blue/fruit_bowl",
+      "y": 90
+    },
+    "facing=east,paint=pink": {
+      "model": "woodland:block/painted/pink/fruit_bowl",
+      "y": 90
+    },
+    "facing=east,paint=orange": {
+      "model": "woodland:block/painted/orange/fruit_bowl",
+      "y": 90
+    },
+    "facing=east,paint=purple": {
+      "model": "woodland:block/painted/purple/fruit_bowl",
+      "y": 90
+    },
+    "facing=east,paint=night": {
+      "model": "woodland:block/painted/night/fruit_bowl",
+      "y": 90
+    },
+    "facing=east,paint=leaf": {
+      "model": "woodland:block/painted/leaf/fruit_bowl",
+      "y": 90
+    },
+    "facing=south,paint=plain": {
       "model": "woodland:block/fruit_bowl",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,paint=white": {
+      "model": "woodland:block/painted/white/fruit_bowl",
+      "y": 180
+    },
+    "facing=south,paint=red": {
+      "model": "woodland:block/painted/red/fruit_bowl",
+      "y": 180
+    },
+    "facing=south,paint=yellow": {
+      "model": "woodland:block/painted/yellow/fruit_bowl",
+      "y": 180
+    },
+    "facing=south,paint=blue": {
+      "model": "woodland:block/painted/blue/fruit_bowl",
+      "y": 180
+    },
+    "facing=south,paint=pink": {
+      "model": "woodland:block/painted/pink/fruit_bowl",
+      "y": 180
+    },
+    "facing=south,paint=orange": {
+      "model": "woodland:block/painted/orange/fruit_bowl",
+      "y": 180
+    },
+    "facing=south,paint=purple": {
+      "model": "woodland:block/painted/purple/fruit_bowl",
+      "y": 180
+    },
+    "facing=south,paint=night": {
+      "model": "woodland:block/painted/night/fruit_bowl",
+      "y": 180
+    },
+    "facing=south,paint=leaf": {
+      "model": "woodland:block/painted/leaf/fruit_bowl",
+      "y": 180
+    },
+    "facing=west,paint=plain": {
       "model": "woodland:block/fruit_bowl",
+      "y": 270
+    },
+    "facing=west,paint=white": {
+      "model": "woodland:block/painted/white/fruit_bowl",
+      "y": 270
+    },
+    "facing=west,paint=red": {
+      "model": "woodland:block/painted/red/fruit_bowl",
+      "y": 270
+    },
+    "facing=west,paint=yellow": {
+      "model": "woodland:block/painted/yellow/fruit_bowl",
+      "y": 270
+    },
+    "facing=west,paint=blue": {
+      "model": "woodland:block/painted/blue/fruit_bowl",
+      "y": 270
+    },
+    "facing=west,paint=pink": {
+      "model": "woodland:block/painted/pink/fruit_bowl",
+      "y": 270
+    },
+    "facing=west,paint=orange": {
+      "model": "woodland:block/painted/orange/fruit_bowl",
+      "y": 270
+    },
+    "facing=west,paint=purple": {
+      "model": "woodland:block/painted/purple/fruit_bowl",
+      "y": 270
+    },
+    "facing=west,paint=night": {
+      "model": "woodland:block/painted/night/fruit_bowl",
+      "y": 270
+    },
+    "facing=west,paint=leaf": {
+      "model": "woodland:block/painted/leaf/fruit_bowl",
       "y": 270
     }
   }

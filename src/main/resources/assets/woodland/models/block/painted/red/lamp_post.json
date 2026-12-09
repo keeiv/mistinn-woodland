@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/lamp_post",
+  "textures": {
+    "l": "woodland:block/post_lamp_red",
+    "t": "woodland:block/post_lamp_top_red"
+  }
+}

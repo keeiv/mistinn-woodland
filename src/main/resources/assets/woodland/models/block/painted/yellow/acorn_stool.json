@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/acorn_stool",
+  "textures": {
+    "a": "woodland:block/acorn_scale_yellow",
+    "particle": "woodland:block/acorn_scale_yellow"
+  }
+}

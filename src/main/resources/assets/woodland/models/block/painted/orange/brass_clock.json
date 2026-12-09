@@ -1,0 +1,6 @@
+{
+  "parent": "woodland:block/brass_clock",
+  "textures": {
+    "w": "woodland:block/dark_plank_orange"
+  }
+}

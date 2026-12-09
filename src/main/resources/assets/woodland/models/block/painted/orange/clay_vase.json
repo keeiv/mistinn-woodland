@@ -1,0 +1,8 @@
+{
+  "parent": "woodland:block/clay_vase",
+  "textures": {
+    "s": "woodland:block/clay_vase_orange",
+    "t": "woodland:block/clay_vase_top_orange",
+    "particle": "woodland:block/clay_vase_orange"
+  }
+}

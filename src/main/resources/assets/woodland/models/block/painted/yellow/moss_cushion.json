@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/moss_cushion",
+  "textures": {
+    "m": "woodland:block/moss_cushion_yellow",
+    "particle": "woodland:block/moss_cushion_yellow"
+  }
+}

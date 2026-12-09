@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/indigo_cushion",
+  "textures": {
+    "c": "woodland:block/cloth_indigo_purple",
+    "particle": "woodland:block/cloth_indigo_purple"
+  }
+}

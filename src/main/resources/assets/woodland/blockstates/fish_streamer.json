@@ -1,18 +1,153 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,paint=plain": {
       "model": "woodland:block/fish_streamer"
     },
-    "facing=east": {
+    "facing=north,paint=white": {
+      "model": "woodland:block/painted/white/fish_streamer"
+    },
+    "facing=north,paint=red": {
+      "model": "woodland:block/painted/red/fish_streamer"
+    },
+    "facing=north,paint=yellow": {
+      "model": "woodland:block/painted/yellow/fish_streamer"
+    },
+    "facing=north,paint=blue": {
+      "model": "woodland:block/painted/blue/fish_streamer"
+    },
+    "facing=north,paint=pink": {
+      "model": "woodland:block/painted/pink/fish_streamer"
+    },
+    "facing=north,paint=orange": {
+      "model": "woodland:block/painted/orange/fish_streamer"
+    },
+    "facing=north,paint=purple": {
+      "model": "woodland:block/painted/purple/fish_streamer"
+    },
+    "facing=north,paint=night": {
+      "model": "woodland:block/painted/night/fish_streamer"
+    },
+    "facing=north,paint=leaf": {
+      "model": "woodland:block/painted/leaf/fish_streamer"
+    },
+    "facing=east,paint=plain": {
       "model": "woodland:block/fish_streamer",
       "y": 90
     },
-    "facing=south": {
+    "facing=east,paint=white": {
+      "model": "woodland:block/painted/white/fish_streamer",
+      "y": 90
+    },
+    "facing=east,paint=red": {
+      "model": "woodland:block/painted/red/fish_streamer",
+      "y": 90
+    },
+    "facing=east,paint=yellow": {
+      "model": "woodland:block/painted/yellow/fish_streamer",
+      "y": 90
+    },
+    "facing=east,paint=blue": {
+      "model": "woodland:block/painted/blue/fish_streamer",
+      "y": 90
+    },
+    "facing=east,paint=pink": {
+      "model": "woodland:block/painted/pink/fish_streamer",
+      "y": 90
+    },
+    "facing=east,paint=orange": {
+      "model": "woodland:block/painted/orange/fish_streamer",
+      "y": 90
+    },
+    "facing=east,paint=purple": {
+      "model": "woodland:block/painted/purple/fish_streamer",
+      "y": 90
+    },
+    "facing=east,paint=night": {
+      "model": "woodland:block/painted/night/fish_streamer",
+      "y": 90
+    },
+    "facing=east,paint=leaf": {
+      "model": "woodland:block/painted/leaf/fish_streamer",
+      "y": 90
+    },
+    "facing=south,paint=plain": {
       "model": "woodland:block/fish_streamer",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,paint=white": {
+      "model": "woodland:block/painted/white/fish_streamer",
+      "y": 180
+    },
+    "facing=south,paint=red": {
+      "model": "woodland:block/painted/red/fish_streamer",
+      "y": 180
+    },
+    "facing=south,paint=yellow": {
+      "model": "woodland:block/painted/yellow/fish_streamer",
+      "y": 180
+    },
+    "facing=south,paint=blue": {
+      "model": "woodland:block/painted/blue/fish_streamer",
+      "y": 180
+    },
+    "facing=south,paint=pink": {
+      "model": "woodland:block/painted/pink/fish_streamer",
+      "y": 180
+    },
+    "facing=south,paint=orange": {
+      "model": "woodland:block/painted/orange/fish_streamer",
+      "y": 180
+    },
+    "facing=south,paint=purple": {
+      "model": "woodland:block/painted/purple/fish_streamer",
+      "y": 180
+    },
+    "facing=south,paint=night": {
+      "model": "woodland:block/painted/night/fish_streamer",
+      "y": 180
+    },
+    "facing=south,paint=leaf": {
+      "model": "woodland:block/painted/leaf/fish_streamer",
+      "y": 180
+    },
+    "facing=west,paint=plain": {
       "model": "woodland:block/fish_streamer",
+      "y": 270
+    },
+    "facing=west,paint=white": {
+      "model": "woodland:block/painted/white/fish_streamer",
+      "y": 270
+    },
+    "facing=west,paint=red": {
+      "model": "woodland:block/painted/red/fish_streamer",
+      "y": 270
+    },
+    "facing=west,paint=yellow": {
+      "model": "woodland:block/painted/yellow/fish_streamer",
+      "y": 270
+    },
+    "facing=west,paint=blue": {
+      "model": "woodland:block/painted/blue/fish_streamer",
+      "y": 270
+    },
+    "facing=west,paint=pink": {
+      "model": "woodland:block/painted/pink/fish_streamer",
+      "y": 270
+    },
+    "facing=west,paint=orange": {
+      "model": "woodland:block/painted/orange/fish_streamer",
+      "y": 270
+    },
+    "facing=west,paint=purple": {
+      "model": "woodland:block/painted/purple/fish_streamer",
+      "y": 270
+    },
+    "facing=west,paint=night": {
+      "model": "woodland:block/painted/night/fish_streamer",
+      "y": 270
+    },
+    "facing=west,paint=leaf": {
+      "model": "woodland:block/painted/leaf/fish_streamer",
       "y": 270
     }
   }

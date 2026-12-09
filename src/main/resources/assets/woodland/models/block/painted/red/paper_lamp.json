@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/paper_lamp",
+  "textures": {
+    "p": "woodland:block/paper_glow_red",
+    "particle": "woodland:block/paper_glow_red"
+  }
+}

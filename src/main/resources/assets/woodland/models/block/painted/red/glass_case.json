@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/glass_case",
+  "textures": {
+    "w": "woodland:block/dark_plank_red",
+    "t": "woodland:block/display_top_red"
+  }
+}

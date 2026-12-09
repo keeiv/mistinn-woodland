@@ -56,11 +56,22 @@ public class WoodlandJournalTest implements FabricClientGameTest {
 				double[] roofed = Journal.look(p.level(), Valley.of(p.level()));
 				ValleyVisit.check(roofed[0] < now[0], "what is under a roof is nobody's business");
 			});
+			int near = visit.server(p -> Journal.bells(Journal.look(p.level(), Valley.of(p.level()))));
+			int sight = context.computeOnClient(mc -> mc.options.renderDistance().get());
+			context.runOnClient(mc -> mc.options.renderDistance().set(2));
+			visit.on(p -> {
+				BlockPos marsh = p.level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(80, 0, 62));
+				p.connection.teleport(marsh.getX() + 0.5, marsh.getY(), marsh.getZ() + 0.5, 0.0F, 0.0F);
+			});
+			context.waitTicks(300);
+			visit.on(p -> ValleyVisit.check(p.level().getChunkSource().getChunkNow(-40 >> 4, 44 >> 4) == null, "from the marsh the garden bench is out of sight"));
 			visit.command("time set " + LAST_DAY);
-			context.waitTicks(140);
+			context.waitTicks(300);
+			context.runOnClient(mc -> mc.options.renderDistance().set(sight));
 			visit.on(p -> {
 				ValleyVisit.check(Valley.of(p.level()).count("journal/n") == 1, "the page is written on the last morning of the season");
 				int bells = Valley.of(p.level()).count("journal/bells");
+				ValleyVisit.check(bells == near, "and Whorl walks the whole valley, wherever anybody happens to be");
 				ValleyVisit.check(bells >= 1 && bells <= 5 && Valley.of(p).count("journal/read") == 1 && Valley.of(p).count("journals") == 1, "and read");
 			});
 			visit.photo("journal_page");

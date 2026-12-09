@@ -1,7 +1,9 @@
 package life.shizune.woodland.test;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.client.screen.TalkScreen;
 import life.shizune.woodland.client.screen.Voices;
@@ -45,6 +47,30 @@ public class WoodlandVoiceTest implements FabricClientGameTest {
 			Woodland.LOGGER.info("[woodland test] first talks: {} particular, {} chat; later talks: {} particular, {} chat", counts[0], counts[1], counts[2], counts[3]);
 			ValleyVisit.check(counts[3] >= counts[2] * 3, "after the first word of the day, guests mostly chat");
 			ValleyVisit.check(counts[0] >= counts[1], "and the first word of the day is mostly about the day");
+			// the same again, the way a player talks: through a guest, twice a day, for five days
+			int[] played = new int[2];
+			for (int day = 0; day < 5; day++) {
+				visit.server(p -> {
+					for (GuestKind kind : GuestKind.values()) {
+						for (int time = 0; time < 2; time++) {
+							Map<String, Integer> before = new HashMap<>(Valley.of(p).counts());
+							Errands.talk(p, Rounds.find(kind));
+							for (Map.Entry<String, Integer> heard : Valley.of(p).counts().entrySet()) {
+								String id = heard.getKey().substring(heard.getKey().lastIndexOf('.') + 1);
+								if (heard.getKey().startsWith("heard/" + kind.id() + ".") && !heard.getValue().equals(before.get(heard.getKey())) && time == 1) {
+									played[Talk.lines(kind).stream().anyMatch(l -> l.id().equals(id) && l.aboutToday() && !l.when().contains("once")) ? 1 : 0]++;
+								}
+							}
+						}
+					}
+					return true;
+				});
+				visit.command("time add 24000");
+				context.waitTicks(5);
+			}
+			context.setScreen(() -> null);
+			Woodland.LOGGER.info("[woodland test] second talks in play: {} about the day, {} not", played[1], played[0]);
+			ValleyVisit.check(played[1] == 0 && played[0] > 20, "in play too, the second talk of a day is not about the day again");
 			// news of how things stand is not kept back for the morning: a debt on the house comes up on a later talk too
 			String owed = visit.server(p -> {
 				Valley.change(p.level().getServer(), l -> l.with(Homestead.OWED, 40));

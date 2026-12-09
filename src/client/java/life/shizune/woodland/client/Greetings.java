@@ -8,6 +8,9 @@ import life.shizune.woodland.guest.ValleyFolk;
 import life.shizune.woodland.time.Almanac;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -27,6 +30,8 @@ public final class Greetings {
 
 	/** The entity speaking now, what it says, and for how long yet. */
 	private static int speaker = -1;
+	/** Whom the speaker turns to: another entity, or the player when it is none. */
+	private static int towards = -1;
 	private static @Nullable Component words;
 	private static int left;
 	private static int shown = SHOWN;
@@ -64,7 +69,7 @@ public final class Greetings {
 				continue;
 			}
 			LAST.put(id, ticks);
-			say(folk.getId(), id, Component.translatable("greet.woodland." + id + "." + which(Almanac.hour(mc.level), folk.getRandom().nextInt(4))), SHOWN);
+			say(folk.getId(), id, Component.translatable("greet.woodland." + id + "." + which(Almanac.hour(mc.level), folk.getRandom().nextInt(4))), SHOWN, -1);
 			return;
 		}
 	}
@@ -78,8 +83,9 @@ public final class Greetings {
 	}
 
 	/** Puts words over somebody's head, in their voice, for so long. */
-	static void say(final int entity, final String who, final Component said, final int ticksShown) {
+	static void say(final int entity, final String who, final Component said, final int ticksShown, final int to) {
 		speaker = entity;
+		towards = to;
 		voice = who;
 		words = said;
 		shown = ticksShown;
@@ -103,6 +109,23 @@ public final class Greetings {
 			}
 		}
 		return false;
+	}
+
+	/** Where this entity looks while it speaks: at whom it speaks to; none when it is not speaking. */
+	public static @Nullable Vec3 looksAt(final int entity, final float partial) {
+		Minecraft mc = Minecraft.getInstance();
+		if (entity != speaker || mc.level == null || mc.player == null) {
+			return null;
+		}
+		Entity to = towards < 0 ? mc.player : mc.level.getEntity(towards);
+		return to == null ? null : to.getEyePosition(partial);
+	}
+
+	/** How far the speaker's head has turned, 0 to 1: round over the first few ticks, and back over the last. */
+	public static float turned(final float partial) {
+		float said = shown - left + partial;
+		float t = Mth.clamp(Math.min(said, left - partial) / 6.0F, 0.0F, 1.0F);
+		return t * t * (3.0F - 2.0F * t);
 	}
 
 	/** What this entity is saying over its head now, if anything. */

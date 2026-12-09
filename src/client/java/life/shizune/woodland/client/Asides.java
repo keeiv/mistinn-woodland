@@ -34,7 +34,7 @@ public final class Asides {
 	/** The answer to come: who, in what words, and when. */
 	private static @Nullable Reply reply;
 
-	private record Reply(int entity, String who, Component words, long at) {
+	private record Reply(int entity, String who, Component words, long at, int to) {
 	}
 
 	private Asides() {
@@ -47,7 +47,7 @@ public final class Asides {
 			if (Greetings.now() >= waiting.at()) {
 				reply = null;
 				if (mc.level.getEntity(waiting.entity()) instanceof ValleyFolk folk && folk.distanceTo(mc.player) < HEARD + 4.0) {
-					Greetings.say(waiting.entity(), waiting.who(), waiting.words(), ANSWER);
+					Greetings.say(waiting.entity(), waiting.who(), waiting.words(), ANSWER, waiting.to());
 				}
 			}
 			return true;
@@ -79,8 +79,8 @@ public final class Asides {
 		last = now;
 		PAIRS.put(pair, now);
 		Component name = Component.translatable("guest.woodland." + other.id());
-		Greetings.say(one.getId(), one.id(), Component.translatable("aside.woodland." + one.id() + "." + (1 + random.nextInt(LINES)), name), SAID);
-		reply = new Reply(other.getId(), other.id(), Component.translatable("reply.woodland." + other.id() + "." + (1 + random.nextInt(ANSWERS))), now + SAID + PAUSE);
+		Greetings.say(one.getId(), one.id(), Component.translatable("aside.woodland." + one.id() + "." + (1 + random.nextInt(LINES)), name), SAID, other.getId());
+		reply = new Reply(other.getId(), other.id(), Component.translatable("reply.woodland." + other.id() + "." + (1 + random.nextInt(ANSWERS))), now + SAID + PAUSE, one.getId());
 	}
 
 	/** Who would say what to whom, for the game test: the opener's key and the answer's. */

@@ -5,9 +5,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import java.util.List;
 import life.shizune.woodland.client.OverlayRoom;
 import life.shizune.woodland.client.screen.Lines;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
+import net.minecraft.client.gui.screens.ChatScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -22,6 +25,9 @@ public abstract class HudMixin {
 	@Unique
 	private static final int WOODLAND_MARGIN = 48;
 
+	@Unique
+	private static final int WOODLAND_KEPT = 60;
+
 	@Shadow
 	private int overlayMessageTime;
 
@@ -32,6 +38,12 @@ public abstract class HudMixin {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;textWithBackdrop(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IIII)V"))
 	private void woodland$lines(final GuiGraphicsExtractor g, final Font font, final Component text,
 		final int x, final int y, final int width, final int colour, final Operation<Void> draw) {
+		Screen open = Minecraft.getInstance().gui.screen();
+		if (open != null && !(open instanceof ChatScreen)) {
+			// it waits behind a screen, and is there to be read afterwards
+			this.overlayMessageTime = Math.max(this.overlayMessageTime, WOODLAND_KEPT);
+			return;
+		}
 		int room = Math.min(g.guiWidth() - WOODLAND_MARGIN, 320);
 		if (width <= room) {
 			OverlayRoom.take(1);

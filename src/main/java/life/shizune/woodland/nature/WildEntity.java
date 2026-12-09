@@ -1,7 +1,12 @@
 package life.shizune.woodland.nature;
 
+import life.shizune.woodland.guest.Mending;
 import life.shizune.woodland.registry.WoodlandEntities;
+import life.shizune.woodland.registry.WoodlandItems;
+import life.shizune.woodland.world.ValleyShape;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -22,6 +27,8 @@ import net.minecraft.world.entity.LinearInterpolationHandler;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
@@ -38,11 +45,16 @@ public final class WildEntity extends Entity {
 	/** How long somebody must be calm before an insect grows curious. */
 	private static final int TRUST = 30;
 
+	/** Presses until a patch of loose earth gives up what it has. */
+	private static final int DEEP = 3;
+
 	private @Nullable Species species;
 	private Vec3 home = Vec3.ZERO;
 	private Vec3 goal = Vec3.ZERO;
 	private int rest;
 	private int fleeing;
+	/** How often the hand has gone into the earth. */
+	private int dug;
 
 	public WildEntity(final EntityType<WildEntity> type, final Level level) {
 		super(type, level);
@@ -102,7 +114,12 @@ public final class WildEntity extends Entity {
 			return;
 		}
 		Species.Move move = this.move();
-		if (move == Species.Move.LIE) {
+		if (move == Species.Move.SUNK && this.tickCount % 24 == 0) {
+			// what breathes down there can be told from above
+			level.sendParticles(ParticleTypes.BUBBLE, this.getX(), this.getY() + 0.4, this.getZ(), 4, 0.1, 0.2, 0.1, 0.02);
+			level.sendParticles(ParticleTypes.BUBBLE_POP, this.getX(), ValleyShape.WATER + 1.0, this.getZ(), 3, 0.15, 0.0, 0.15, 0.01);
+		}
+		if (this.still()) {
 			return;
 		}
 		if (this.fleeing > 0) {
@@ -156,10 +173,32 @@ public final class WildEntity extends Entity {
 		this.setYRot((float) (Mth.atan2(stride.z, stride.x) * Mth.RAD_TO_DEG) - 90.0F);
 	}
 
+	/** It lies where it is, on land or under water. */
+	private boolean still() {
+		return this.move() == Species.Move.LIE || this.move() == Species.Move.SUNK;
+	}
+
+	/** A few presses, and there is something in it. */
+	private void dig(final ServerPlayer digger, final ServerLevel level) {
+		BlockState earth = level.getBlockState(this.blockPosition().below());
+		level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, earth.isAir() ? Blocks.DIRT.defaultBlockState() : earth), this.getX(), this.getY() + 0.1, this.getZ(), 10, 0.2,
+			0.05, 0.2, 0.05);
+		level.playSound(null, this.blockPosition(), SoundEvents.ROOTED_DIRT_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F + 0.15F * this.dug);
+		if (++this.dug >= DEEP) {
+			this.discard();
+			level.playSound(null, this.blockPosition(), SoundEvents.DECORATED_POT_HIT, SoundSource.PLAYERS, 0.7F, 1.4F);
+			Mending.dig(digger);
+		}
+	}
+
 	@Override
 	public InteractionResult interact(final Player player, final InteractionHand hand, final Vec3 location) {
 		if (player instanceof ServerPlayer catcher && this.level() instanceof ServerLevel level && !this.isRemoved()) {
-			if (this.move() != Species.Move.LIE && Calm.ticks(catcher) == 0) {
+			if (this.item().is(WoodlandItems.LOOSE_EARTH)) {
+				this.dig(catcher, level);
+				return InteractionResult.SUCCESS;
+			}
+			if (!this.still() && Calm.ticks(catcher) == 0) {
 				this.flee(catcher);
 				catcher.sendSystemMessage(Component.translatable("message.woodland.too_quick"), true);
 				return InteractionResult.SUCCESS;

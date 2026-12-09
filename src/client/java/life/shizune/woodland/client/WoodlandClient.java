@@ -15,6 +15,7 @@ import life.shizune.woodland.client.render.MistlingRenderer;
 import life.shizune.woodland.client.render.ShadowLampRenderer;
 import life.shizune.woodland.client.render.ShadowRenderer;
 import life.shizune.woodland.client.render.WildRenderer;
+import life.shizune.woodland.client.screen.BellTuneScreen;
 import life.shizune.woodland.client.screen.BrewScreen;
 import life.shizune.woodland.client.screen.DrawScreen;
 import life.shizune.woodland.client.screen.GestureScreen;
@@ -129,6 +130,7 @@ public final class WoodlandClient implements ClientModInitializer {
 			case Show.REACH -> Hud.reach(show.about());
 			case Show.FOG -> Hud.turned(show.about().isEmpty());
 			case Show.WRITE -> mc.gui.setScreen(new WriteScreen());
+			case Show.BELLTUNE -> mc.gui.setScreen(new BellTuneScreen(show.about()));
 			case Show.EASEL -> mc.gui.setScreen(new DrawScreen(show.about()));
 			case Show.GESTURE -> Poses.start(mc, Gesture.byId(show.about()), Integer.parseInt(show.options().getFirst()));
 			case Show.ISLES -> mc.gui.setScreen(new IsleScreen());

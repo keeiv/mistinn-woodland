@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/bird_whistle"
+    },
+    "facing=east": {
+      "model": "woodland:block/bird_whistle",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/bird_whistle",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/bird_whistle",
+      "y": 270
+    }
+  }
+}

@@ -173,16 +173,15 @@ public final class ShopScreen extends Screen {
 			Component words = Component.translatable("screen.woodland.wanted", new ItemStack(wanted).getHoverName(), Goods.WANTED);
 			g.text(this.font, words, x + this.panelWidth() / 2 - this.font.width(words) / 2, y + 12, Panel.SOFT, false);
 		}
-		g.text(this.font, Component.translatable("screen.woodland.shift"), x + 12, y + H - 12, Panel.DIM, false);
-		if (this.caller != null) {
-			Component after = Component.translatable("screen.woodland.after." + this.caller.id());
-			g.text(this.font, after, x + this.panelWidth() - 12 - this.font.width(after), y + H - 12, Panel.SOFT, false);
-			return;
-		}
+		Component shift = Component.translatable("screen.woodland.shift");
 		int left = this.bench ? 0 : Store.left(Valley.of(this.minecraft.level));
-		if (left > 0) {
-			Component grows = Component.translatable("screen.woodland.shop.grows", left);
-			g.text(this.font, grows, x + this.panelWidth() - 12 - this.font.width(grows), y + H - 12, Panel.SOFT, false);
+		Component note = this.caller != null ? Component.translatable("screen.woodland.after." + this.caller.id())
+			: left > 0 ? Component.translatable("screen.woodland.shop.grows", left) : Component.empty();
+		int wide = this.font.width(note);
+		g.text(this.font, note, x + this.panelWidth() - 12 - wide, y + H - 12, Panel.SOFT, false);
+		// only where both fit on the line
+		if (wide + this.font.width(shift) + 32 < this.panelWidth()) {
+			g.text(this.font, shift, x + 12, y + H - 12, Panel.DIM, false);
 		}
 	}
 }

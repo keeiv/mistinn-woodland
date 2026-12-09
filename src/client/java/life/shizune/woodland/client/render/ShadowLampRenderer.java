@@ -141,14 +141,14 @@ public final class ShadowLampRenderer implements BlockEntityRenderer<ShadowLampE
 			case SWIM -> 0.0035F;
 			case FLUTTER, HOP -> 0.0048F;
 			case SKATE, CRAWL -> 0.0016F;
-			case LIE -> 0.0007F;
+			case LIE, SUNK -> 0.0007F;
 		};
 		// the golden angle keeps neighbours apart
 		float angle = slot * 2.3999632F + way * pace * time * (0.8F + 0.05F * (slot % 8));
 		float rows = hall ? 4.4F : 1.5F;
 		float low = hall ? -0.9F : 0.0F;
 		float share = species.kind() == Species.Kind.FIND ? 0.08F : species.kind() == Species.Kind.FISH ? 0.12F + 0.4F * (slot * 0.618F % 1.0F) : 0.5F + 0.5F * (slot * 0.618F % 1.0F);
-		float bob = species.move() == Species.Move.LIE ? 0.0F : Mth.sin(time * 0.03F + slot) * 0.12F;
+		float bob = species.kind() == Species.Kind.FIND ? 0.0F : Mth.sin(time * 0.03F + slot) * 0.12F;
 		Vec3 from = Vec3.atLowerCornerWithOffset(lamp.getBlockPos(), 0.5, 0.5 + low + share * rows + bob, 0.5);
 		BlockHitResult wall = wall(lamp.getLevel(), from, from.add(Math.cos(angle) * block.reach, 0.0, Math.sin(angle) * block.reach));
 		if (wall == null || wall.getDirection().getAxis().isVertical()) {

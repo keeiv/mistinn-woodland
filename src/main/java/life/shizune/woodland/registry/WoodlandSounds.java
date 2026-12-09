@@ -26,6 +26,13 @@ public final class WoodlandSounds {
 	public static final Holder<SoundEvent> MUSIC_DAY = registerHolder("music.day");
 	public static final Holder<SoundEvent> MUSIC_NIGHT = registerHolder("music.night");
 	public static final Holder<SoundEvent> MUSIC_TITLE = registerHolder("music.title");
+	public static final Holder<SoundEvent> MUSIC_DAWN = registerHolder("music.dawn");
+	public static final Holder<SoundEvent> MUSIC_EVENING = registerHolder("music.evening");
+	public static final Holder<SoundEvent> MUSIC_RAIN = registerHolder("music.rain");
+	public static final Holder<SoundEvent> MUSIC_SNOW = registerHolder("music.snow");
+	public static final Holder<SoundEvent> MUSIC_ISLE = registerHolder("music.isle");
+	public static final Holder<SoundEvent> MUSIC_UNDER = registerHolder("music.under");
+	public static final Holder<SoundEvent> MUSIC_HOME = registerHolder("music.home");
 
 	private WoodlandSounds() {
 	}

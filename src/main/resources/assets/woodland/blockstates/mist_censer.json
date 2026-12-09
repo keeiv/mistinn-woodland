@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/mist_censer"
+    },
+    "facing=east": {
+      "model": "woodland:block/mist_censer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/mist_censer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/mist_censer",
+      "y": 270
+    }
+  }
+}

@@ -21,6 +21,10 @@ All synthesised by script from sine waves and filtered noise, with no samples. E
 | `music/title.ogg` | 標題畫面 / the title screen |
 | `music/day_1.ogg`, `music/day_2.ogg` | 白天 / day |
 | `music/night_1.ogg`, `music/night_2.ogg` | 夜晚 / night |
+| `music/dawn.ogg`, `music/evening.ogg` | 天亮、傍晚 / dawn and evening |
+| `music/rain.ogg`, `music/snow.ogg` | 下雨、冬天 / rain and winter |
+| `music/isle.ogg`, `music/under.ogg` | 漂島、水底 / the isles and under water |
+| `music/home.ogg` | 小屋裡 / at home |
 
 ## 貼圖與模型 / Textures and models
 

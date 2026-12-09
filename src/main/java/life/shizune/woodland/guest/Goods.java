@@ -93,6 +93,7 @@ public final class Goods {
 		new Recipe(Furniture.of("paper_wall_head").asItem(), 4, Map.of(WoodlandItems.DRY_REED, 4, WoodlandItems.BRANCH, 2)),
 		new Recipe(WoodlandItems.BACKS.get("back_wicker"), 1, Map.of(WoodlandItems.DRY_REED, 12, WoodlandItems.BRANCH, 3)),
 		new Recipe(WoodlandItems.BACKS.get("back_star"), 1, Map.of(WoodlandItems.STAR_SHARD, 5, WoodlandItems.DRY_REED, 4)),
+		new Recipe(WoodlandItems.BELL_SCORE, 1, Map.of(WoodlandItems.DRY_REED, 1)),
 		new Recipe(WoodlandItems.CLOTH, 2, Map.of(WoodlandItems.DRY_REED, 1)),
 		new Recipe(Furniture.of("easel").asItem(), 1, Map.of(WoodlandItems.BRANCH, 5, WoodlandItems.RIVER_CLAY, 1)),
 		new Recipe(Furniture.of("driftwood_plank").asItem(), 6, Map.of(WoodlandItems.DRIFTWOOD, 1)),
@@ -215,6 +216,9 @@ public final class Goods {
 		}
 		if (WoodlandItems.DISHES.containsValue(item)) {
 			return item == WoodlandItems.DISHES.get("picnic_box") ? 80 : 28;
+		}
+		if (item == WoodlandItems.SHARD) {
+			return 6;
 		}
 		if (item == WoodlandItems.SEA_GLASS || item == WoodlandItems.DRIFTWOOD || item == WoodlandItems.ISLE_BAMBOO) {
 			return 8;

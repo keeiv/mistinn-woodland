@@ -30,7 +30,7 @@ public record Species(String id, Kind kind, @Nullable Zone zone, Set<String> isl
 	public enum Kind { FISH, INSECT, FIND }
 
 	/** How it goes about in the world. */
-	public enum Move { SWIM, FLUTTER, CRAWL, HOP, SKATE, LIE }
+	public enum Move { SWIM, FLUTTER, CRAWL, HOP, SKATE, LIE, SUNK }
 
 	/** How far out the isles count when a price is made. */
 	private static final int ISLES = 12;

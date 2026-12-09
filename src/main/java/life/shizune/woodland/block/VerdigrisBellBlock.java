@@ -1,8 +1,12 @@
 package life.shizune.woodland.block;
 
+import java.util.List;
+import life.shizune.woodland.guest.BellTune;
 import life.shizune.woodland.guest.Story;
 import life.shizune.woodland.home.HomeBlock;
+import life.shizune.woodland.net.Show;
 import life.shizune.woodland.registry.WoodlandItems;
+import life.shizune.woodland.state.Valley;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -35,6 +39,12 @@ public final class VerdigrisBellBlock extends HomeBlock {
 	@Override
 	protected InteractionResult useItemOn(final ItemStack stack, final BlockState state, final Level level, final BlockPos pos, final Player player,
 		final InteractionHand hand, final BlockHitResult hit) {
+		if (state.getValue(HEART) && stack.is(WoodlandItems.BELL_SCORE)) {
+			if (player instanceof ServerPlayer writer) {
+				Show.to(writer, Show.BELLTUNE, BellTune.of(Valley.of(level)), List.of());
+			}
+			return InteractionResult.SUCCESS;
+		}
 		if (state.getValue(HEART) || !stack.is(WoodlandItems.BELL_HEART)) {
 			return InteractionResult.TRY_WITH_EMPTY_HAND;
 		}

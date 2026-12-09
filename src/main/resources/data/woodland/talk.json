@@ -47,7 +47,8 @@
     "settled": "settled:1",
     "settledall": "settled:4",
     "rainbow": "rainbow",
-    "curtains": "curtains"
+    "curtains": "curtains",
+    "cabins": "cabins:3"
   },
   "burr": {
     "first": "once",
@@ -93,7 +94,10 @@
     "five_12": "friend:12",
     "settled": "settled:1",
     "rainbow": "rainbow",
-    "curtains": "curtains"
+    "curtains": "curtains",
+    "cabin_1": "cabin",
+    "cabin_2": "cabin",
+    "cabin_3": "cabin"
   },
   "ringlet": {
     "first": "once",
@@ -139,7 +143,9 @@
     "five_12": "friend:12",
     "settled": "settled:1",
     "rainbow": "rainbow",
-    "curtains": "curtains"
+    "curtains": "curtains",
+    "cabins_1": "cabins:1",
+    "cabins_2": "cabins:6"
   },
   "longreed": {
     "first": "once",
@@ -186,7 +192,10 @@
     "five_12": "friend:12",
     "settled": "settled:1",
     "rainbow": "rainbow",
-    "curtains": "curtains"
+    "curtains": "curtains",
+    "cabin_1": "cabin",
+    "cabin_2": "cabin",
+    "cabin_3": "cabin"
   },
   "frond": {
     "first": "once",
@@ -232,7 +241,10 @@
     "five_12": "friend:12",
     "settled": "settled:1",
     "rainbow": "rainbow",
-    "curtains": "curtains"
+    "curtains": "curtains",
+    "cabin_1": "cabin",
+    "cabin_2": "cabin",
+    "cabin_3": "cabin"
   },
   "kettle": {
     "first": "once",
@@ -279,7 +291,10 @@
     "settled": "settled:1",
     "settledall": "settled:4",
     "rainbow": "rainbow",
-    "curtains": "curtains"
+    "curtains": "curtains",
+    "cabin_1": "cabin",
+    "cabin_2": "cabin",
+    "cabin_3": "cabin"
   },
   "nightpost": {
     "isle": "once isles:4",
@@ -325,7 +340,8 @@
     "five_12": "friend:12",
     "settled": "settled:1",
     "rainbow": "rainbow",
-    "curtains": "curtains"
+    "curtains": "curtains",
+    "cabins": "cabins:1"
   },
   "patter": {
     "isle": "once isles:2",
@@ -372,7 +388,10 @@
     "five_12": "friend:12",
     "settled": "settled:1",
     "rainbow": "rainbow",
-    "curtains": "curtains"
+    "curtains": "curtains",
+    "cabin_1": "cabin",
+    "cabin_2": "cabin",
+    "cabin_3": "cabin"
   },
   "harmony": {
     "isle": "once isles:3",
@@ -413,6 +432,9 @@
     "five_12": "friend:12",
     "settled": "settled:1",
     "rainbow": "rainbow",
-    "curtains": "curtains"
+    "curtains": "curtains",
+    "cabin_1": "cabin",
+    "cabin_2": "cabin",
+    "cabin_3": "cabin"
   }
 }

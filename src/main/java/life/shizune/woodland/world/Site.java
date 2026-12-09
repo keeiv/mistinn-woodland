@@ -42,6 +42,7 @@ public final class Site {
 	/** Seconds of knocking before a piece of work is done. */
 	private static final int WORK = 30;
 	/** How far a tree that has to go may spread from its trunk. */
+	private static final int BOUGH = 4;
 	private static final int CROWN = 4;
 	private static final int NATURE = 400;
 
@@ -179,14 +180,18 @@ public final class Site {
 	}
 
 	private static boolean wild(final BlockState state) {
-		return state.is(Blocks.OAK_LOG) || state.is(Blocks.BIRCH_LOG);
+		return state.is(Blocks.OAK_LOG) || state.is(Blocks.BIRCH_LOG) || state.is(Blocks.SPRUCE_LOG) || state.is(Blocks.CHERRY_LOG);
+	}
+
+	private static boolean crown(final BlockState state) {
+		return state.is(Blocks.OAK_LEAVES) || state.is(Blocks.BIRCH_LEAVES) || state.is(Blocks.SPRUCE_LEAVES) || state.is(Blocks.CHERRY_LEAVES);
 	}
 
 	private static Iterable<BlockPos> around(final BlockPos pos) {
 		return BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1));
 	}
 
-	/** A tree whose trunk stands in the way goes whole, so that no crown is left hanging. */
+	/** A tree whose trunk stands in the way goes whole, so that no crown is left hanging; its neighbours keep theirs. */
 	private static void fell(final ServerLevel level, final BlockPos trunk) {
 		if (!wild(level.getBlockState(trunk)) || Keepsafe.placed(level, trunk)) {
 			return;
@@ -195,14 +200,28 @@ public final class Site {
 		Set<BlockPos> tree = new HashSet<>(next);
 		while (!next.isEmpty() && tree.size() < NATURE) {
 			for (BlockPos near : around(next.remove())) {
-				BlockState state = level.getBlockState(near);
-				boolean part = wild(state) || state.is(Blocks.OAK_LEAVES) || state.is(Blocks.BIRCH_LEAVES);
-				if (part && Math.abs(near.getX() - trunk.getX()) <= CROWN && Math.abs(near.getZ() - trunk.getZ()) <= CROWN && !Keepsafe.placed(level, near) && tree.add(near.immutable())) {
+				if (wild(level.getBlockState(near)) && reaches(trunk, near) && !Keepsafe.placed(level, near) && tree.add(near.immutable())) {
 					next.add(near.immutable());
 				}
 			}
 		}
 		tree.forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
+		Set<BlockPos> leaves = new HashSet<>();
+		for (BlockPos log : tree) {
+			for (BlockPos near : BlockPos.betweenClosed(log.offset(-BOUGH, -BOUGH, -BOUGH), log.offset(BOUGH, BOUGH, BOUGH))) {
+				if (crown(level.getBlockState(near)) && !Keepsafe.placed(level, near)) {
+					leaves.add(near.immutable());
+				}
+			}
+		}
+		// what hangs nearer to another trunk is that one's
+		leaves.removeIf(leaf -> BlockPos.betweenClosedStream(leaf.offset(-BOUGH, -BOUGH, -BOUGH), leaf.offset(BOUGH, BOUGH, BOUGH))
+			.anyMatch(log -> wild(level.getBlockState(log)) && tree.stream().noneMatch(own -> own.distSqr(leaf) < log.distSqr(leaf))));
+		leaves.forEach(pos -> level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
+	}
+
+	private static boolean reaches(final BlockPos trunk, final BlockPos near) {
+		return Math.abs(near.getX() - trunk.getX()) <= CROWN && Math.abs(near.getZ() - trunk.getZ()) <= CROWN;
 	}
 
 	/** Everything that came down goes into a chest by the door; a second one on top if the first is full. */

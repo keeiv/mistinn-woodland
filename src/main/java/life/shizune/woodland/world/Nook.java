@@ -18,8 +18,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
- * Where those who used to pass through live once somebody has asked them to stay. Each has its own corner of the valley,
- * and a small house after its own heart. Nobody else's things are moved for one: where somebody has built, it makes do
+ * Small houses, each in its own corner of the valley and after its owner's heart: for those who used to pass through,
+ * once somebody has asked them to stay, and for the guests who had none. Nobody else's things are moved for one: where somebody has built, it makes do
  * with the ground.
  */
 public enum Nook {
@@ -30,10 +30,18 @@ public enum Nook {
 	/** A mound with a telescope on it. */
 	TALLY(Zone.PINEWOOD, -33, 65, -58, Rotation.NONE),
 	/** A chest of drawers, rather large. */
-	DRAWER(Zone.STREAM, 63, 67, -1, Rotation.CLOCKWISE_90);
+	DRAWER(Zone.STREAM, 63, 67, -1, Rotation.CLOCKWISE_90),
+	/** The six after this belong to guests. */
+	BURR(Zone.CLEARING, -25, 65, 6, Rotation.COUNTERCLOCKWISE_90),
+	LONGREED(Zone.STREAM, 47, 66, 19, Rotation.CLOCKWISE_90),
+	KETTLE(Zone.MEADOW, -20, 66, 33, Rotation.CLOCKWISE_180),
+	FROND(Zone.MEADOW, -63, 65, 22, Rotation.COUNTERCLOCKWISE_90),
+	PATTER(Zone.ORCHARD, -9, 65, 71, Rotation.COUNTERCLOCKWISE_90),
+	HARMONY(Zone.PINEWOOD, -2, 66, -42, Rotation.NONE);
 
 	private static final int HIGH = 7;
 	private static final int HALF = 3;
+	private static final int YARD = 5;
 	/** How often it looks whether the ground has been cleared. */
 	private static final int AGAIN = 1200;
 
@@ -81,36 +89,62 @@ public enum Nook {
 		}
 	}
 
-	private BlockPos at(final int x, final int up, final int z) {
+	/** Where it sleeps, if it is a guest's. */
+	public BlockPos bed() {
+		return this.at(0, 1, this == LONGREED ? 0 : -1);
+	}
+
+	BlockPos at(final int x, final int up, final int z) {
 		return this.floor.offset(new BlockPos(x, up, z).rotate(this.turned));
 	}
 
 	private Map<BlockPos, BlockState> plan(final int stage) {
 		Blueprint b = new Blueprint();
 		if (stage > 0) {
-			b.plot(this.floor.getX() - HALF, this.floor.getZ() - HALF, this.floor.getX() + HALF, this.floor.getZ() + HALF, this.floor.getY(), HIGH);
+			if (this != LONGREED) {
+				b.plot(this.floor.getX() - HALF, this.floor.getZ() - HALF, this.floor.getX() + HALF, this.floor.getZ() + HALF, this.floor.getY(), HIGH);
+			}
+			this.yard(b);
 			switch (this) {
 				case POCKET -> this.stall(b);
 				case SKEIN -> this.hut(b);
 				case TALLY -> this.mound(b);
 				case DRAWER -> this.drawers(b);
+				case BURR -> Cabins.burr(this, b);
+				case LONGREED -> Cabins.stilts(this, b);
+				case KETTLE -> Cabins.teapot(this, b);
+				case FROND -> Cabins.flowerpot(this, b);
+				case PATTER -> Cabins.leafUmbrella(this, b);
+				case HARMONY -> Cabins.bell(this, b);
 			}
 		}
 		return b.blocks();
 	}
 
+	/** No trunk stands close round the house or before the door. The ground there is left as it is. */
+	private void yard(final Blueprint b) {
+		for (int x = -YARD; x <= YARD; x++) {
+			for (int z = -YARD; z <= YARD + 1; z++) {
+				BlockPos pos = this.at(x, 3, z);
+				if (Math.max(Math.abs(x), Math.abs(z)) > HALF && pos.getY() > ValleyShape.ground(pos.getX(), pos.getZ())) {
+					b.set(pos.getX(), pos.getY(), pos.getZ(), Blocks.AIR);
+				}
+			}
+		}
+	}
+
 	/** One block, as seen from in front of the house. */
-	private void put(final Blueprint b, final int x, final int up, final int z, final BlockState state) {
+	void put(final Blueprint b, final int x, final int up, final int z, final BlockState state) {
 		BlockPos pos = this.at(x, up, z);
 		b.set(pos.getX(), pos.getY(), pos.getZ(), state.rotate(this.turned));
 	}
 
-	private void put(final Blueprint b, final int x, final int up, final int z, final Block block) {
+	void put(final Blueprint b, final int x, final int up, final int z, final Block block) {
 		this.put(b, x, up, z, block.defaultBlockState());
 	}
 
 	/** A piece of furniture with its front to the visitor. */
-	private void thing(final Blueprint b, final int x, final int up, final int z, final String id) {
+	void thing(final Blueprint b, final int x, final int up, final int z, final String id) {
 		BlockPos pos = this.at(x, up, z);
 		b.set(pos.getX(), pos.getY(), pos.getZ(), Furniture.of(id).defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, this.turned.rotate(Direction.SOUTH)));
 	}
@@ -119,7 +153,7 @@ public enum Nook {
 		return Blocks.BARREL.defaultBlockState().setValue(BlockStateProperties.FACING, facing);
 	}
 
-	private static BlockState hanging() {
+	static BlockState hanging() {
 		return Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true);
 	}
 

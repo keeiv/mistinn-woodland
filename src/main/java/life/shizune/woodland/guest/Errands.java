@@ -46,6 +46,7 @@ public final class Errands {
 		PayloadTypeRegistry.serverboundPlay().register(Ask.TYPE, Ask.CODEC);
 		Wishes.init();
 		Footprints.init();
+		Homes.init();
 		Evenings.init();
 		Visits.init();
 		Overheard.init();

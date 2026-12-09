@@ -36,14 +36,18 @@ public final class WoodlandStoryTest implements FabricClientGameTest {
 			return;
 		}
 		try (ValleyVisit visit = new ValleyVisit(context, false)) {
-			bell(context, visit);
-			insect(context, visit);
-			fish(context, visit);
-			desk(context, visit);
-			people(context, visit);
-			valleyOpens(context, visit);
-			lastEvening(context, visit);
+			play(context, visit);
 		}
+	}
+
+	static void play(final ClientGameTestContext context, final ValleyVisit visit) {
+		bell(context, visit);
+		insect(context, visit);
+		fish(context, visit);
+		desk(context, visit);
+		people(context, visit);
+		valleyOpens(context, visit);
+		lastEvening(context, visit);
 	}
 
 	private static void use(final ClientGameTestContext context) {

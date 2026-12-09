@@ -47,6 +47,16 @@ fabricApi {
 	}
 }
 
+// A dedicated server asks for the Minecraft EULA (https://aka.ms/MinecraftEULA). WoodlandServeTest is left out unless
+// whoever runs it says with -Peula that they agree.
+if (project.hasProperty("eula")) {
+	loom.runs.configureEach {
+		if (name == "clientGameTest") {
+			vmArg "-Dwoodland.eula=true"
+		}
+	}
+}
+
 // Chosen tests (-PonlyTest=<ClassName>[,<ClassName>...]): the client game test runs only those classes.
 if (project.hasProperty("onlyTest")) {
 	loom.runs.configureEach {

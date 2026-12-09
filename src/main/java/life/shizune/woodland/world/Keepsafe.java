@@ -20,6 +20,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -49,7 +50,9 @@ public final class Keepsafe {
 	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTED.register(Keepsafe::rules);
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) ->
-			!(entity instanceof Player) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && entity.getY() > PIT);
+			entity instanceof Player ? source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && entity.getY() > PIT
+				// the bees from the wild trees are left in peace as well
+				: !(entity instanceof Animal && source.getEntity() instanceof Player hand && !hand.hasInfiniteMaterials()));
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 20 == 0) {
 				server.getPlayerList().getPlayers().forEach(Keepsafe::comfort);

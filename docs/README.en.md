@@ -115,7 +115,7 @@ Now you have come back. Your name is sewn into the lining of your coat, and in y
 | Music | Learn six short songs that make things happen when you play them on the flute, write the bell a tune, and put on the shell gramophone at home. |
 | Drawing | Paint a cloth at the easel, then hang it up or lay it on the floor. |
 | The notebook | Press `N` for what you could do next, the map, where and when to find each word, your neighbours, your letters and your footprints. |
-| Four seasons | Seven days each, or by the month where you are. Grass, leaves, the orchard's cherry trees and the snow on the ground all follow. Some things only come in some seasons, and they will be there again next year. |
+| Four seasons | Seven days each, or by the month where you are. Grass, leaves, the orchard's cherry trees and the snow on the ground all follow. Some things only come in some seasons, and they will be there again next year. A rainbow follows the rain, and every other clear winter night there are lights in the sky. |
 | Two clocks | The forest's time, or yours. |
 | Free mode | The whole valley open, everybody at home, and creative on or off whenever you like. |
 | Nothing hurts | No health, hunger or air. Fall somewhere deep and you are back at the way in. There are no monsters, and fire does not spread. |

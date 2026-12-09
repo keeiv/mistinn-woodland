@@ -45,7 +45,9 @@
     "five_11": "once names:105",
     "five_12": "friend:12",
     "settled": "settled:1",
-    "settledall": "settled:4"
+    "settledall": "settled:4",
+    "rainbow": "rainbow",
+    "curtains": "curtains"
   },
   "burr": {
     "first": "once",
@@ -89,7 +91,9 @@
     "five_10": "once mended:1",
     "five_11": "once belltune",
     "five_12": "friend:12",
-    "settled": "settled:1"
+    "settled": "settled:1",
+    "rainbow": "rainbow",
+    "curtains": "curtains"
   },
   "ringlet": {
     "first": "once",
@@ -133,7 +137,9 @@
     "five_10": "once drawn",
     "five_11": "once isles:5",
     "five_12": "friend:12",
-    "settled": "settled:1"
+    "settled": "settled:1",
+    "rainbow": "rainbow",
+    "curtains": "curtains"
   },
   "longreed": {
     "first": "once",
@@ -178,7 +184,9 @@
     "five_10": "once dived",
     "five_11": "once belltune",
     "five_12": "friend:12",
-    "settled": "settled:1"
+    "settled": "settled:1",
+    "rainbow": "rainbow",
+    "curtains": "curtains"
   },
   "frond": {
     "first": "once",
@@ -222,7 +230,9 @@
     "five_10": "once mended:3",
     "five_11": "once drawn",
     "five_12": "friend:12",
-    "settled": "settled:1"
+    "settled": "settled:1",
+    "rainbow": "rainbow",
+    "curtains": "curtains"
   },
   "kettle": {
     "first": "once",
@@ -267,7 +277,9 @@
     "five_11": "once dived",
     "five_12": "friend:12",
     "settled": "settled:1",
-    "settledall": "settled:4"
+    "settledall": "settled:4",
+    "rainbow": "rainbow",
+    "curtains": "curtains"
   },
   "nightpost": {
     "isle": "once isles:4",
@@ -311,7 +323,9 @@
     "five_10": "once ownmail",
     "five_11": "once isles:8",
     "five_12": "friend:12",
-    "settled": "settled:1"
+    "settled": "settled:1",
+    "rainbow": "rainbow",
+    "curtains": "curtains"
   },
   "patter": {
     "isle": "once isles:2",
@@ -356,7 +370,9 @@
     "five_10": "once belltune",
     "five_11": "once mended:1",
     "five_12": "friend:12",
-    "settled": "settled:1"
+    "settled": "settled:1",
+    "rainbow": "rainbow",
+    "curtains": "curtains"
   },
   "harmony": {
     "isle": "once isles:3",
@@ -395,6 +411,8 @@
     "five_10": "once mended:1",
     "five_11": "once hall:3",
     "five_12": "friend:12",
-    "settled": "settled:1"
+    "settled": "settled:1",
+    "rainbow": "rainbow",
+    "curtains": "curtains"
   }
 }

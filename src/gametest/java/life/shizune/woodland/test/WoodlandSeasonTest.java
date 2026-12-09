@@ -4,6 +4,7 @@ import java.util.Locale;
 import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Season;
+import life.shizune.woodland.time.Sky;
 import life.shizune.woodland.time.Turning;
 import life.shizune.woodland.world.Keepsafe;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -56,7 +57,33 @@ public final class WoodlandSeasonTest implements FabricClientGameTest {
 			visit.command("time set " + (36 * 24000 + 15500));
 			context.waitTicks(200);
 			visit.photo("season_summer_night");
+			this.heavens(context, visit);
 			ValleyVisit.check(visit.server(p -> p.level().getBlockState(own).is(Blocks.SNOW)), "snow somebody set down is theirs");
 		}
+	}
+
+	/** A rainbow after the rain, and the light on a winter night. */
+	private void heavens(final ClientGameTestContext context, final ValleyVisit visit) {
+		visit.command("time set " + (36 * 24000 + 2500));
+		visit.command("weather rain");
+		visit.stand(12.5, 67, 2.5, 122.0F, -14.0F);
+		context.waitTicks(200);
+		ValleyVisit.check(visit.server(p -> Sky.rainbow(p.level())) == 0.0F, "no rainbow in the rain");
+		visit.command("weather clear");
+		context.waitTicks(500);
+		ValleyVisit.check(visit.server(p -> Sky.rainbow(p.level())) == 1.0F, "a rainbow after it");
+		visit.photo("sky_rainbow");
+		visit.command("time set " + (36 * 24000 + 9500));
+		visit.stand(-26.5, 67, 12.5, -122.0F, -10.0F);
+		context.waitTicks(60);
+		visit.photo("sky_rainbow_afternoon");
+		visit.command("time set " + (50 * 24000 + 16500));
+		visit.stand(0.5, 66, 24.5, 180.0F, -24.0F);
+		context.waitTicks(160);
+		ValleyVisit.check(visit.server(p -> Sky.curtains(p.level())) == 1.0F, "light in the winter sky");
+		visit.photo("sky_curtains");
+		visit.command("time set " + (51 * 24000 + 16500));
+		context.waitTicks(20);
+		ValleyVisit.check(visit.server(p -> Sky.curtains(p.level())) == 0.0F, "and not the night after");
 	}
 }

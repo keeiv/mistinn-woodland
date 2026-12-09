@@ -116,7 +116,16 @@ public final class WoodlandCallerTest implements FabricClientGameTest {
 			context.waitTicks(10);
 			context.setScreen(() -> null);
 			ValleyVisit.check(visit.server(p -> who.settled(Valley.of(p.level())) && Valley.of(p.level()).count(who.nook().site.wanted()) == 1), who + " stays");
-			visit.on(p -> who.nook().site.rebuild(p.level(), 0, 1));
+			if (who == Caller.POCKET) {
+				context.waitTicks(5);
+				visit.on(p -> Callers.answer(p, "trade", who.id()));
+				context.setScreen(() -> null);
+				// nobody near: the others put it up by themselves
+				context.waitFor(mc -> Valley.of(mc.level).count(who.nook().site.built()) == 1, 1200);
+				visit.photo("settle_built");
+			} else {
+				visit.on(p -> who.nook().site.rebuild(p.level(), 0, 1));
+			}
 			BlockPos door = who.nook().door();
 			visit.on(p -> {
 				Vec3 out = Vec3.atBottomCenterOf(door).subtract(Vec3.atBottomCenterOf(who.nook().site.middle())).multiply(1.0, 0.0, 1.0).normalize();
@@ -128,8 +137,27 @@ public final class WoodlandCallerTest implements FabricClientGameTest {
 			context.waitFor(mc -> !mc.level.getEntitiesOfClass(CallerEntity.class, new AABB(door).inflate(6.0), c -> c.kind() == who).isEmpty(), 400);
 			context.waitTicks(60);
 			visit.photo("settle_" + who.id());
-			visit.on(p -> p.setGameMode(GameType.SURVIVAL));
+			visit.on(p -> {
+				p.setGameMode(GameType.SURVIVAL);
+				CallerEntity caller = Callers.find(who);
+				p.connection.teleport(caller.getX(), caller.getY(), caller.getZ(), 0.0F, 0.0F);
+				Callers.answer(p, "tale", who.id());
+				Callers.answer(p, "tale", who.id());
+				ValleyVisit.check(Valley.of(p).count("told/" + who.id()) == 3, who + " has one tale more at home that day");
+				Goods.Ware ware = who.wares.getFirst();
+				int had = p.getInventory().countItem(ware.item());
+				Callers.trade(p, who.id(), Goods.id(ware.item()), 1, true);
+				ValleyVisit.check(p.getInventory().countItem(ware.item()) == had + ware.many(), who + " still has its wares");
+				int chats = Valley.of(p).count("chat/" + who.id());
+				ValleyVisit.check(chats == 0, who + " starts with a word about home");
+				Callers.talk(p, caller);
+			});
+			context.waitTicks(40);
+			visit.photo("settle_home_" + who.id());
+			context.setScreen(() -> null);
 		}
+		ValleyVisit.check(visit.server(p -> p.level().getBlockState(Caller.TALLY.nook().door()).isAir() && p.level().getBlockState(Caller.TALLY.nook().door().above()).isAir()),
+			"the way into the mound is clear");
 		visit.command("time set " + (day * DAY + 4000));
 		context.waitTicks(100);
 		ValleyVisit.check(visit.server(p -> Caller.here(Valley.of(p.level())) == null), "nobody is left to pass through");

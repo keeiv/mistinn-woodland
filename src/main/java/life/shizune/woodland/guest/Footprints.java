@@ -15,6 +15,7 @@ import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.time.Season;
+import life.shizune.woodland.time.Sky;
 import life.shizune.woodland.world.Hall;
 import life.shizune.woodland.world.House;
 import life.shizune.woodland.world.IsleKind;
@@ -109,6 +110,8 @@ public final class Footprints {
 			String name = season.name().toLowerCase(Locale.ROOT);
 			all.add(new Step("season/" + name, "season.woodland." + name, (l, p) -> Almanac.season(p.level()) == season));
 		}
+		person(all, "rainbow", p -> Sky.rainbow(p.level()) > 0.5F && p.level().canSeeSky(p.blockPosition()));
+		person(all, "curtains", p -> Sky.curtains(p.level()) > 0.5F && p.level().canSeeSky(p.blockPosition()));
 		counted(all, "songs", "songs", 1);
 		person(all, "piece9", p -> Piece.next(Valley.of(p)) == null);
 		person(all, "song6", p -> Song.next(Valley.of(p)) == null);

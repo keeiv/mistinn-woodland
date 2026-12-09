@@ -773,6 +773,7 @@
   "life.shizune.woodland.block.MailboxBlock",
   "life.shizune.woodland.block.VerdigrisBellBlock",
   "life.shizune.woodland.block.WorkbenchBlock",
+  "life.shizune.woodland.client.Asides",
   "life.shizune.woodland.client.Colours",
   "life.shizune.woodland.client.Drift",
   "life.shizune.woodland.client.FirstSteps",

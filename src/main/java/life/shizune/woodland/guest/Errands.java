@@ -102,7 +102,11 @@ public final class Errands {
 				}
 			}
 			default -> {
-				// an answer this version does not know
+				// an answer to a neighbour's question; anything else is one this version does not know
+				GuestEntity guest = ask.what().startsWith("q.") ? near(player, ask.about()) : null;
+				if (guest != null) {
+					Questions.answer(player, guest, ask.what());
+				}
 			}
 		}
 	}
@@ -154,6 +158,18 @@ public final class Errands {
 		int today = Almanac.day(player.level()) + 1;
 		String key = "talked/" + kind.id();
 		int talks = person.count(key) / 4 == today ? person.count(key) % 4 : 0;
+		if (talks == 0) {
+			// a few days after a question, what came of the answer; or, now and then, a question
+			String recalled = Questions.recall(player, kind);
+			if (recalled != null || Questions.ask(player, guest, false)) {
+				befriend(player, kind, 1);
+				Valley.change(player, l -> l.with(key, today * 4 + 1));
+				if (recalled != null) {
+					say(player, guest, List.of(Component.translatable(recalled, player.getDisplayName())));
+				}
+				return;
+			}
+		}
 		String line = talks < 2 ? Talk.pick(player, kind) : null;
 		if (line == null) {
 			guest.hum(0.8F);

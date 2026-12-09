@@ -1,6 +1,8 @@
 package life.shizune.woodland.test;
 
+import life.shizune.woodland.client.Asides;
 import life.shizune.woodland.client.Greetings;
+import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.ValleyFolk;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -38,6 +40,14 @@ public class WoodlandAsideTest implements FabricClientGameTest {
 				}
 				return true;
 			}), "everybody has four things to say to a neighbour, each naming them once, and three ways to answer");
+			ValleyVisit.check(context.computeOnClient(mc -> {
+				for (Caller caller : Caller.values()) {
+					if (Asides.many("aside.woodland." + caller.id()) < 3 || Asides.many("reply.woodland." + caller.id()) < 3) {
+						return false;
+					}
+				}
+				return Asides.many("aside.woodland.whorl") == 4;
+			}), "and those passing through join in, with three or four things of their own");
 			visit.command("time set 6000");
 			BlockPos burr = GuestKind.BURR.place;
 			// Kettle comes over to Burr's stall

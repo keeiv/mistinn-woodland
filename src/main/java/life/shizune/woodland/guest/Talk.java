@@ -38,6 +38,10 @@ public final class Talk {
 
 	/** One line: its place in the language files, and when it fits. */
 	public record Line(String id, List<String> when) {
+		/** Everyday chat: said on any day, at most once somebody else it speaks of is about. */
+		public boolean everyday() {
+			return this.when.stream().allMatch(c -> c.startsWith("with:"));
+		}
 	}
 
 	private static final Map<GuestKind, List<Line>> LINES = read();
@@ -71,9 +75,29 @@ public final class Talk {
 	public static @Nullable String pick(final ServerPlayer player, final GuestKind kind) {
 		Ledger person = Valley.of(player);
 		int today = Almanac.day(player.level());
+		// the first word of the day is about the day: the hour, the weather, the season, what has happened; after that
+		// it is everyday chat, unless something has happened that wants saying once
+		boolean again = person.count("talked/" + kind.id()) == today + 1;
+		Line best = again ? best(player, kind, person, today, true) : null;
+		if (best == null) {
+			best = best(player, kind, person, today, false);
+		}
+		if (best == null) {
+			return null;
+		}
+		String key = kind.id() + "." + best.id;
+		Valley.change(player, l -> l.with("heard/" + key, Math.max(1, today + 1)).with("talked/" + kind.id(), today + 1));
+		return "talk.woodland." + key;
+	}
+
+	/** The line that fits best now among those rested: the most particular, and of those the longest unheard. */
+	private static @Nullable Line best(final ServerPlayer player, final GuestKind kind, final Ledger person, final int today, final boolean everyday) {
 		Line best = null;
 		int bestHeard = 0;
 		for (Line line : LINES.get(kind)) {
+			if (everyday && !line.everyday() && !line.when.contains("once")) {
+				continue;
+			}
 			// stored a day late, so that zero means never
 			int heard = person.count("heard/" + kind.id() + "." + line.id);
 			boolean rested = heard == 0 || !line.when.contains("once") && today + 1 - heard >= REST_DAYS;
@@ -83,12 +107,7 @@ public final class Talk {
 				bestHeard = heard;
 			}
 		}
-		if (best == null) {
-			return null;
-		}
-		String key = kind.id() + "." + best.id;
-		Valley.change(player, l -> l.with("heard/" + key, Math.max(1, today + 1)));
-		return "talk.woodland." + key;
+		return best;
 	}
 
 	/** Whether one condition holds. */

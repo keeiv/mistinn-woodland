@@ -62,7 +62,7 @@ public final class Voices {
 	}
 
 	/** Sounds one letter, a little higher or lower by which letter it is, so a line has a tune of its own. */
-	static void say(final Voice voice, final char c) {
+	public static void say(final Voice voice, final char c) {
 		float wobble = 0.9F + (c * 7 % 11) * 0.02F;
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(voice.sound().value(), voice.pitch() * wobble, voice.volume()));
 	}

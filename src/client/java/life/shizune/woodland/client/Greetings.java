@@ -50,7 +50,8 @@ public final class Greetings {
 		if (left > 0) {
 			left--;
 			int said = shown - left;
-			if (said % 4 == 1 && said / 4 < NOTES && words != null) {
+			// words said with no voice (an empty one) sound no notes
+			if (!voice.isEmpty() && said % 4 == 1 && said / 4 < NOTES && words != null) {
 				Voices.say(Voices.of(voice), words.getString().charAt(Math.min(said, words.getString().length() - 1)));
 			}
 			if (left == 0) {

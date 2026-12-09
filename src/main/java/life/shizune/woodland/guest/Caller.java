@@ -8,6 +8,8 @@ import life.shizune.woodland.nature.Species;
 import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
+import life.shizune.woodland.world.Nook;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -65,6 +67,21 @@ public enum Caller {
 			case TALLY -> item == WoodlandItems.STAR_SHARD;
 		};
 		return after ? Goods.price(item) * 3 / 2 : 0;
+	}
+
+	/** Where it lives once it stays. */
+	public Nook nook() {
+		return Nook.valueOf(this.name());
+	}
+
+	/** Whether somebody has asked it to stay. */
+	public boolean settled(final Ledger valley) {
+		return valley.has("settled/" + this.id());
+	}
+
+	/** Where it is at an hour, once it stays: at home, or by the fire for tea. */
+	public BlockPos place(final double hour) {
+		return Rounds.teaHour(hour) ? Callers.seat(this.ordinal()) : this.nook().door();
 	}
 
 	public static @Nullable Caller byId(final String id) {

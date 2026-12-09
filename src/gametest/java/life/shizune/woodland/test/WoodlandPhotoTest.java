@@ -12,6 +12,7 @@ import life.shizune.woodland.client.title.ModeSelectScreen;
 import life.shizune.woodland.client.title.NullMeridianIntroScreen;
 import life.shizune.woodland.client.title.TeahouseIntroScreen;
 import life.shizune.woodland.client.title.WoodlandTitleScreen;
+import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.Errands;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.Rounds;
@@ -28,6 +29,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.Vec3;
 
 /** Pictures to look at: every screen in the three languages, every place, everybody at home, the hours and the weather. */
 @SuppressWarnings("UnstableApiUsage")
@@ -134,9 +136,22 @@ public final class WoodlandPhotoTest implements FabricClientGameTest {
 			things.put(new BlockPos(20, 67, -14), "valley_globe");
 			things.forEach((at, id) -> p.level().setBlockAndUpdate(at, Furniture.of(id).defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH)));
 		});
+		visit.command("fill 13 67 -17 22 68 -9 air replace chest");
 		visit.stand(17.5, 67.4, -10.6, 180.0F, 14.0F);
 		context.waitTicks(40);
 		visit.photo("look_room");
+		for (Caller who : Caller.values()) {
+			visit.on(p -> {
+				Valley.change(p.level().getServer(), l -> l.with("settled/" + who.id()));
+				who.nook().site.rebuild(p.level(), 0, 1);
+				Vec3 door = Vec3.atBottomCenterOf(who.nook().door());
+				Vec3 eye = WoodlandCallerTest.clear(p, door.add(0.0, 1.5, 0.0), door.subtract(Vec3.atBottomCenterOf(who.nook().site.middle())).multiply(1.0, 0.0, 1.0).normalize());
+				Vec3 look = door.subtract(eye);
+				p.connection.teleport(eye.x, eye.y, eye.z, (float) Math.toDegrees(Math.atan2(-look.x, look.z)), 8.0F);
+			});
+			context.waitTicks(140);
+			visit.photo("look_nook_" + who.id());
+		}
 		visit.on(p -> House.SITE.rebuild(p.level(), plain, House.with(House.with(House.with(House.with(House.MOST, 0, 1), 1, 4), 2, 4), 4, 3)));
 		visit.stand(11.5, 71.5, 4.5, 203.0F, 12.0F);
 		context.waitTicks(60);

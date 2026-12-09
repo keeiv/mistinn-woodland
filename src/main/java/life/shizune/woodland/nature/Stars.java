@@ -70,7 +70,7 @@ public final class Stars {
 			FALLING.removeIf(Falling::fall);
 			if (server.getTickCount() % 20 == 0 && clear(server.overworld())) {
 				// the one who counts them seems to bring them down
-				int every = Caller.here(Valley.of(server)) == Caller.TALLY ? EVERY / 2 : EVERY;
+				int every = Caller.here(Valley.of(server)) == Caller.TALLY || Caller.TALLY.settled(Valley.of(server)) ? EVERY / 2 : EVERY;
 				boolean tower = Work.LOOKOUT.built(Valley.of(server));
 				for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 					boolean high = Isles.here(player.level()) ? Isle.at(player.getX()).kind() == IsleKind.STAR : tower && player.blockPosition().closerThan(Works.TOP, 12.0);

@@ -112,6 +112,7 @@ public final class Talk {
 			case "work" -> valley.has("work/" + value);
 			case "friend" -> Valley.of(player).count("friend/" + kind.id()) >= Integer.parseInt(value);
 			case "caller" -> Caller.here(valley) != null;
+			case "settled" -> valley.many("settled/") >= Integer.parseInt(value);
 			case "hat" -> WoodlandItems.HATS.containsValue(player.getItemBySlot(EquipmentSlot.HEAD).getItem());
 			case "house" -> House.stage(valley.count(House.SITE.built())) >= Integer.parseInt(value);
 			case "shop" -> Store.stage(valley) >= Integer.parseInt(value);

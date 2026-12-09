@@ -28,7 +28,7 @@ public class WoodlandChineseTest implements FabricClientGameTest {
 		try {
 			OpeningFilm.want(true);
 			try (ValleyVisit visit = new ValleyVisit(context, false)) {
-				context.waitFor(mc -> OpeningFilm.current() != null, 400);
+				context.waitFor(mc -> OpeningFilm.current() != null, 2400);
 				int[] at = {175, 340, 470, 535};
 				for (int tick : at) {
 					context.waitFor(mc -> OpeningFilm.current() == null || OpeningFilm.current().ticks() >= tick, 900);

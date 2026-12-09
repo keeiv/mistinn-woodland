@@ -1,5 +1,6 @@
 package life.shizune.woodland.client;
 
+import life.shizune.woodland.client.film.OpeningFilm;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.world.FogEdge;
@@ -81,6 +82,13 @@ public final class Mist {
 		}
 		// a night here is deep blue, never black
 		fog.color.set(Math.max(fog.color.x, NIGHT.x()), Math.max(fog.color.y, NIGHT.y()), Math.max(fog.color.z, NIGHT.z()), fog.color.w);
+		OpeningFilm film = OpeningFilm.current();
+		if (film != null) {
+			// the opening comes down through the fog, and it opens out before the picture
+			close(fog, film.fog(mc.getDeltaTracker().getGameTimeDeltaPartialTick(false)));
+			fog.environmentalStart = Math.min(fog.environmentalStart, 4.0F);
+			return;
+		}
 		if (Isles.here(mc.level)) {
 			double left = -Isle.at(camera.position().x).outside(camera.position().x, camera.position().z);
 			close(fog, (float) Mth.lerp(Mth.clamp(left / Isle.REACH, 0.0, 1.0), NEAR, SEA));

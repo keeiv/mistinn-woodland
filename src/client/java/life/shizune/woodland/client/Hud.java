@@ -32,7 +32,7 @@ import org.jspecify.annotations.Nullable;
  * What is written over the world: the hour, the season and the pouch in a corner, and now and then a tale told line by
  * line, a word that has come back, or the name of a part of the valley the fog has left. No hearts and no hunger.
  */
-final class Hud {
+public final class Hud {
 	private static final Identifier CHESTNUT = Woodland.id("textures/item/chestnut.png");
 	/** How long a word or a place stays up, in seconds. */
 	private static final float STAY = 4.5F;
@@ -70,7 +70,7 @@ final class Hud {
 		return now != null || !TO_TELL.isEmpty();
 	}
 
-	static void tell(final Show show) {
+	public static void tell(final Show show) {
 		// what is still waiting from an earlier tale is told faster, so that the words keep up with the hands
 		List<Told> waiting = new ArrayList<>(TO_TELL);
 		TO_TELL.clear();

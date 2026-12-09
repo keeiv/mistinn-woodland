@@ -2,6 +2,7 @@ package life.shizune.woodland.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.client.film.OpeningFilm;
 import life.shizune.woodland.client.notebook.NotebookScreen;
 import life.shizune.woodland.client.render.BackLayer;
 import life.shizune.woodland.client.render.BoatRenderer;
@@ -88,6 +89,7 @@ public final class WoodlandClient implements ClientModInitializer {
 			Hud.clear();
 			Mist.clear();
 			mc.execute(Poses::clear);
+			mc.execute(OpeningFilm::forget);
 			mc.execute(Drawings::clear);
 			Turning.look(null);
 		});
@@ -96,6 +98,7 @@ public final class WoodlandClient implements ClientModInitializer {
 				return;
 			}
 			Valley.see(Valley.of(mc.level));
+			OpeningFilm.tick(mc);
 			season(mc);
 			Umbrellas.tick(mc.player);
 			Poses.tick(mc);
@@ -140,7 +143,11 @@ public final class WoodlandClient implements ClientModInitializer {
 			case Show.BREW -> mc.gui.setScreen(new BrewScreen());
 			case Show.SPARK -> Sparks.open(mc, show.options());
 			case Show.MISTLING -> mc.gui.setScreen(new MistlingScreen());
-			case Show.TALE -> Hud.tell(show);
+			case Show.TALE -> {
+				if (!OpeningFilm.takes(show)) {
+					Hud.tell(show);
+				}
+			}
 			default -> Woodland.LOGGER.warn("The server asked to show {}, which this version does not know", show.what());
 		}
 	}

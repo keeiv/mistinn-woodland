@@ -43,7 +43,9 @@ public final class FarLight {
 			return false;
 		}
 		double hour = Almanac.hour(mc.level);
-		return Valley.of(mc.player).count(WORD) > 0 && (hour >= 20.0 || hour < 5.0) && tonight(Almanac.day(mc.level) - (hour < 5.0 ? 1 : 0));
+		return Valley.of(mc.player).count(WORD) > 0 && (hour >= 20.0 || hour < 5.0)
+			// the forest's day turns at six in the morning, so the small hours still belong to the night before
+			&& tonight(Almanac.day(mc.level));
 	}
 
 	/** Most nights, not all: on the others it is dark, as it used to be. */

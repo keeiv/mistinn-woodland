@@ -308,6 +308,9 @@ public final class Errands {
 			if (atStall(player) && Goods.id(ware.item()).equals(id) && Valley.of(player).count(Valley.CHESTNUTS) >= price) {
 				Valley.pay(player, -price);
 				Store.traded(player.level().getServer(), price);
+				if (price < ware.price()) {
+					Valley.change(player, l -> l.with("bargains", l.count("bargains") + 1));
+				}
 				Story.give(player, new ItemStack(ware.item(), ware.many()));
 				chink(player);
 				return;

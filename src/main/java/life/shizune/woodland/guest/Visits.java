@@ -58,11 +58,11 @@ final class Visits {
 		});
 	}
 
-	/** Who is at the door just now, if anybody: not every day, and never the moth, who sleeps then. */
+	/** Who is at the door just now, if anybody: not every day, never the moth, who sleeps then, nor on a contest day, when everybody is out. */
 	static @Nullable GuestKind today(final Level level) {
 		Ledger valley = Valley.of(level);
 		double hour = Almanac.hour(level);
-		if (hour < FROM || hour >= TO || House.stage(valley.count(House.SITE.built())) < 1) {
+		if (hour < FROM || hour >= TO || House.stage(valley.count(House.SITE.built())) < 1 || Contest.today(level) != null) {
 			return null;
 		}
 		int day = Almanac.day(level);

@@ -7,9 +7,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.function.Supplier;
 import life.shizune.woodland.client.notebook.NotebookScreen;
+import life.shizune.woodland.client.title.HydrogenIntroScreen;
 import life.shizune.woodland.client.title.IntroScreen;
 import life.shizune.woodland.client.title.ModeSelectScreen;
-import life.shizune.woodland.client.title.NullMeridianIntroScreen;
 import life.shizune.woodland.client.title.TeahouseIntroScreen;
 import life.shizune.woodland.client.title.WoodlandTitleScreen;
 import life.shizune.woodland.guest.Caller;
@@ -56,7 +56,8 @@ public final class WoodlandPhotoTest implements FabricClientGameTest {
 		}
 		context.runOnClient(mc -> IntroScreen.freeze(3.2F));
 		this.still(context, () -> new TeahouseIntroScreen(() -> { }), "intro_teahouse", 5);
-		this.still(context, () -> new NullMeridianIntroScreen(() -> { }), "intro_meridian", 5);
+		context.runOnClient(mc -> IntroScreen.freeze(3.5F));
+		this.still(context, () -> new HydrogenIntroScreen(() -> { }), "intro_hydrogen", 5);
 		context.runOnClient(mc -> IntroScreen.freeze(null));
 		try (ValleyVisit visit = new ValleyVisit(context, true)) {
 			visit.command("gamemode spectator @a");

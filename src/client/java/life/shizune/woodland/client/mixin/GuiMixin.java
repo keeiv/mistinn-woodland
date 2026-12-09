@@ -2,8 +2,8 @@ package life.shizune.woodland.client.mixin;
 
 import java.util.List;
 import java.util.function.Function;
+import life.shizune.woodland.client.title.HydrogenIntroScreen;
 import life.shizune.woodland.client.title.IntroScreen;
-import life.shizune.woodland.client.title.NullMeridianIntroScreen;
 import life.shizune.woodland.client.title.TeahouseIntroScreen;
 import life.shizune.woodland.client.title.WoodlandPauseScreen;
 import life.shizune.woodland.client.title.WoodlandTitleScreen;
@@ -22,7 +22,7 @@ public abstract class GuiMixin {
 	private void woodland$opening(final List<Function<Runnable, Screen>> screens, final CallbackInfoReturnable<Boolean> cir) {
 		if (IntroScreen.due()) {
 			screens.add(TeahouseIntroScreen::new);
-			screens.add(NullMeridianIntroScreen::new);
+			screens.add(HydrogenIntroScreen::new);
 		}
 	}
 

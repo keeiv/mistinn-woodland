@@ -37,5 +37,5 @@ The pixel art for items, blocks, guests and the title screen is drawn stroke by 
 | `gui/notebook/tabs.png` | 筆記本的書籤 / its tabs |
 | `gui/notebook/veil.png` | 地圖上還沒散的霧 / the fog still lying on the map |
 
-開場的森之宿茶室與 NULL MERIDIAN 標誌屬於各自的工作室。<br>
-The MoriTeahouse and NULL MERIDIAN marks in the opening belong to their studios.
+開場的森之宿茶室與 Hydrogen 標誌屬於各自的工作室。<br>
+The MoriTeahouse and Hydrogen marks in the opening belong to their studios.

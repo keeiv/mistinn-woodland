@@ -2425,6 +2425,7 @@
   "goal.woodland.chord": "八つの音がそろった。夜茶の時刻に、鐘を鳴らす",
   "goal.woodland.work": "トシワが%sを作りたがっている。材料を持っていこう",
   "goal.woodland.tea": "日が暮れたら火のそばへ。鐘を鳴らすと、だれかが話をしてくれる",
+  "goal.woodland.raft": "池のそばのいかだで、霧の向こうの島へ行ける。干し葦を%s本持って、いかだの小さな鐘で%s",
   "goal.woodland.live": "急ぐことはなにもない。ゆっくりどうぞ",
   "option.woodland.shop": "店をみる",
   "option.woodland.work": "いっしょに作る",

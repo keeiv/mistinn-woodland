@@ -3,6 +3,7 @@ package life.shizune.woodland.test;
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import life.shizune.woodland.client.notebook.Goals;
 import life.shizune.woodland.guest.Errands;
 import life.shizune.woodland.guest.GuestEntity;
 import life.shizune.woodland.guest.GuestKind;
@@ -19,6 +20,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CrossCollisionBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -82,11 +84,18 @@ public final class WoodlandOldTest implements FabricClientGameTest {
 			visit.stand(0.5, 110.0, 20.0, 180.0F, 70.0F);
 			visit.photo("old_above");
 			visit.on(p -> Isles.SITE.rebuild(p.level(), 0, 1));
+			context.waitTicks(25);
+			ValleyVisit.check(context.computeOnClient(mc -> raftHint()), "the notebook says how to take the raft out");
 			visit.stand(17.5, 64.0, 11.5, 180.0F, 0.0F);
 			context.runOnClient(mc -> ClientPlayNetworking.send(new Ask("sail", "new", 1)));
 			context.waitTicks(120);
 			ValleyVisit.check(visit.server(p -> Isles.here(p.level()) && Valley.of(p.level()).has(Valley.HOME)), "the raft goes out from there as well");
 			visit.photo("old_isle");
+			ValleyVisit.check(!context.computeOnClient(mc -> raftHint()), "and stops saying so once an isle has been found");
 		}
+	}
+
+	private static boolean raftHint() {
+		return Goals.now().stream().anyMatch(goal -> goal.getContents() instanceof TranslatableContents words && words.getKey().equals("goal.woodland.raft"));
 	}
 }

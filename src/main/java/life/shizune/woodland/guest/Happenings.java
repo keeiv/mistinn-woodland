@@ -94,11 +94,13 @@ public final class Happenings {
 
 	/** Which part of the valley is busy today; null when none is. */
 	public static @Nullable Zone lively(final Level level) {
-		if (today(level) != Kind.LIVELY) {
-			return null;
-		}
+		return today(level) == Kind.LIVELY ? busy(level, Almanac.day(level)) : null;
+	}
+
+	/** Which part of the valley would be busy on a given day, were it a busy day. */
+	public static Zone busy(final Level level, final int day) {
 		int open = Math.min(Valley.parts(Valley.of(level)), Zone.values().length);
-		return Zone.values()[new Random(Almanac.day(level) * 3571L).nextInt(open)];
+		return Zone.values()[new Random(day * 3571L).nextInt(open)];
 	}
 
 	/** How many times the usual number of things lie about to be picked up today. */

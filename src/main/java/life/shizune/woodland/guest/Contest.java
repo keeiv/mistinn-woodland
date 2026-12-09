@@ -8,6 +8,7 @@ import java.util.Objects;
 import java.util.Random;
 import life.shizune.woodland.nature.Species;
 import life.shizune.woodland.registry.Furniture;
+import life.shizune.woodland.registry.WoodlandSounds;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
@@ -18,6 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -209,6 +211,10 @@ public final class Contest {
 		}
 		Valley.pay(player, thanks);
 		Errands.befriend(player, kind.host, 2);
+		// read out on the evening itself, Patter strikes the drum once, as it said it would
+		if (Almanac.day(player.level()) + 1 == at && GuestKind.PATTER.here(Valley.of(player.level()))) {
+			player.level().playSound(null, player.getX(), player.getY(), player.getZ(), WoodlandSounds.RAIN_DRUM, SoundSource.NEUTRAL, 0.8F, 0.7F);
+		}
 	}
 
 	/**

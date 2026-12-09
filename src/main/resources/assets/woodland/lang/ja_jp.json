@@ -2517,6 +2517,7 @@
   "goal.woodland.sky": "空を見上げる",
   "goal.woodland.cake": "%sの日だ。ケーキを持っていく",
   "goal.woodland.caller": "火のそばに%sが来ている。あいさつに行く",
+  "notice.woodland.farbell": "海のむこうから鐘の音。南西の空の低いところを見て。灯台がともってる。",
   "talk.woodland.whorl.bring": "「本に出てくるものの、重さを忘れてしまってね。%s こ、%sを持ってきてくれるかい。手にのせて、考えたい。」",
   "talk.woodland.whorl.show": "「一生読みあげてきたのに、ちゃんと見たことのないものがある。%s。ひと目でいい。見たら、持ってお帰り。」",
   "talk.woodland.whorl.shown": "「ああ。」長いあいだ見てから、本の点をひとつ消して、ほんの少し横に打ちなおした。「これで、合った。」",

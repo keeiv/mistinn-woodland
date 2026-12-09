@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.client.Greetings;
 import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.ValleyFolk;
@@ -23,7 +24,9 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityAttachment;
 
 /** Draws everybody who lives in the valley or passes through it, each with its own shape and paint. */
 public final class GuestRenderer extends MobRenderer<ValleyFolk, GuestState, GuestModel> {
@@ -76,6 +79,12 @@ public final class GuestRenderer extends MobRenderer<ValleyFolk, GuestState, Gue
 		state.id = guest.id();
 		state.maker = guest.getId();
 		state.dozing = guest.dozing();
+		// a greeting is drawn where a name would be, over the head
+		Component greeting = Greetings.over(guest.getId());
+		if (greeting != null) {
+			state.nameTag = greeting;
+			state.nameTagAttachment = guest.getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, guest.getYRot(partialTicks));
+		}
 	}
 
 	@Override

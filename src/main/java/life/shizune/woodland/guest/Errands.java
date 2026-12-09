@@ -294,7 +294,8 @@ public final class Errands {
 		for (Goods.Ware ware : wares) {
 			Valley.change(player, l -> l.with("seen/" + Goods.id(ware.item())));
 		}
-		Show.to(player, Show.SHOP, "burr", List.of(), wares.stream().map(w -> Goods.id(w.item()) + " " + w.many() + " " + w.price()).toArray(String[]::new));
+		Show.to(player, Show.SHOP, "burr", List.of(), wares.stream().map(w -> Goods.id(w.item()) + " " + w.many() + " " + Happenings.price(player.level(), w.price()))
+			.toArray(String[]::new));
 	}
 
 	private static boolean atStall(final ServerPlayer player) {
@@ -303,9 +304,10 @@ public final class Errands {
 
 	private static void buy(final ServerPlayer player, final String id) {
 		for (Goods.Ware ware : Goods.today(Valley.of(player), Almanac.day(player.level()), Store.stage(Valley.of(player.level())))) {
-			if (atStall(player) && Goods.id(ware.item()).equals(id) && Valley.of(player).count(Valley.CHESTNUTS) >= ware.price()) {
-				Valley.pay(player, -ware.price());
-				Store.traded(player.level().getServer(), ware.price());
+			int price = Happenings.price(player.level(), ware.price());
+			if (atStall(player) && Goods.id(ware.item()).equals(id) && Valley.of(player).count(Valley.CHESTNUTS) >= price) {
+				Valley.pay(player, -price);
+				Store.traded(player.level().getServer(), price);
 				Story.give(player, new ItemStack(ware.item(), ware.many()));
 				chink(player);
 				return;

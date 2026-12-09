@@ -128,6 +128,7 @@ public final class Talk {
 			case "shook" -> Valley.of(player).count("shook") > 0;
 			case "lantern" -> Valley.of(player).count("lanterns") > 0;
 			case "contest" -> Contest.running(player.level(), value);
+			case "happen" -> Happenings.is(player.level(), value);
 			case "cup" -> Valley.of(player).count("cups/" + value) > 0;
 			case "journal" -> valley.count("journal/n") > 0;
 			case "bells" -> valley.count("journal/bells") >= Integer.parseInt(value);

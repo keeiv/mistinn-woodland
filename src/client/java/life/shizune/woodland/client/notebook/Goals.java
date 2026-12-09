@@ -5,6 +5,7 @@ import java.util.List;
 import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.Contest;
 import life.shizune.woodland.guest.GuestKind;
+import life.shizune.woodland.guest.Happenings;
 import life.shizune.woodland.guest.Journal;
 import life.shizune.woodland.guest.NameDays;
 import life.shizune.woodland.guest.Story;
@@ -12,6 +13,7 @@ import life.shizune.woodland.guest.Work;
 import life.shizune.woodland.nature.Lanterns;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.time.Sky;
 import life.shizune.woodland.world.Zone;
 import net.minecraft.client.Minecraft;
@@ -77,6 +79,11 @@ final class Goals {
 		}
 		if (valley.count("lantern") == Lanterns.CAUGHT) {
 			goals.add(Component.translatable("goal.woodland.lantern", Component.translatable("place.woodland." + Zone.at(valley.count(Lanterns.X), valley.count(Lanterns.Z)).getSerializedName())));
+		}
+		Happenings.Kind happening = Happenings.today(level);
+		if (happening != null && !(happening == Happenings.Kind.TASTING && person.count("happen/tasted") == Almanac.day(level) + 1)) {
+			Zone busy = Happenings.lively(level);
+			goals.add(Component.translatable("goal.woodland.happen." + happening.id(), busy == null ? "" : Component.translatable("place.woodland." + busy.getSerializedName())));
 		}
 		Contest.Kind contest = Contest.open(level);
 		if (contest != null) {

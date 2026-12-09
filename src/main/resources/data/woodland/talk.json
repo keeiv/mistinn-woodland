@@ -53,7 +53,14 @@
     "contest": "contest",
     "journal": "journal",
     "journal5": "bells:5",
-    "happen_windy": "happen:windy"
+    "happen_windy": "happen:windy",
+    "chat_1": "",
+    "chat_2": "",
+    "chat_3": "",
+    "chat_4": "",
+    "chat_5": "",
+    "chat_6": "",
+    "chat_7": ""
   },
   "burr": {
     "first": "once",
@@ -106,7 +113,14 @@
     "paint_1": "painted",
     "shook_1": "shook",
     "contest": "contest",
-    "happen_sale": "happen:sale"
+    "happen_sale": "happen:sale",
+    "chat_1": "",
+    "chat_2": "",
+    "chat_3": "",
+    "chat_4": "",
+    "chat_5": "",
+    "chat_6": "",
+    "chat_7": ""
   },
   "ringlet": {
     "first": "once",
@@ -156,7 +170,14 @@
     "cabins_1": "cabins:1",
     "cabins_2": "cabins:6",
     "paint_1": "painted",
-    "contest": "contest"
+    "contest": "contest",
+    "chat_1": "",
+    "chat_2": "",
+    "chat_3": "",
+    "chat_4": "",
+    "chat_5": "",
+    "chat_6": "",
+    "chat_7": ""
   },
   "longreed": {
     "first": "once",
@@ -209,7 +230,14 @@
     "cabin_3": "cabin",
     "contest_fish": "contest:fish",
     "cup_fish": "cup:fish",
-    "happen_lively": "happen:lively"
+    "happen_lively": "happen:lively",
+    "chat_1": "",
+    "chat_2": "",
+    "chat_3": "",
+    "chat_4": "",
+    "chat_5": "",
+    "chat_6": "",
+    "chat_7": ""
   },
   "frond": {
     "first": "once",
@@ -262,7 +290,14 @@
     "paint_1": "painted",
     "contest_insect": "contest:insect",
     "cup_insect": "cup:insect",
-    "happen_lively": "happen:lively"
+    "happen_lively": "happen:lively",
+    "chat_1": "",
+    "chat_2": "",
+    "chat_3": "",
+    "chat_4": "",
+    "chat_5": "",
+    "chat_6": "",
+    "chat_7": ""
   },
   "kettle": {
     "first": "once",
@@ -315,7 +350,14 @@
     "cabin_3": "cabin",
     "lantern_1": "lantern",
     "contest": "contest",
-    "happen_tasting": "happen:tasting"
+    "happen_tasting": "happen:tasting",
+    "chat_1": "",
+    "chat_2": "",
+    "chat_3": "",
+    "chat_4": "",
+    "chat_5": "",
+    "chat_6": "",
+    "chat_7": ""
   },
   "nightpost": {
     "isle": "once isles:4",
@@ -365,7 +407,14 @@
     "cabins": "cabins:1",
     "lantern_1": "lantern",
     "contest": "contest",
-    "happen_windy": "happen:windy"
+    "happen_windy": "happen:windy",
+    "chat_1": "",
+    "chat_2": "",
+    "chat_3": "",
+    "chat_4": "",
+    "chat_5": "",
+    "chat_6": "",
+    "chat_7": ""
   },
   "patter": {
     "isle": "once isles:2",
@@ -417,7 +466,14 @@
     "cabin_2": "cabin",
     "cabin_3": "cabin",
     "lantern_1": "lantern",
-    "contest": "contest"
+    "contest": "contest",
+    "chat_1": "",
+    "chat_2": "",
+    "chat_3": "",
+    "chat_4": "",
+    "chat_5": "",
+    "chat_6": "",
+    "chat_7": ""
   },
   "harmony": {
     "isle": "once isles:3",
@@ -461,6 +517,13 @@
     "curtains": "curtains",
     "cabin_1": "cabin",
     "cabin_2": "cabin",
-    "cabin_3": "cabin"
+    "cabin_3": "cabin",
+    "chat_1": "",
+    "chat_2": "",
+    "chat_3": "",
+    "chat_4": "",
+    "chat_5": "",
+    "chat_6": "",
+    "chat_7": ""
   }
 }

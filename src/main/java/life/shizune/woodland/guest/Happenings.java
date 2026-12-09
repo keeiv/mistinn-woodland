@@ -55,31 +55,33 @@ public final class Happenings {
 		return Almanac.hour(level) >= FROM ? on(level, Almanac.day(level)) : null;
 	}
 
-	/** What falls on a given day, from six in the morning. */
+	/**
+	 * What falls on a given day, from six in the morning. The draw and the rule against the same thing twice running
+	 * follow from the days alone; only whether it can happen looks at the valley, and since neighbours never leave and
+	 * parts never close, what is foretold the day before still comes.
+	 */
 	public static @Nullable Kind on(final Level level, final int day) {
-		Kind kind = drawn(level, day);
-		return kind != null && kind == drawn(level, day - 1) ? null : kind;
-	}
-
-	/** The day's draw before it is compared with the day before. */
-	private static @Nullable Kind drawn(final Level level, final int day) {
+		Kind kind = drawn(day);
+		if (kind == null || kind == drawn(day - 1)) {
+			return null;
+		}
 		Ledger valley = Valley.of(level);
-		if (!valley.has(Valley.RUNG) || Math.floorMod(day, Almanac.DAYS_IN_SEASON) + 1 == Contest.DAY) {
-			return null;
-		}
-		Random random = new Random(day * 6271L + 17L);
-		if (random.nextInt(2) == 0) {
-			return null;
-		}
-		// drawn from all of them, so that who has come back since does not change what was foretold
-		Kind kind = Kind.values()[random.nextInt(Kind.values().length)];
-		boolean can = switch (kind) {
+		boolean can = valley.has(Valley.RUNG) && switch (kind) {
 			case SALE -> GuestKind.BURR.here(valley);
-			case LIVELY -> Valley.parts(valley) > 1;
+			case LIVELY -> busy(day).ordinal() < Valley.parts(valley);
 			case TASTING -> GuestKind.KETTLE.here(valley);
 			case WINDY -> true;
 		};
 		return can ? kind : null;
+	}
+
+	/** The day's draw, before whether it can happen. */
+	private static @Nullable Kind drawn(final int day) {
+		if (Math.floorMod(day, Almanac.DAYS_IN_SEASON) + 1 == Contest.DAY) {
+			return null;
+		}
+		Random random = new Random(day * 6271L + 17L);
+		return random.nextInt(2) == 0 ? null : Kind.values()[random.nextInt(Kind.values().length)];
 	}
 
 	/** Whether the given happening ("sale", "lively", "tasting") is today's. */
@@ -90,13 +92,12 @@ public final class Happenings {
 
 	/** Which part of the valley is busy today; null when none is. */
 	public static @Nullable Zone lively(final Level level) {
-		return today(level) == Kind.LIVELY ? busy(level, Almanac.day(level)) : null;
+		return today(level) == Kind.LIVELY ? busy(Almanac.day(level)) : null;
 	}
 
-	/** Which part of the valley would be busy on a given day, were it a busy day. */
-	public static Zone busy(final Level level, final int day) {
-		int open = Math.min(Valley.parts(Valley.of(level)), Zone.values().length);
-		return Zone.values()[new Random(day * 3571L).nextInt(open)];
+	/** Which part of the valley would be busy on a given day, were it a busy day: drawn from them all, open or not. */
+	public static Zone busy(final int day) {
+		return Zone.values()[new Random(day * 3571L).nextInt(Zone.values().length)];
 	}
 
 	/** How many times the usual number of things lie about to be picked up today. */

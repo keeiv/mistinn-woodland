@@ -94,7 +94,7 @@ final class Goals {
 		Happenings.Kind tomorrow = valley.has(Valley.RUNG) && GuestKind.WHORL.here(valley) ? Happenings.on(level, day + 1) : null;
 		if (tomorrow != null) {
 			goals.add(Component.translatable("goal.woodland.happen.tomorrow." + tomorrow.id(),
-				Component.translatable("place.woodland." + Happenings.busy(level, day + 1).getSerializedName())));
+				Component.translatable("place.woodland." + Happenings.busy(day + 1).getSerializedName())));
 		}
 		Caller caller = Caller.here(valley);
 		if (caller != null) {

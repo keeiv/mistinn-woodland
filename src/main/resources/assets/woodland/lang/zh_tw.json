@@ -571,7 +571,7 @@
   "block.woodland.shadow_lamp": "影燈",
   "block.woodland.great_shadow_lamp": "大影燈",
   "message.woodland.happen.sale": "今天栗伯的攤子，什麼都便宜兩成。他說是因為天氣好。",
-  "message.woodland.happen.lively": "今天%s特別熱鬧：水裡的影子和草間的小東西都比平常多。",
+  "message.woodland.happen.lively": "今天%s特別熱鬧：水裡的影子和草間的小東西都比平常多，還沒取名字的也更常出來。",
   "message.woodland.happen.tasting": "小灶今天在試一道新做法。夜茶的時候到火邊坐，會分你一口。",
   "message.woodland.happen.tasted": "小灶遞給你一份%s。「試試看。說實話。」",
   "goal.woodland.happen.sale": "栗伯的攤子今天便宜兩成",

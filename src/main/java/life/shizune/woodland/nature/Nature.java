@@ -101,19 +101,20 @@ public final class Nature {
 		}
 	}
 
-	/** Those of a kind that would be in a part of the valley now, and last night's tale's visitor with them. */
+	/**
+	 * Those of a kind that would be in a part of the valley now, and last night's tale's visitor with them. What has no
+	 * name yet comes twice as often, and in the part that is busy today three times.
+	 */
 	public static List<Species> about(final Level level, final Zone zone, final Species.Kind kind) {
 		Ledger valley = Valley.of(level);
+		int unnamed = zone == Happenings.lively(level) ? 3 : 2;
 		List<Species> about = new ArrayList<>();
 		int index = 0;
 		for (Species species : Species.all()) {
 			index++;
 			boolean lent = valley.count("lent") == index && valley.count("lentday") == Almanac.day(level);
 			if (species.kind() == kind && species.zone() == zone && (lent || species.about(level))) {
-				about.add(species);
-				if (!valley.has("name/" + species.id())) {
-					about.add(species);
-				}
+				about.addAll(Collections.nCopies(valley.has("name/" + species.id()) ? 1 : unnamed, species));
 			}
 		}
 		return about;

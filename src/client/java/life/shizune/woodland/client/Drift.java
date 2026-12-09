@@ -1,11 +1,13 @@
 package life.shizune.woodland.client;
 
 import java.util.function.Function;
+import life.shizune.woodland.guest.Happenings;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.time.Season;
 import life.shizune.woodland.time.Turning;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
@@ -16,10 +18,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/** What is in the air: petals in spring, fireflies on summer nights, leaves in autumn, a few flakes in winter. */
+/** What is in the air: petals in spring, fireflies on summer nights, leaves in autumn, a few flakes in winter, and more off every tree on a windy day. */
 final class Drift {
 	private static final int REACH = 14;
 	private static final int TRIES = 36;
+	private static final int WINDY = 3;
 
 	private Drift() {
 	}
@@ -30,6 +33,13 @@ final class Drift {
 			return;
 		}
 		RandomSource random = level.getRandom();
+		// on a windy day every tree lets go of more, whatever the season
+		if (Happenings.today(level) == Happenings.Kind.WINDY) {
+			for (int i = 0; i < WINDY; i++) {
+				fall(level, player, random, 1, pos -> season == Season.SPRING ? ParticleTypes.CHERRY_LEAVES
+					: ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, season == Season.AUTUMN ? Colours.autumn(pos) : BiomeColors.getAverageFoliageColor(level, pos)));
+			}
+		}
 		switch (season) {
 			case SPRING -> fall(level, player, random, 3, pos -> ParticleTypes.CHERRY_LEAVES);
 			case SUMMER -> {

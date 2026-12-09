@@ -45,6 +45,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -241,9 +242,13 @@ public final class WoodlandLifeTest implements FabricClientGameTest {
 			"twelve dabs of the brush are on the cloth");
 		hold(visit, WoodlandBlocks.DRAWN_CLOTH.asItem());
 		visit.stand(17.5, G + 1, -2.5, 90.0F, 45.0F);
+		context.waitTick();
+		// what the hand is on when it lays the cloth down, to tell by if it does not
+		String aim = context.computeOnClient(mc -> mc.hitResult instanceof EntityHitResult hit ? "entity " + hit.getEntity().getType() : String.valueOf(mc.hitResult == null ? null
+			: mc.hitResult.getType()));
 		use(context);
 		ValleyVisit.check(visit.server(p -> near(p.blockPosition(), 5, 3, b -> p.level().getBlockEntity(b) instanceof ClothEntity cloth && cloth.drawing().cells().contains("4")).isPresent()),
-			"and it lies on the ground with them");
+			"and it lies on the ground with them (aimed at " + aim + ")");
 		visit.photo("life_cloth");
 		context.getInput().pressKey(WoodlandClient.GESTURES);
 		context.waitForScreen(GestureScreen.class);

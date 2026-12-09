@@ -43,7 +43,9 @@ import net.minecraft.world.Container;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -133,7 +135,11 @@ public final class WoodlandLifeTest implements FabricClientGameTest {
 		long shadows = visit.server(p -> (long) p.level().getEntitiesOfClass(ShadowEntity.class, p.getBoundingBox().inflate(48.0)).size());
 		ValleyVisit.check(shadows > 0, "and shadows in the water");
 		Vec3 lying = visit.server(p -> {
-			WildEntity wild = p.level().getEntitiesOfClass(WildEntity.class, p.getBoundingBox().inflate(48.0)).stream().filter(w -> w.move() == Species.Move.LIE).findFirst().orElseThrow();
+			// one that can be seen from where the player stands, since the isle's slopes hide some of them
+			WildEntity wild = p.level().getEntitiesOfClass(WildEntity.class, p.getBoundingBox().inflate(48.0)).stream().filter(w -> w.move() == Species.Move.LIE)
+				.filter(w -> p.level().clip(new ClipContext(w.position().add(0.0, 1.62, 1.4), w.position().add(0.0, 0.15, 0.0), ClipContext.Block.COLLIDER,
+					ClipContext.Fluid.NONE, p)).getType() == HitResult.Type.MISS && p.level().noCollision(p, p.getBoundingBox().move(w.position().add(0.0, 0.0, 1.4).subtract(p.position()))))
+				.findFirst().orElseThrow();
 			p.connection.teleport(wild.getX(), wild.getY(), wild.getZ() + 1.4, 180.0F, 40.0F);
 			return wild.position();
 		});

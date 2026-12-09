@@ -9,7 +9,9 @@ import life.shizune.woodland.guest.Post;
 import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.guest.Story;
 import life.shizune.woodland.home.PaintBox;
+import life.shizune.woodland.nature.Lanterns;
 import life.shizune.woodland.nature.Nature;
+import life.shizune.woodland.nature.Shaking;
 import life.shizune.woodland.nature.Stars;
 import life.shizune.woodland.registry.WoodlandBlocks;
 import life.shizune.woodland.registry.WoodlandEntities;
@@ -66,6 +68,8 @@ public final class Woodland implements ModInitializer {
 		Errands.init();
 		Gestures.init();
 		PaintBox.init();
+		Shaking.init();
+		Lanterns.init();
 		Glimmer.init();
 		Post.init();
 		Rounds.init();

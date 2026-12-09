@@ -99,7 +99,8 @@
     "cabin_1": "cabin",
     "cabin_2": "cabin",
     "cabin_3": "cabin",
-    "paint_1": "painted"
+    "paint_1": "painted",
+    "shook_1": "shook"
   },
   "ringlet": {
     "first": "once",
@@ -298,7 +299,8 @@
     "curtains": "curtains",
     "cabin_1": "cabin",
     "cabin_2": "cabin",
-    "cabin_3": "cabin"
+    "cabin_3": "cabin",
+    "lantern_1": "lantern"
   },
   "nightpost": {
     "isle": "once isles:4",
@@ -345,7 +347,8 @@
     "settled": "settled:1",
     "rainbow": "rainbow",
     "curtains": "curtains",
-    "cabins": "cabins:1"
+    "cabins": "cabins:1",
+    "lantern_1": "lantern"
   },
   "patter": {
     "isle": "once isles:2",
@@ -395,7 +398,8 @@
     "curtains": "curtains",
     "cabin_1": "cabin",
     "cabin_2": "cabin",
-    "cabin_3": "cabin"
+    "cabin_3": "cabin",
+    "lantern_1": "lantern"
   },
   "harmony": {
     "isle": "once isles:3",

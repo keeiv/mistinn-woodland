@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/reed_cello"
+    },
+    "facing=east": {
+      "model": "woodland:block/reed_cello",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/reed_cello",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/reed_cello",
+      "y": 270
+    }
+  }
+}

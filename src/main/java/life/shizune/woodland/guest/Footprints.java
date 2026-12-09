@@ -108,6 +108,7 @@ public final class Footprints {
 			all.add(new Step("season/" + name, "season.woodland." + name, (l, p) -> Almanac.season(p.level()) == season));
 		}
 		counted(all, "songs", "songs", 1);
+		person(all, "piece9", p -> Piece.next(Valley.of(p)) == null);
 		person(all, "song6", p -> Song.next(Valley.of(p)) == null);
 		person(all, "cup1", p -> Valley.of(p).many("cup/") >= 1);
 		person(all, "cup9", p -> Valley.of(p).many("cup/") >= GuestKind.values().length);

@@ -78,6 +78,14 @@ public final class Furniture {
 		charm("music_box", SoundType.WOOD, 12, 8, CharmBlock.Charm.TUNE);
 		charm("rain_drum", SoundType.WOOD, 12, 11, CharmBlock.Charm.DRUM);
 		charm("telescope", SoundType.COPPER, 12, 15, CharmBlock.Charm.STARS);
+		charm("shell_gramophone", SoundType.WOOD, 14, 16, CharmBlock.Charm.SHELL);
+		charm("harmonium", SoundType.WOOD, 16, 16, CharmBlock.Charm.ORGAN);
+		charm("reed_cello", SoundType.WOOD, 8, 20, CharmBlock.Charm.CELLO);
+		plain("music_stand", SoundType.WOOD, 0, 12, 18);
+		add("tall_bookcase", p -> new StorageBlock(p, 16, 32), SoundType.WOOD);
+		plain("valley_globe", SoundType.COPPER, 0, 10, 14);
+		plain("wash_stand", SoundType.WOOD, 0, 16, 16);
+		add("spice_shelf", HungBlock::new, SoundType.WOOD);
 		plain("stone_snail", SoundType.STONE, 0, 14, 11);
 		lamp("lamp_post", SoundType.WOOD, 15, 8, 31);
 		lamp("stone_lantern", SoundType.STONE, 13, 12, 16);

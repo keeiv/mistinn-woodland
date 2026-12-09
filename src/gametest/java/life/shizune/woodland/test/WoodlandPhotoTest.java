@@ -1,8 +1,10 @@
 package life.shizune.woodland.test;
 
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.Supplier;
 import life.shizune.woodland.client.notebook.NotebookScreen;
 import life.shizune.woodland.client.title.IntroScreen;
@@ -14,13 +16,18 @@ import life.shizune.woodland.guest.Errands;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.nature.Species;
+import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.world.House;
 import life.shizune.woodland.world.ValleyShape;
 import life.shizune.woodland.world.Works;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** Pictures to look at: every screen in the three languages, every place, everybody at home, the hours and the weather. */
 @SuppressWarnings("UnstableApiUsage")
@@ -101,6 +108,39 @@ public final class WoodlandPhotoTest implements FabricClientGameTest {
 		// last, when everything far off has been drawn
 		visit.stand(0.5, G + 26, 46.5, 180.0F, 28.0F);
 		visit.photo("look_valley");
+		home(context, visit);
+	}
+
+	/** The cottage with every room on it, and before that its one big room, lived in. */
+	private static void home(final ClientGameTestContext context, final ValleyVisit visit) {
+		int plain = House.with(House.with(House.with(House.with(1, 0, 2), 1, 2), 3, 1), 4, 3);
+		visit.on(p -> {
+			House.SITE.rebuild(p.level(), 0, plain);
+			Map<BlockPos, String> things = new LinkedHashMap<>();
+			things.put(new BlockPos(14, 67, -16), "tall_bookcase");
+			things.put(new BlockPos(15, 67, -16), "harmonium");
+			things.put(new BlockPos(16, 67, -16), "reed_cello");
+			things.put(new BlockPos(17, 67, -16), "shell_gramophone");
+			things.put(new BlockPos(18, 67, -16), "tea_cabinet");
+			things.put(new BlockPos(19, 67, -16), "wash_stand");
+			things.put(new BlockPos(20, 67, -16), "tea_stove");
+			things.put(new BlockPos(19, 69, -16), "spice_shelf");
+			things.put(new BlockPos(16, 69, -16), "picture_valley");
+			things.put(new BlockPos(17, 67, -14), "tea_table");
+			things.put(new BlockPos(17, 67, -13), "indigo_cushion");
+			things.put(new BlockPos(16, 67, -14), "moss_cushion");
+			things.put(new BlockPos(19, 67, -13), "mushroom_lamp");
+			things.put(new BlockPos(20, 67, -12), "fern_stand");
+			things.put(new BlockPos(20, 67, -14), "valley_globe");
+			things.forEach((at, id) -> p.level().setBlockAndUpdate(at, Furniture.of(id).defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH)));
+		});
+		visit.stand(17.5, 67.4, -10.6, 180.0F, 14.0F);
+		context.waitTicks(40);
+		visit.photo("look_room");
+		visit.on(p -> House.SITE.rebuild(p.level(), plain, House.with(House.with(House.with(House.with(House.MOST, 0, 1), 1, 4), 2, 4), 4, 3)));
+		visit.stand(11.5, 71.5, 4.5, 203.0F, 12.0F);
+		context.waitTicks(60);
+		visit.photo("look_house");
 	}
 
 	private void screens(final ClientGameTestContext context, final ValleyVisit visit, final String language) {

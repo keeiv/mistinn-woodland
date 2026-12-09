@@ -1,11 +1,19 @@
 package life.shizune.woodland.test;
 
+import java.util.List;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.guest.Piece;
+import life.shizune.woodland.registry.Furniture;
+import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.world.ValleyShape;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.sounds.Music;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** The music follows the hour, the weather and the place, and the title has a piece of its own. */
 @SuppressWarnings("UnstableApiUsage")
@@ -28,6 +36,17 @@ public final class WoodlandTuneTest implements FabricClientGameTest {
 			hear(context, "music.rain", "in the rain");
 			visit.stand(17.5, 67.0, -10.8, 160.0F, 8.0F);
 			hear(context, "music.home", "at home, rain or not");
+			visit.on(p -> {
+				Valley.change(p, l -> l.with("piece/isle"));
+				Piece.turn(p);
+			});
+			context.waitTicks(10);
+			hear(context, "music.isle", "off the gramophone");
+			visit.on(Piece::turn);
+			visit.on(Piece::turn);
+			context.waitTicks(10);
+			ValleyVisit.check(visit.server(p -> Piece.on(Valley.of(p.level())) == null), "and off again after the last one known");
+			corner(context, visit);
 		}
 	}
 
@@ -35,6 +54,28 @@ public final class WoodlandTuneTest implements FabricClientGameTest {
 		visit.command("time set " + time);
 		context.waitTicks(30);
 		hear(context, piece, "at " + time);
+	}
+
+	/** The music corner and the study, to look at. */
+	private static void corner(final ClientGameTestContext context, final ValleyVisit visit) {
+		visit.command("weather clear");
+		visit.command("time set 5000");
+		visit.on(p -> {
+			int x = 10;
+			for (String id : List.of("harmonium", "reed_cello", "music_stand", "shell_gramophone", "tall_bookcase", "valley_globe", "wash_stand", "spice_shelf")) {
+				BlockPos at = new BlockPos(x++, ValleyShape.GROUND + 1, 3);
+				p.level().setBlockAndUpdate(at.below(), Blocks.SPRUCE_PLANKS.defaultBlockState());
+				p.level().setBlockAndUpdate(at.north(), Blocks.BIRCH_PLANKS.defaultBlockState());
+				p.level().setBlockAndUpdate(at.north().above(), Blocks.BIRCH_PLANKS.defaultBlockState());
+				p.level().setBlockAndUpdate(at, Furniture.of(id).defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH));
+			}
+		});
+		visit.stand(14.0, ValleyShape.GROUND + 1, 8.2, 180.0F, 14.0F);
+		visit.photo("corner");
+		visit.stand(11.7, ValleyShape.GROUND + 1, 6.0, 180.0F, 22.0F);
+		visit.photo("corner_music");
+		visit.stand(16.0, ValleyShape.GROUND + 1, 6.0, 180.0F, 22.0F);
+		visit.photo("corner_study");
 	}
 
 	private static void hear(final ClientGameTestContext context, final String piece, final String when) {

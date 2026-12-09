@@ -75,7 +75,7 @@
 
 - 伺服器邏輯放在 `src/main`，畫面放在 `src/client`。Mixin 只在找不到事件可用時使用，方法名以 `woodland$` 開頭。
 - 玩家看得到的文字放在 `assets/woodland/lang`，`zh_tw.json`、`en_gb.json`、`ja_jp.json` 都要親手寫好，不接受直接機器翻譯的文字。
-- 林客什麼時候會說哪句話，寫在 `data/woodland/talk.json`；五十六樣東西的季節、時間與地點在 `data/woodland/species.json`。
+- 林客什麼時候會說哪句話，寫在 `data/woodland/talk.json`；一百零五樣東西的季節、時間與地點在 `data/woodland/species.json`。
 
 ## 美術
 

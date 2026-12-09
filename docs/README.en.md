@@ -111,6 +111,8 @@ Now you have come back. Your name is sewn into the lining of your coat, and in y
 | A mistling | A small piece of fog that goes about with you. It would like a sweet first. |
 | Passers-by | Four travellers take turns to stop by the fire, with things and tales from other valleys. They wait until you have spoken to them. Once you have heard two of its tales, you can ask one to stay. |
 | Five evenings | Leaves, the Snow Bell, Sparks, Paper Boats and Singing. They happen when you want one, so there is nothing to miss. |
+| Waterside Day and Grass Day | On the fifth day of every season, who can catch the three hardest things to come by. The best takes a cup home. |
+| The Valley Journal | On the last day of every season Whorl gives the valley a number of bells, and writes down one wish. |
 | Letters | The guests write to you, and you can write to yourself: for tomorrow, next week, next month, a rainy day or some day. |
 | Music | Learn six short songs that make things happen when you play them on the flute, write the bell a tune, and put on the shell gramophone at home. |
 | Drawing | Paint a cloth at the easel, then hang it up or lay it on the floor. |

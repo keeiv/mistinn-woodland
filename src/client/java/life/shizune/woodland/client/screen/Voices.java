@@ -32,8 +32,8 @@ public final class Voices {
 		"nightpost", new Voice(SoundEvents.NOTE_BLOCK_XYLOPHONE, 1.06F, 0.16F, 3),
 		"patter", new Voice(SoundEvents.NOTE_BLOCK_PLING, 1.12F, 0.14F, 2),
 		"harmony", new Voice(SoundEvents.NOTE_BLOCK_HARP, 0.8F, 0.16F, 3));
-	/** The guests drawn on the title screen, whose picture stands by their words. */
-	private static final Set<String> DRAWN = Set.of("whorl", "burr", "ringlet", "longreed", "frond", "kettle", "nightpost", "patter");
+	/** The guests who have been drawn, whose picture stands by their words. */
+	private static final Set<String> DRAWN = Set.of("whorl", "burr", "ringlet", "longreed", "frond", "kettle", "nightpost", "patter", "harmony");
 
 	private Voices() {
 	}

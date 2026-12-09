@@ -32,7 +32,7 @@ public final class Callers {
 	/** How many parts of the valley the bell must carry over before word of it gets about. */
 	private static final int PARTS = 2;
 	private static final int TALES = 4;
-	private static final int LINES = 5;
+	private static final int LINES = 12;
 	/** Star shards for being shown how. */
 	private static final int LESSON = 3;
 	private static final double EARSHOT = 10.0;
@@ -125,7 +125,10 @@ public final class Callers {
 			return;
 		}
 		caller.hum(0.6F);
-		say(player, caller, List.of(Component.translatable(key + (1 + player.getRandom().nextInt(LINES)))));
+		// one after another, so that nothing is said twice before all of it has been said once
+		int said = Valley.of(player).count("chat/" + caller.id());
+		Valley.change(player, l -> l.with("chat/" + caller.id(), said + 1));
+		say(player, caller, List.of(Component.translatable(key + (1 + said % LINES))));
 	}
 
 	private static void say(final ServerPlayer player, final CallerEntity caller, final List<Component> lines) {

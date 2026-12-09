@@ -15,12 +15,15 @@ import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.ValleyShape;
 import life.shizune.woodland.world.Zone;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -48,6 +51,14 @@ public final class Nature {
 	private static final double SHALLOWS = 12.0;
 
 	public static void init() {
+		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+			// the grass something lies in is no reason not to reach it
+			if (hand != InteractionHand.MAIN_HAND || player.isSpectator() || !level.getBlockState(hit.getBlockPos()).getCollisionShape(level, hit.getBlockPos()).isEmpty()) {
+				return InteractionResult.PASS;
+			}
+			List<WildEntity> inside = level.getEntitiesOfClass(WildEntity.class, new AABB(hit.getBlockPos()), w -> !w.isRemoved());
+			return inside.isEmpty() ? InteractionResult.PASS : inside.getFirst().interact(player, hand, hit.getLocation());
+		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				Calm.watch(player);

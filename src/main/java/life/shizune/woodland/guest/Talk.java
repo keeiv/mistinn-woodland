@@ -67,7 +67,7 @@ public final class Talk {
 	}
 
 	/** The line for this moment, remembered as heard; null when everything that fits was said in the last days. */
-	static @Nullable String pick(final ServerPlayer player, final GuestKind kind) {
+	public static @Nullable String pick(final ServerPlayer player, final GuestKind kind) {
 		Ledger person = Valley.of(player);
 		int today = Almanac.day(player.level());
 		Line best = null;
@@ -120,7 +120,7 @@ public final class Talk {
 			case "mistling" -> Valley.of(player).has(Mistlings.OURS);
 			case "mended" -> Valley.of(player).many("mended/") >= Integer.parseInt(value);
 			case "drawn" -> Valley.of(player).count("drawn") > 0;
-			case "dived" -> Valley.of(player).has("step/dived");
+			case "dived" -> Valley.of(player).count("step/dived") > 0;
 			case "belltune" -> !BellTune.of(valley).equals(BellTune.NONE);
 			case "ownmail" -> Valley.of(player).count("posted") > 0;
 			case "owed" -> valley.count(Homestead.OWED) > 0;

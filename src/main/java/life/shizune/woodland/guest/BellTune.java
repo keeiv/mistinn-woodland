@@ -73,6 +73,11 @@ public final class BellTune {
 		}
 	}
 
+	/** Whether it is in the middle of it. */
+	public static boolean sings() {
+		return !playing.isEmpty();
+	}
+
 	/** The tune it has now. */
 	public static String of(final Ledger valley) {
 		StringBuilder tune = new StringBuilder();

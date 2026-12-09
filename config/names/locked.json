@@ -759,6 +759,7 @@
   "life.shizune.woodland.client.mixin.HudMixin",
   "life.shizune.woodland.client.mixin.MusicMixin",
   "life.shizune.woodland.client.mixin.OpenWorldMixin",
+  "life.shizune.woodland.client.mixin.PetalMixin",
   "life.shizune.woodland.client.mixin.RecipeToastMixin",
   "life.shizune.woodland.client.mixin.SeasonMixin",
   "life.shizune.woodland.client.mixin.UmbrellaMixin",

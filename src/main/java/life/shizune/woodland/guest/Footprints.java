@@ -91,6 +91,8 @@ public final class Footprints {
 		counted(all, "bottle", "bottles", 1, 10);
 		counted(all, "contest", "contests", 1, 10);
 		person(all, "contestwon", p -> Valley.of(p).count("contestwins") > 0);
+		counted(all, "journal", "journals", 1);
+		person(all, "journal5", p -> Valley.of(p).count("journal/best") >= 5);
 		counted(all, "planted", "planted", 1, 10);
 		counted(all, "errand", "errands", 1, 10, 50);
 		valley(all, "tale1", l -> l.count("tales") >= 1);

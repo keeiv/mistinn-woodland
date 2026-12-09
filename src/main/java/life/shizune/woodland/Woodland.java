@@ -6,6 +6,7 @@ import life.shizune.woodland.guest.Callers;
 import life.shizune.woodland.guest.Contest;
 import life.shizune.woodland.guest.Errands;
 import life.shizune.woodland.guest.Gestures;
+import life.shizune.woodland.guest.Journal;
 import life.shizune.woodland.guest.Post;
 import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.guest.Story;
@@ -72,6 +73,7 @@ public final class Woodland implements ModInitializer {
 		Shaking.init();
 		Lanterns.init();
 		Contest.init();
+		Journal.init();
 		Glimmer.init();
 		Post.init();
 		Rounds.init();

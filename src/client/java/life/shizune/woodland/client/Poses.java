@@ -3,6 +3,7 @@ package life.shizune.woodland.client;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import life.shizune.woodland.client.film.OpeningFilm;
 import life.shizune.woodland.guest.Gesture;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -74,6 +75,14 @@ public final class Poses {
 
 	/** A traveller's body. */
 	public static void traveller(final PlayerModel model, final AvatarRenderState state) {
+		Minecraft mc = Minecraft.getInstance();
+		OpeningFilm film = OpeningFilm.current();
+		if (film != null && mc.player != null && state.id == mc.player.getId()) {
+			// the opening's hand at the pocket: the arm down and a little back, the hand in at the hip
+			float[] pocket = film.pocket(mc.getDeltaTracker().getGameTimeDeltaPartialTick(false));
+			turn(model.rightArm, pocket[0], 0.28F - 0.12F * pocket[1], 0.1F, -0.08F);
+			model.rightArm.z += 0.6F * pocket[0];
+		}
 		Made made = MADE.get(state.id);
 		if (made == null) {
 			return;

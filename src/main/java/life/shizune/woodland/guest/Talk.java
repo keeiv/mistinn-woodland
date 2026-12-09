@@ -35,6 +35,8 @@ import org.jspecify.annotations.Nullable;
  * does not come back within three days, so nobody says the same thing twice in a row.
  */
 public final class Talk {
+	/** How many days without a word count as a good while. */
+	public static final int AWAY = 7;
 	/** What a line about the day itself is conditioned on. */
 	private static final Set<String> TODAY = Set.of("hour", "season", "rain", "snow", "rainbow", "curtains", "tea", "happen", "contest");
 
@@ -91,7 +93,13 @@ public final class Talk {
 		// the first word of the day is about the day: the hour, the weather, the season, what has happened; after that
 		// it is everyday chat, or news of how things stand, but not the day again
 		// its own mark, apart from the one counting talks for the day, which is kept another way
-		boolean again = person.count("spoke/" + kind.id()) == today + 1;
+		int last = person.count("spoke/" + kind.id());
+		boolean again = last == today + 1;
+		// somebody who has not come round for a good while is told so first, in the guest's own way
+		if (last > 0 && today + 1 - last >= AWAY) {
+			Valley.change(player, l -> l.with("spoke/" + kind.id(), today + 1));
+			return "talk.woodland." + kind.id() + ".away";
+		}
 		Line best = again ? best(player, kind, person, today, true) : null;
 		if (best == null) {
 			best = best(player, kind, person, today, false);

@@ -71,6 +71,23 @@ public class WoodlandVoiceTest implements FabricClientGameTest {
 			context.setScreen(() -> null);
 			Woodland.LOGGER.info("[woodland test] second talks in play: {} about the day, {} not", played[1], played[0]);
 			ValleyVisit.check(played[1] == 0 && played[0] > 20, "in play too, the second talk of a day is not about the day again");
+			// a guest not spoken to for a week says so first, once
+			String away = visit.server(p -> {
+				int today = Almanac.day(p.level()) + 1;
+				Valley.change(p, l -> l.with("spoke/frond", today - Talk.AWAY));
+				String first = Talk.pick(p, GuestKind.FROND);
+				String next = Talk.pick(p, GuestKind.FROND);
+				return first + " then " + next;
+			});
+			ValleyVisit.check(away.startsWith("talk.woodland.frond.away then ") && !away.endsWith(".away"), "after a week away, Frond says it has been a while, once: " + away);
+			ValleyVisit.check(context.computeOnClient(mc -> {
+				for (GuestKind kind : GuestKind.values()) {
+					if (!Language.getInstance().has("talk.woodland." + kind.id() + ".away")) {
+						return false;
+					}
+				}
+				return true;
+			}), "and everybody has words for it");
 			// news of how things stand is not kept back for the morning: a debt on the house comes up on a later talk too
 			String owed = visit.server(p -> {
 				Valley.change(p.level().getServer(), l -> l.with(Homestead.OWED, 40));

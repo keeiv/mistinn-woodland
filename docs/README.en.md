@@ -135,6 +135,8 @@ Now you have come back. Your name is sewn into the lining of your coat, and in y
 
 The easiest way is the [Mistinn Launcher](https://github.com/keeiv/mistinn-launcher/releases), 0.4.0 or later. Choose the bell for **Mistinn: Woodland** and press play. It fetches the game, Java, Fabric and the newest Woodland, and keeps them in a folder of their own, away from your Exile saves. The first start needs the internet.
 
+Choose **Ultra** for graphics and launcher 0.4.1 or later turns on the Meridian shader pack as well: softer light, a lilac morning, a rose dusk, and the valley mist kept whole.
+
 ### By hand
 
 You need Minecraft Java 26.3, [Fabric Loader](https://fabricmc.net/use/installer/) 0.20.1 or later, Java 25 and [Fabric API](https://modrinth.com/mod/fabric-api).
@@ -457,7 +459,7 @@ config/         checks for code style, names and file length
 
 ## What we do not know yet
 
-An automated test has walked the story from hanging the bell's heart to the ending, and each new thing in 0.2.0 has a test of its own. Nobody has yet played it slowly from start to finish, chestnuts have only been counted by a test that never stopped picking things up (about 6,800 an hour), and nobody has sat down and listened to the new music. On a dedicated server we have only tested starting up and the basic rules. A finished valley left running for a whole year of forest time stayed quick and did not fill up. A valley from 0.1.0 opens as it is, and the new things turn up by themselves. If something seems odd, a line sounds wrong or a piece of music is too loud, please say so in the [Issues](https://github.com/keeiv/mistinn-woodland/issues).
+An automated test has walked the story from hanging the bell's heart to the ending, and each new thing in 0.2.0 has a test of its own. Nobody has yet played it slowly from start to finish, chestnuts have only been counted by a test that never stopped picking things up (about 6,800 an hour), and nobody has sat down and listened to the new music. On a dedicated server a test has walked the story from start to end too, but nobody has yet played there together. A finished valley left running for a whole year of forest time stayed quick and did not fill up. A valley from 0.1.0 opens as it is, and the new things turn up by themselves. If something seems odd, a line sounds wrong or a piece of music is too loud, please say so in the [Issues](https://github.com/keeiv/mistinn-woodland/issues).
 
 ## Contributing
 

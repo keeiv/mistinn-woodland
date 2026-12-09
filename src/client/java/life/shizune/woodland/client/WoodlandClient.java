@@ -82,6 +82,7 @@ public final class WoodlandClient implements ClientModInitializer {
 			}
 		});
 		LevelRenderEvents.COLLECT_SUBMITS.register(Heavens::submit);
+		LevelRenderEvents.COLLECT_SUBMITS.register(FarLight::submit);
 		Hud.init();
 		Colours.init();
 		ClientPlayNetworking.registerGlobalReceiver(Show.TYPE, (show, context) -> show(context.client(), show));

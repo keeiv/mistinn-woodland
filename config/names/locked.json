@@ -837,6 +837,7 @@
   "life.shizune.woodland.client.screen.ShopScreen",
   "life.shizune.woodland.client.screen.TalkScreen",
   "life.shizune.woodland.client.screen.TuneScreen",
+  "life.shizune.woodland.client.screen.Voices",
   "life.shizune.woodland.client.screen.WriteScreen",
   "life.shizune.woodland.client.title.ChoiceCard",
   "life.shizune.woodland.client.title.ClockSelectScreen",

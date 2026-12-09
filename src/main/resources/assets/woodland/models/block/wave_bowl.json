@@ -1,0 +1,214 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "s": "woodland:block/wave_bowl",
+    "t": "woodland:block/wave_bowl_top",
+    "particle": "woodland:block/wave_bowl"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        1,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            6,
+            15,
+            10,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            6,
+            15,
+            10,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            6,
+            15,
+            10,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            6,
+            15,
+            10,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#s",
+          "uv": [
+            6,
+            15,
+            10,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        1,
+        4
+      ],
+      "to": [
+        12,
+        3,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            4,
+            13,
+            12,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            4,
+            13,
+            12,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            4,
+            13,
+            12,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            4,
+            13,
+            12,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#s",
+          "uv": [
+            4,
+            14,
+            12,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        6,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#s",
+          "uv": [
+            3,
+            10,
+            13,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#s",
+          "uv": [
+            3,
+            10,
+            13,
+            13
+          ]
+        },
+        "east": {
+          "texture": "#s",
+          "uv": [
+            3,
+            10,
+            13,
+            13
+          ]
+        },
+        "west": {
+          "texture": "#s",
+          "uv": [
+            3,
+            10,
+            13,
+            13
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "down": {
+          "texture": "#s",
+          "uv": [
+            3,
+            12,
+            13,
+            13
+          ]
+        }
+      }
+    }
+  ]
+}

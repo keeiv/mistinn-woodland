@@ -95,5 +95,13 @@
   ["comet_shell", "find", "adrift:star,shell", "suaw", "any", "any", "lie"],
   ["milestone_mushroom", "find", "adrift:cap,steps", "suaw", "any", "any", "lie"],
   ["siding_flower", "find", "adrift:station,books", "suaw", "any", "any", "lie"],
-  ["lost_mitten_moss", "find", "adrift:frost,cap,books", "suaw", "any", "any", "lie"]
+  ["lost_mitten_moss", "find", "adrift:frost,cap,books", "suaw", "any", "any", "lie"],
+  ["watch_clam", "find", "adrift:shell,star,station", "suaw", "any", "any", "sunk"],
+  ["compass_urchin", "find", "adrift:steps,shell,books", "suaw", "any", "any", "sunk"],
+  ["lace_coral", "find", "adrift:bloom,spring,fruit", "suaw", "any", "any", "sunk"],
+  ["harmonica_chiton", "find", "adrift:lanterns,station,bamboo", "suaw", "any", "any", "sunk"],
+  ["stamp_slug", "find", "adrift:books,bloom,cap", "suaw", "any", "any", "sunk"],
+  ["teaspoon_pen", "find", "adrift:spring,bamboo,star", "suaw", "night", "any", "sunk"],
+  ["yarn_star", "find", "adrift:frost,cap,lanterns", "suaw", "any", "any", "sunk"],
+  ["cork_cucumber", "find", "adrift:fruit,steps,frost", "suaw", "day", "any", "sunk"]
 ]

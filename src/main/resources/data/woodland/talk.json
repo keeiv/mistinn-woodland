@@ -31,7 +31,19 @@
     "snow_2": "snow",
     "hall": "once hall:1",
     "hallall": "once hall:3",
-    "mistling": "once mistling"
+    "mistling": "once mistling",
+    "five_1": "",
+    "five_2": "",
+    "five_3": "",
+    "five_4": "hour:evening",
+    "five_5": "season:spring",
+    "five_6": "season:summer",
+    "five_7": "with:ringlet",
+    "five_8": "with:nightpost",
+    "five_9": "known:inkdrop",
+    "five_10": "once mended:1",
+    "five_11": "once names:105",
+    "five_12": "friend:12"
   },
   "burr": {
     "first": "once",
@@ -62,7 +74,19 @@
     "spring": "season:spring",
     "winter": "season:winter",
     "hall": "once hall:1",
-    "mistling": "once mistling"
+    "mistling": "once mistling",
+    "five_1": "",
+    "five_2": "",
+    "five_3": "",
+    "five_4": "hour:evening",
+    "five_5": "season:summer",
+    "five_6": "season:autumn",
+    "five_7": "with:kettle",
+    "five_8": "with:frond",
+    "five_9": "friend:5",
+    "five_10": "once mended:1",
+    "five_11": "once belltune",
+    "five_12": "friend:12"
   },
   "ringlet": {
     "first": "once",
@@ -93,7 +117,19 @@
     "summer": "season:summer",
     "winter": "season:winter",
     "hall": "once hall:1",
-    "mistling": "once mistling"
+    "mistling": "once mistling",
+    "five_1": "",
+    "five_2": "",
+    "five_3": "",
+    "five_4": "hour:evening",
+    "five_5": "season:autumn",
+    "five_6": "snow",
+    "five_7": "with:burr",
+    "five_8": "with:longreed",
+    "five_9": "friend:5",
+    "five_10": "once drawn",
+    "five_11": "once isles:5",
+    "five_12": "friend:12"
   },
   "longreed": {
     "first": "once",
@@ -125,7 +161,19 @@
     "summer": "season:summer",
     "winter_2": "season:winter",
     "hall": "once hall:1",
-    "mistling": "once mistling"
+    "mistling": "once mistling",
+    "five_1": "",
+    "five_2": "",
+    "five_3": "",
+    "five_4": "hour:evening",
+    "five_5": "season:spring",
+    "five_6": "season:autumn",
+    "five_7": "with:ringlet",
+    "five_8": "with:kettle",
+    "five_9": "friend:5",
+    "five_10": "once dived",
+    "five_11": "once belltune",
+    "five_12": "friend:12"
   },
   "frond": {
     "first": "once",
@@ -156,7 +204,19 @@
     "spring_2": "season:spring",
     "autumn_2": "season:autumn",
     "hall": "once hall:1",
-    "mistling": "once mistling"
+    "mistling": "once mistling",
+    "five_1": "",
+    "five_2": "",
+    "five_3": "",
+    "five_4": "hour:day",
+    "five_5": "season:summer",
+    "five_6": "season:winter",
+    "five_7": "with:patter",
+    "five_8": "with:burr",
+    "five_9": "friend:5",
+    "five_10": "once mended:3",
+    "five_11": "once drawn",
+    "five_12": "friend:12"
   },
   "kettle": {
     "first": "once",
@@ -187,7 +247,19 @@
     "winter_2": "season:winter",
     "snow": "snow",
     "hall": "once hall:1",
-    "mistling": "once mistling"
+    "mistling": "once mistling",
+    "five_1": "",
+    "five_2": "",
+    "five_3": "",
+    "five_4": "hour:evening",
+    "five_5": "season:spring",
+    "five_6": "season:autumn",
+    "five_7": "with:longreed",
+    "five_8": "with:whorl",
+    "five_9": "friend:5",
+    "five_10": "once mended:6",
+    "five_11": "once dived",
+    "five_12": "friend:12"
   },
   "nightpost": {
     "isle": "once isles:4",
@@ -218,7 +290,19 @@
     "summer": "season:summer",
     "autumn_2": "season:autumn",
     "hall": "once hall:1",
-    "mistling": "once mistling"
+    "mistling": "once mistling",
+    "five_1": "",
+    "five_2": "",
+    "five_3": "",
+    "five_4": "hour:day",
+    "five_5": "season:spring",
+    "five_6": "season:winter",
+    "five_7": "with:patter",
+    "five_8": "with:whorl",
+    "five_9": "friend:5",
+    "five_10": "once ownmail",
+    "five_11": "once isles:8",
+    "five_12": "friend:12"
   },
   "patter": {
     "isle": "once isles:2",
@@ -250,7 +334,19 @@
     "snow": "snow",
     "hall": "once hall:1",
     "mistling": "once mistling",
-    "hum": "rain"
+    "hum": "rain",
+    "five_1": "",
+    "five_2": "",
+    "five_3": "",
+    "five_4": "hour:dawn",
+    "five_5": "hour:evening",
+    "five_6": "season:autumn",
+    "five_7": "with:frond",
+    "five_8": "with:nightpost",
+    "five_9": "friend:5",
+    "five_10": "once belltune",
+    "five_11": "once mended:1",
+    "five_12": "friend:12"
   },
   "harmony": {
     "isle": "once isles:3",
@@ -276,6 +372,18 @@
     "winter_2": "season:winter",
     "snow": "snow",
     "hall": "once hall:1",
-    "mistling": "once mistling"
+    "mistling": "once mistling",
+    "five_1": "",
+    "five_2": "",
+    "five_3": "",
+    "five_4": "hour:evening",
+    "five_5": "season:summer",
+    "five_6": "season:autumn",
+    "five_7": "with:burr",
+    "five_8": "with:whorl",
+    "five_9": "once belltune",
+    "five_10": "once mended:1",
+    "five_11": "once hall:3",
+    "five_12": "friend:12"
   }
 }

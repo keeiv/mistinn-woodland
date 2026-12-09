@@ -47,6 +47,12 @@ public final class WoodlandItems {
 
 	/** 素布: to draw on. */
 	public static final Item CLOTH = register("cloth", Item::new, new Item.Properties());
+	/** A piece of something old. */
+	public static final Item SHARD = register("shard", Item::new, new Item.Properties());
+	/** Only ever lies on the ground: a patch with something in it. */
+	public static final Item LOOSE_EARTH = register("loose_earth", Item::new, new Item.Properties());
+	/** Paper for the bell's own tune. */
+	public static final Item BELL_SCORE = register("bell_score", Item::new, new Item.Properties().stacksTo(1));
 	/** What lies about on the isles. */
 	public static final Item SEA_GLASS = register("sea_glass", Item::new, new Item.Properties());
 	public static final Item DRIFTWOOD = register("driftwood", Item::new, new Item.Properties());
@@ -151,6 +157,8 @@ public final class WoodlandItems {
 		DISHES.values().forEach(output::accept);
 		MATERIALS.forEach(output::accept);
 		output.accept(CLOTH);
+		output.accept(SHARD);
+		output.accept(BELL_SCORE);
 		output.accept(SEA_GLASS);
 		output.accept(DRIFTWOOD);
 		output.accept(ISLE_BAMBOO);

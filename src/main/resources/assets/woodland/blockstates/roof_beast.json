@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/roof_beast"
+    },
+    "facing=east": {
+      "model": "woodland:block/roof_beast",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/roof_beast",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/roof_beast",
+      "y": 270
+    }
+  }
+}

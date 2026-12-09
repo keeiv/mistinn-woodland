@@ -3,6 +3,7 @@ package life.shizune.woodland.nature;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import life.shizune.woodland.guest.Mending;
 import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
@@ -17,6 +18,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
@@ -35,6 +37,8 @@ public final class Nature {
 	private static final int INSECTS = 7;
 	private static final int LYING = 9;
 	private static final int SHADOWS = 6;
+	private static final int SUNK = 7;
+	private static final int PATCHES = 2;
 	private static final double AROUND = 40.0;
 
 	private Nature() {
@@ -58,7 +62,8 @@ public final class Nature {
 		AABB near = player.getBoundingBox().inflate(AROUND, 24.0, AROUND);
 		List<WildEntity> wild = level.getEntitiesOfClass(WildEntity.class, near);
 		long lying = wild.stream().filter(w -> w.move() == Species.Move.LIE).count();
-		if (wild.size() - lying < INSECTS) {
+		long sunk = wild.stream().filter(w -> w.move() == Species.Move.SUNK).count();
+		if (wild.size() - lying - sunk < INSECTS) {
 			send(level, player, Species.Kind.INSECT);
 		}
 		if (lying < LYING) {
@@ -69,6 +74,10 @@ public final class Nature {
 			}
 		}
 		bottle(level, player, wild);
+		earth(level, player, wild);
+		if (sunk < SUNK && Isles.here(level)) {
+			sink(level, player);
+		}
 		if (level.getEntitiesOfClass(ShadowEntity.class, near).size() < SHADOWS) {
 			for (int tries = 0; tries < 6; tries++) {
 				if (send(level, player, Species.Kind.FISH)) {
@@ -100,7 +109,7 @@ public final class Nature {
 	private static List<Species> adrift(final Level level, final IsleKind isle, final Species.Kind kind) {
 		List<Species> about = new ArrayList<>(about(level, isle.akin, kind));
 		for (Species species : Species.all()) {
-			if (species.kind() == kind && species.isles().contains(isle.id()) && species.about(level)) {
+			if (species.kind() == kind && species.move() != Species.Move.SUNK && species.isles().contains(isle.id()) && species.about(level)) {
 				about.addAll(Collections.nCopies(3 + about.size() / 4, species));
 			}
 		}
@@ -127,11 +136,38 @@ public final class Nature {
 		if (species.move() == Species.Move.SWIM) {
 			return water && level.addFreshEntity(ShadowEntity.of(level, species, spot.add(0.0, -0.45, 0.0)));
 		}
-		if (water != (species.move() == Species.Move.SKATE)) {
+		if (species.move() == Species.Move.SUNK || water != (species.move() == Species.Move.SKATE)) {
 			return false;
 		}
 		double up = species.move() == Species.Move.FLUTTER ? 1.0 : species.move() == Species.Move.SKATE ? -0.1 : 0.0;
 		return level.addFreshEntity(WildEntity.of(level, species, new ItemStack(WoodlandItems.SPECIES.get(species.id())), spot.add(0.0, up, 0.0)));
+	}
+
+	/** Puts one of those that live on the sea floor where it belongs: deep enough to dive for, and not too deep to find. */
+	private static void sink(final ServerLevel level, final Player player) {
+		Vec3 spot = spot(level, player, 5.0, 30.0);
+		if (spot == null) {
+			return;
+		}
+		Isle isle = Isle.at(spot.x);
+		int floor = isle.ground(Mth.floor(spot.x), Mth.floor(spot.z));
+		List<Species> about = Species.all().stream().filter(s -> s.move() == Species.Move.SUNK && s.isles().contains(isle.kind().id()) && s.about(level)).toList();
+		if (ValleyShape.WATER - floor >= 3 && ValleyShape.WATER - floor <= 10 && !about.isEmpty()) {
+			Species species = about.get(level.getRandom().nextInt(about.size()));
+			level.addFreshEntity(WildEntity.of(level, species, new ItemStack(WoodlandItems.SPECIES.get(species.id())), new Vec3(spot.x, floor + 1.0, spot.z)));
+		}
+	}
+
+	/** Loose earth: on grass or sand, a couple of patches at a time, until somebody has had their share of the day. */
+	private static void earth(final ServerLevel level, final Player player, final List<WildEntity> near) {
+		if (!Mending.more(player) || level.getRandom().nextInt(5) > 0 || near.stream().filter(w -> w.item().is(WoodlandItems.LOOSE_EARTH)).count() >= PATCHES) {
+			return;
+		}
+		Vec3 spot = spot(level, player, 8.0, 30.0);
+		if (spot != null && level.getBlockState(BlockPos.containing(spot)).canBeReplaced() && (level.getBlockState(BlockPos.containing(spot).below()).is(BlockTags.SUBSTRATE_OVERWORLD)
+			|| level.getBlockState(BlockPos.containing(spot).below()).is(BlockTags.SAND))) {
+			level.addFreshEntity(WildEntity.material(level, new ItemStack(WoodlandItems.LOOSE_EARTH), spot));
+		}
 	}
 
 	/** Once a day the water brings everybody a bottle, somewhere along a bank. */

@@ -60,6 +60,11 @@ public final class Footprints {
 		for (int many : new int[] {1, 10, 25, 50}) {
 			valley(all, "word" + many, l -> l.many("name/") >= many);
 		}
+		counted(all, "shard", "shards", 1, 30);
+		person(all, "mended1", p -> Valley.of(p).many("mended/") > 0);
+		person(all, "mended12", p -> Valley.of(p).many("mended/") >= Mending.THINGS.size());
+		person(all, "belltune", p -> Valley.of(p).count("belltune") > 0);
+		person(all, "dived", p -> Species.all().stream().anyMatch(s -> s.move() == Species.Move.SUNK && Valley.of(p).has("met/" + s.id())));
 		person(all, "ownread1", p -> Valley.of(p).count("ownread") > 0);
 		valley(all, "word84", l -> l.many("name/") >= Species.all().size());
 		for (int i = 1; i < Zone.values().length; i++) {

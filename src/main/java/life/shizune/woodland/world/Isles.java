@@ -62,7 +62,7 @@ public final class Isles {
 	private static final int WORDS = 12;
 	private static final int LONGEST = 16;
 	private static final double CLOSE = 9.0;
-	private static final ResourceKey<Level> ADRIFT = ResourceKey.create(Registries.DIMENSION, Woodland.id("adrift"));
+	public static final ResourceKey<Level> ADRIFT = ResourceKey.create(Registries.DIMENSION, Woodland.id("adrift"));
 	/** Where the raft lies at home. */
 	private static final BlockPos RAFT = new BlockPos(17, Isle.WATER, 11);
 

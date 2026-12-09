@@ -82,6 +82,7 @@ public final class Errands {
 			case "mistname", "miststay" -> Mistlings.answer(player, ask.what(), ask.about());
 			case "sail", "islename" -> Isles.answer(player, ask.what(), ask.about());
 			case "post" -> OwnLetter.post(player, ask.about(), many - 1);
+			case "belltune" -> BellTune.write(player, ask.about());
 			case "draw" -> EaselBlock.drawn(player, ask.about(), many);
 			case "gesture" -> Gestures.made(player, ask.about());
 			case "note" -> Music.note(player, many - 1);
@@ -91,7 +92,7 @@ public final class Errands {
 					Brewing.brewed(player, kettle, many - 1);
 				}
 			}
-			case "gift", "want", "other", "hide", "work", "shop", "house", "more", "tune", "tuned", "brew" -> {
+			case "gift", "want", "other", "hide", "work", "shop", "house", "more", "tune", "tuned", "brew", "mend" -> {
 				GuestEntity guest = near(player, ask.about());
 				if (guest != null) {
 					guest.listen(player);
@@ -124,6 +125,7 @@ public final class Errands {
 			case "shop" -> openShop(player);
 			case "tune" -> Music.lesson(player);
 			case "tuned" -> Music.learned(player, guest);
+			case "mend" -> Mending.mend(player, guest);
 			case "brew" -> Show.to(player, Show.BREW, "", List.of());
 			case "house" -> Show.to(player, Show.HOUSE, "", List.of());
 			default -> talk(player, guest);
@@ -213,6 +215,9 @@ public final class Errands {
 			}
 			if (kind == GuestKind.KETTLE) {
 				options.add("brew");
+				if (Mending.could(player)) {
+					options.add("mend");
+				}
 			}
 			options.add("want");
 			options.add("gift");

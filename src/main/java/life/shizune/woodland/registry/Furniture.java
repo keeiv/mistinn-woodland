@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import life.shizune.woodland.draw.EaselBlock;
+import life.shizune.woodland.guest.Mending;
 import life.shizune.woodland.home.CharmBlock;
 import life.shizune.woodland.home.DisplayBlock;
 import life.shizune.woodland.home.HomeBlock;
@@ -112,6 +113,10 @@ public final class Furniture {
 		plain("bamboo_mat", SoundType.BAMBOO, 0, 16, 1);
 		plain("bamboo_screen", SoundType.BAMBOO, 0, 16, 16);
 		plain("station_sign", SoundType.WOOD, 0, 14, 16);
+		for (String thing : Mending.THINGS) {
+			boolean flat = thing.equals("ink_stone") || thing.equals("foot_warmer") || thing.equals("wave_bowl");
+			plain(thing, SoundType.DECORATED_POT, thing.equals("mist_censer") ? 4 : 0, flat ? 10 : 8, thing.equals("ink_stone") ? 3 : flat ? 7 : 13);
+		}
 		add("easel", EaselBlock::new, SoundType.WOOD);
 		shadows("shadow_lamp", 9, 7.0);
 		shadows("great_shadow_lamp", 34, 9.0);

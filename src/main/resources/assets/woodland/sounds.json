@@ -81,5 +81,61 @@
       "woodland:flute"
     ],
     "subtitle": "subtitles.woodland.flute"
+  },
+  "music.dawn": {
+    "sounds": [
+      {
+        "name": "woodland:music/dawn",
+        "stream": true
+      }
+    ]
+  },
+  "music.evening": {
+    "sounds": [
+      {
+        "name": "woodland:music/evening",
+        "stream": true
+      }
+    ]
+  },
+  "music.rain": {
+    "sounds": [
+      {
+        "name": "woodland:music/rain",
+        "stream": true
+      }
+    ]
+  },
+  "music.snow": {
+    "sounds": [
+      {
+        "name": "woodland:music/snow",
+        "stream": true
+      }
+    ]
+  },
+  "music.isle": {
+    "sounds": [
+      {
+        "name": "woodland:music/isle",
+        "stream": true
+      }
+    ]
+  },
+  "music.under": {
+    "sounds": [
+      {
+        "name": "woodland:music/under",
+        "stream": true
+      }
+    ]
+  },
+  "music.home": {
+    "sounds": [
+      {
+        "name": "woodland:music/home",
+        "stream": true
+      }
+    ]
   }
 }

@@ -44,6 +44,8 @@ public record Show(String what, String about, List<Component> lines, List<String
 	public static final String ISLES = "isles";
 	/** Paper at the letterbox. */
 	public static final String WRITE = "write";
+	/** Paper for the bell: about is the tune it has. */
+	public static final String BELLTUNE = "belltune";
 	/** The easel: about is the drawing to go on with, its cells and then its title. */
 	public static final String EASEL = "easel";
 	/** Somebody makes a gesture: about is which, the option whose it is. */

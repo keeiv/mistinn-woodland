@@ -143,7 +143,7 @@ public final class Groundcover {
 					}
 				}
 				case AUTUMN -> {
-					if (shaded && dice % 5 < 3 && !level.getBlockState(top.below()).is(Blocks.SPRUCE_LEAVES) && level.getBlockState(ground.below()).is(BlockTags.DIRT)) {
+					if (shaded && dice % 5 < 3 && !level.getBlockState(top.below()).is(Blocks.SPRUCE_LEAVES) && level.getBlockState(ground.below()).is(BlockTags.SUBSTRATE_OVERWORLD)) {
 						lay(level, ground, scattered(Blocks.LEAF_LITTER, dice));
 					}
 				}

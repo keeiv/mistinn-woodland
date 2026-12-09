@@ -118,6 +118,11 @@ public final class Talk {
 			case "hall" -> Hall.stage(valley) >= Integer.parseInt(value);
 			case "isles" -> Valley.of(player.level()).count(Isles.FOUND) >= Integer.parseInt(value);
 			case "mistling" -> Valley.of(player).has(Mistlings.OURS);
+			case "mended" -> Valley.of(player).many("mended/") >= Integer.parseInt(value);
+			case "drawn" -> Valley.of(player).count("drawn") > 0;
+			case "dived" -> Valley.of(player).has("step/dived");
+			case "belltune" -> !BellTune.of(valley).equals(BellTune.NONE);
+			case "ownmail" -> Valley.of(player).count("posted") > 0;
 			case "owed" -> valley.count(Homestead.OWED) > 0;
 			case "home" -> valley.has(Valley.HOME);
 			case "before" -> !valley.has(Valley.HOME);

@@ -6,6 +6,7 @@ import com.mojang.math.Axis;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.nature.Species;
 import life.shizune.woodland.nature.WildEntity;
+import life.shizune.woodland.registry.WoodlandItems;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -29,6 +30,7 @@ public final class WildRenderer extends EntityRenderer<WildEntity, WildRenderer.
 		Species.Move move = Species.Move.LIE;
 		float turn;
 		float fold;
+		float size;
 		float hop;
 		boolean glows;
 	}
@@ -55,6 +57,7 @@ public final class WildRenderer extends EntityRenderer<WildEntity, WildRenderer.
 		float age = state.ageInTicks + wild.getId() * 7;
 		boolean moving = wild.position().distanceToSqr(wild.xOld, wild.yOld, wild.zOld) > 1.0E-5;
 		state.fold = state.move == Species.Move.FLUTTER ? (moving ? 0.25F + 0.75F * (0.5F + 0.5F * Mth.sin(age * 0.9F)) : 0.75F + 0.25F * Mth.sin(age * 0.12F)) * 1.2F : 0.0F;
+		state.size = wild.item().is(WoodlandItems.LOOSE_EARTH) ? 1.6F : 1.0F;
 		state.hop = state.move == Species.Move.HOP && moving ? Math.abs(Mth.sin(age * 0.35F)) * 0.35F : 0.0F;
 	}
 
@@ -63,7 +66,10 @@ public final class WildRenderer extends EntityRenderer<WildEntity, WildRenderer.
 		pose.pushPose();
 		pose.translate(0.0F, 0.04F + state.hop, 0.0F);
 		pose.rotate(Axis.YP.rotationDegrees(-state.turn));
-		int light = state.glows ? LightCoordsUtil.FULL_BRIGHT : state.lightCoords;
+		pose.scale(state.size, 1.0F, state.size);
+		// what lies on the sea floor has a little light of its own
+		int dim = state.move == Species.Move.SUNK ? LightCoordsUtil.pack(Math.max(9, LightCoordsUtil.block(state.lightCoords)), LightCoordsUtil.sky(state.lightCoords)) : state.lightCoords;
+		int light = state.glows ? LightCoordsUtil.FULL_BRIGHT : dim;
 		half(state, pose, collector, light, -1.0F);
 		half(state, pose, collector, light, 1.0F);
 		pose.popPose();

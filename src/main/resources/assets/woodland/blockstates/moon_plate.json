@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/moon_plate"
+    },
+    "facing=east": {
+      "model": "woodland:block/moon_plate",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/moon_plate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/moon_plate",
+      "y": 270
+    }
+  }
+}

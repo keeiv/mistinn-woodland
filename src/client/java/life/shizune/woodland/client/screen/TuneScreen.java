@@ -27,7 +27,7 @@ public final class TuneScreen extends Screen {
 	private static final int PAD = 40;
 	private static final int BEAT = 9;
 	private static final int FIRST = 3;
-	private static final int[] INKS = {0xFFD9825B, 0xFFE8C46A, 0xFF8FC98A, 0xFF7FB6C9, 0xFFB79AD6};
+	static final int[] INKS = {0xFFD9825B, 0xFFE8C46A, 0xFF8FC98A, 0xFF7FB6C9, 0xFFB79AD6};
 
 	private final String about;
 	private final String notes;

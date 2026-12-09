@@ -47,6 +47,7 @@ public final class Music {
 	}
 
 	static void init() {
+		BellTune.init();
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			PLAYED.clear();
 			LESSONS.clear();

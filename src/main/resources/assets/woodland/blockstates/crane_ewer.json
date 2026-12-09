@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/crane_ewer"
+    },
+    "facing=east": {
+      "model": "woodland:block/crane_ewer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/crane_ewer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/crane_ewer",
+      "y": 270
+    }
+  }
+}

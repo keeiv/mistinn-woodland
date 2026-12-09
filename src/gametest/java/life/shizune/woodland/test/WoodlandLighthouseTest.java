@@ -2,6 +2,7 @@ package life.shizune.woodland.test;
 
 import life.shizune.woodland.client.FarBell;
 import life.shizune.woodland.client.FarLight;
+import life.shizune.woodland.client.Notices;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.Talk;
 import life.shizune.woodland.state.Valley;
@@ -9,6 +10,7 @@ import life.shizune.woodland.world.Places;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.contents.TranslatableContents;
 
 /** The lighthouse out at sea is dark until word comes from the inn; after that it is lit on most clear nights. */
 public class WoodlandLighthouseTest implements FabricClientGameTest {
@@ -40,6 +42,10 @@ public class WoodlandLighthouseTest implements FabricClientGameTest {
 			visit.command("time set " + (night * 24000L + 14600L));
 			context.waitTicks(10);
 			context.waitFor(mc -> FarBell.ringing(), 100);
+			context.waitTicks(20);
+			visit.photo("lighthouse_answer");
+			ValleyVisit.check(context.computeOnClient(mc -> Notices.today().stream().anyMatch(n -> n.getContents() instanceof TranslatableContents t
+				&& t.getKey().equals("notice.woodland.farbell"))), "and a note says where to look");
 			context.waitFor(mc -> !FarBell.ringing(), 400);
 			ValleyVisit.check(visit.server(p -> Valley.of(p).has(FarBell.ANSWERED)), "the far bell answers the first night it is lit");
 			visit.command("time set " + (night * 24000L + 16000L));

@@ -2517,6 +2517,7 @@
   "goal.woodland.sky": "抬頭看看天空",
   "goal.woodland.cake": "這幾天是%s的日子，帶一塊蛋糕去",
   "goal.woodland.caller": "火邊來了一位過路的：%s。去打聲招呼",
+  "notice.woodland.farbell": "海那邊傳來鐘聲。往西南方的天邊看，燈塔亮了。",
   "talk.woodland.whorl.bring": "「書裡寫到一樣東西，我忘了它的重量。能不能帶 %s 個%s來？我放在手上想一想。」",
   "talk.woodland.whorl.show": "「有個字我唸了一輩子，卻沒好好看過。%s。讓我看一眼就好，看完你帶走。」",
   "talk.woodland.whorl.shown": "「啊。」牠看了很久，然後把書上一個點塗掉，重新點在旁邊一點點的地方。「現在對了。」",

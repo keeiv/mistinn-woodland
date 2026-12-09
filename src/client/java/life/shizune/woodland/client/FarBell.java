@@ -57,6 +57,7 @@ public final class FarBell {
 			// the first night the lighthouse is lit again, early in the evening, the far bell answers the valley's
 			ClientPlayNetworking.send(new Ask("farbell", "", 1));
 			start(mc, day);
+			Notices.add(Component.translatable("notice.woodland.farbell"));
 		}
 	}
 

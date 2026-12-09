@@ -2517,6 +2517,7 @@
   "goal.woodland.sky": "Look up at the sky",
   "goal.woodland.cake": "It is %s's day: bring a cake",
   "goal.woodland.caller": "Somebody has stopped by the fire: go and say hello to %s",
+  "notice.woodland.farbell": "A bell from across the sea. Look south-west, low in the sky: the lighthouse is lit.",
   "talk.woodland.whorl.bring": "\"The book mentions a thing, and I have forgotten how heavy it is. Could you bring me %s of %s? I should like to hold it and think.\"",
   "talk.woodland.whorl.show": "\"There is one I have read aloud all my life and never properly looked at: %s. One look will do. You take it home again.\"",
   "talk.woodland.whorl.shown": "\"Ah.\" The snail looks for a long while, then rubs out one dot in the book and puts it back a hair to the left. \"Now it is right.\"",

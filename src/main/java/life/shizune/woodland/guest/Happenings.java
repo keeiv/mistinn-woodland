@@ -3,6 +3,7 @@ package life.shizune.woodland.guest;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
+import life.shizune.woodland.net.Show;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
@@ -146,8 +147,8 @@ public final class Happenings {
 		if (person.count("happen/told") != today) {
 			Valley.change(player, l -> l.with("happen/told", today));
 			Zone zone = lively(level);
-			player.sendSystemMessage(Component.translatable("message.woodland.happen." + kind.id(),
-				zone == null ? "" : Component.translatable("place.woodland." + zone.getSerializedName())), false);
+			Show.notice(player, Component.translatable("message.woodland.happen." + kind.id(),
+				zone == null ? "" : Component.translatable("place.woodland." + zone.getSerializedName())));
 		}
 		if (kind == Kind.TASTING && Rounds.teaHour(Almanac.hour(level)) && person.count("happen/tasted") != today
 			&& player.blockPosition().closerThan(Places.FIRE, 8.0)) {
@@ -161,9 +162,9 @@ public final class Happenings {
 				return unknown.isEmpty() ? tasted : tasted.with("recipe/" + Goods.id(dish));
 			});
 			Story.give(player, new ItemStack(dish));
-			player.sendSystemMessage(Component.translatable("message.woodland.happen.tasted", new ItemStack(dish).getHoverName()), false);
+			Show.notice(player, Component.translatable("message.woodland.happen.tasted", new ItemStack(dish).getHoverName()));
 			if (!unknown.isEmpty()) {
-				player.sendSystemMessage(Component.translatable("message.woodland.happen.learned", new ItemStack(dish).getHoverName()), false);
+				Show.notice(player, Component.translatable("message.woodland.happen.learned", new ItemStack(dish).getHoverName()));
 			}
 		}
 	}

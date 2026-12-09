@@ -157,7 +157,7 @@ public final class Journal {
 		if (bells == 5 && !Valley.of(player).has("journal/globe")) {
 			Valley.change(player, l -> l.with("journal/globe"));
 			Story.give(player, new ItemStack(Furniture.of("valley_globe").asItem()));
-			player.sendSystemMessage(Component.translatable("message.woodland.journal.globe"), false);
+			Show.notice(player, Component.translatable("message.woodland.journal.globe"));
 		}
 	}
 }

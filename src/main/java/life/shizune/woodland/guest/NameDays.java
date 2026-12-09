@@ -59,7 +59,7 @@ public final class NameDays {
 		Valley.change(player, l -> l.with("morning", today).with("came", l.count("came") == 0 ? today : l.count("came")));
 		for (GuestKind kind : GuestKind.values()) {
 			if (Math.floorMod(today - 1, YEAR) == of(kind) && open(player.level(), person, kind)) {
-				player.sendSystemMessage(Component.translatable("message.woodland.nameday", Component.translatable("guest.woodland." + kind.id())), false);
+				Show.notice(player, Component.translatable("message.woodland.nameday", Component.translatable("guest.woodland." + kind.id())));
 			}
 		}
 		int years = person.count("came") == 0 ? 0 : (today - person.count("came")) / YEAR;

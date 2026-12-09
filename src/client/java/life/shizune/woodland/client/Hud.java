@@ -115,6 +115,7 @@ public final class Hud {
 		}
 		if (mc.gui.screen() == null) {
 			FirstSteps.draw(g, mc.font, mc);
+			Notices.draw(g, mc.font);
 		}
 		Component shadow = ShadowLampRenderer.read();
 		if (shadow != null && mc.gui.screen() == null) {

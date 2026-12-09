@@ -144,7 +144,7 @@ public final class Callers {
 	private static void come(final MinecraftServer server, final int next) {
 		Valley.change(server, l -> l.with("caller", next).with("callerlast", next).with("callers", l.count("callers") + 1));
 		Component news = Component.translatable("message.woodland.caller", Component.translatable("guest.woodland." + Caller.values()[next - 1].id()));
-		server.getPlayerList().getPlayers().forEach(p -> p.sendSystemMessage(news));
+		server.getPlayerList().getPlayers().forEach(p -> Show.notice(p, news));
 	}
 
 	/** Where it stays: near the fire, where the ground is still as it was. */

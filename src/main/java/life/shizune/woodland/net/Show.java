@@ -52,6 +52,8 @@ public record Show(String what, String about, List<Component> lines, List<String
 	public static final String GESTURE = "gesture";
 	/** Lines told over the world, one after another. */
 	public static final String TALE = "tale";
+	/** News of the day, on a card at the corner of the screen: somebody has come, the wind has got up, a contest is on. */
+	public static final String NOTICE = "notice";
 
 	public static final Type<Show> TYPE = new Type<>(Woodland.id("show"));
 	public static final StreamCodec<RegistryFriendlyByteBuf, Show> CODEC = StreamCodec.composite(
@@ -69,6 +71,15 @@ public record Show(String what, String about, List<Component> lines, List<String
 	public static void to(final ServerPlayer player, final String what, final String about, final List<Component> lines, final String... options) {
 		if (ServerPlayNetworking.canSend(player, TYPE)) {
 			ServerPlayNetworking.send(player, new Show(what, about, lines, List.of(options)));
+		}
+	}
+
+	/** A piece of news for somebody: on a card for those who can show one, in the chat for those who cannot. */
+	public static void notice(final ServerPlayer player, final Component news) {
+		if (ServerPlayNetworking.canSend(player, TYPE)) {
+			ServerPlayNetworking.send(player, new Show(NOTICE, "", List.of(news), List.of()));
+		} else {
+			player.sendSystemMessage(news);
 		}
 	}
 

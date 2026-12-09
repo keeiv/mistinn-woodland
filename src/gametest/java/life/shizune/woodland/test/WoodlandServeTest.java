@@ -5,11 +5,13 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
+import life.shizune.woodland.client.title.ModeSelectScreen;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.world.Places;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -33,7 +35,10 @@ public final class WoodlandServeTest implements FabricClientGameTest {
 		properties.setProperty("level-type", "woodland:valley");
 		properties.setProperty("level-name", "served");
 		properties.setProperty("spawn-protection", "0");
-		try (TestDedicatedServerContext server = context.worldBuilder().createServer(properties)) {
+		// the world is made on the client's own screen, so it is there that the valley is chosen, as a player chooses it
+		TestWorldBuilder valley = context.worldBuilder().adjustSettings(state -> state.getNormalPresetList().stream()
+			.filter(type -> type.preset() != null && type.preset().is(ModeSelectScreen.PRESET)).findFirst().ifPresent(state::setWorldType));
+		try (TestDedicatedServerContext server = valley.createServer(properties)) {
 			try (ValleyVisit visit = new ValleyVisit(context, server)) {
 				ValleyVisit.check(visit.server(p -> p.level().getServer().isDedicatedServer() && !Valley.of(p.level()).has(Valley.FREE)), "a story valley on a dedicated server");
 				ValleyVisit.check(visit.server(p -> p.position().distanceTo(Vec3.atBottomCenterOf(Places.ARRIVAL)) < 6.0), "somebody new arrives where one arrives");

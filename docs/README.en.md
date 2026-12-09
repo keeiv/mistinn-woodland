@@ -147,6 +147,8 @@ You need Minecraft Java 26.3, [Fabric Loader](https://fabricmc.net/use/installer
 
 ### The first day
 
+A small "Your first day" card in the top-left corner says one thing at a time, with an arrow towards where it is done. It goes away once you have opened the notebook.
+
 1. Follow the path to the bent tree. Right-click the bell with its heart in your hand, then ring it.
 2. Pick up something nobody can name, or catch a fish, or wait for an insect.
 3. Take it to the desk in the House of Names and right-click. The first word is back.

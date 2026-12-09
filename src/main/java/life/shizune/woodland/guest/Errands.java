@@ -87,6 +87,7 @@ public final class Errands {
 			case "draw" -> EaselBlock.drawn(player, ask.about(), many);
 			case "gesture" -> Gestures.made(player, ask.about());
 			case "note" -> Music.note(player, many - 1);
+			case "opened" -> Valley.change(player, l -> l.with(Valley.READ_BOOK));
 			case "brewed" -> {
 				GuestEntity kettle = near(player, "kettle");
 				if (kettle != null) {

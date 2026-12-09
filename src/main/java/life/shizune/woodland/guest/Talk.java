@@ -25,6 +25,7 @@ import life.shizune.woodland.world.Hall;
 import life.shizune.woodland.world.House;
 import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.Store;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import org.jspecify.annotations.Nullable;
@@ -35,6 +36,8 @@ import org.jspecify.annotations.Nullable;
  * does not come back within three days, so nobody says the same thing twice in a row.
  */
 public final class Talk {
+	/** How far ahead of everything else a word about what somebody holds comes. */
+	private static final int HELD = 10;
 	/** How many days without a word count as a good while. */
 	public static final int AWAY = 7;
 	/** What a line about the day itself is conditioned on. */
@@ -44,6 +47,11 @@ public final class Talk {
 
 	/** One line: its place in the language files, and when it fits. */
 	public record Line(String id, List<String> when) {
+		/** How particular it is: the more it asks of the moment, the sooner it is said; what is in hand now, soonest. */
+		public int weight() {
+			return this.when.size() + (this.when.stream().anyMatch(c -> c.startsWith("hold:")) ? HELD : 0);
+		}
+
 		/** Everyday chat: said on any day, at most once somebody else it speaks of is about. */
 		public boolean everyday() {
 			return this.when.stream().allMatch(c -> c.startsWith("with:"));
@@ -124,7 +132,7 @@ public final class Talk {
 			int heard = person.count("heard/" + kind.id() + "." + line.id);
 			boolean rested = heard == 0 || !line.when.contains("once") && today + 1 - heard >= REST_DAYS;
 			if (rested && line.when.stream().allMatch(c -> fits(c, player, kind))
-				&& (best == null || line.when.size() > best.when.size() || line.when.size() == best.when.size() && heard < bestHeard)) {
+				&& (best == null || line.weight() > best.weight() || line.weight() == best.weight() && heard < bestHeard)) {
 				best = line;
 				bestHeard = heard;
 			}
@@ -179,6 +187,7 @@ public final class Talk {
 			case "belltune" -> !BellTune.of(valley).equals(BellTune.NONE);
 			case "ownmail" -> Valley.of(player).count("posted") > 0;
 			case "letter" -> Valley.of(player).count("letter/" + value) > 0;
+			case "hold" -> BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem()).getPath().equals(value);
 			case "owed" -> valley.count(Homestead.OWED) > 0;
 			case "home" -> valley.has(Valley.HOME);
 			case "before" -> !valley.has(Valley.HOME);

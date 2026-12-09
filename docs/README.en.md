@@ -113,7 +113,7 @@ Now you have come back. Your name is sewn into the lining of your coat, and in y
 | Five evenings | Leaves, the Snow Bell, Sparks, Paper Boats and Singing. They happen when you want one, so there is nothing to miss. |
 | Waterside Day and Grass Day | On the fifth day of every season, who can catch the three hardest things to come by. The best takes a cup home. |
 | The Valley Journal | On the last day of every season Whorl gives the valley a number of bells, and writes down one wish. |
-| Small things of the day | On about one day in two: Burr's stall a fifth cheaper, one part of the valley busier than usual, or a taste of something new from Kettle at tea. The morning says so, and so does the notebook. |
+| Small things of the day | On about one day in two: Burr's stall a fifth cheaper, one part of the valley busier than usual, a wind that blows in twice as much to pick up, or a taste of something new from Kettle at tea. The morning says so, and so does the notebook. |
 | Letters | The guests write to you, and you can write to yourself: for tomorrow, next week, next month, a rainy day or some day. |
 | Music | Learn six short songs that make things happen when you play them on the flute, write the bell a tune, and put on the shell gramophone at home. |
 | Drawing | Paint a cloth at the easel, then hang it up or lay it on the floor. |

@@ -5,6 +5,8 @@ import java.util.Set;
 import life.shizune.woodland.Woodland;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -35,6 +37,11 @@ public final class Voices {
 	/** The guests who have been drawn, whose picture stands by their words. */
 	private static final Set<String> DRAWN = Set.of("whorl", "burr", "ringlet", "longreed", "frond", "kettle", "nightpost", "patter", "harmony");
 
+	/** The note sounding now, to be stopped by the next. */
+	private static @Nullable SoundInstance last;
+	/** The fewest ticks between two notes: never more than ten a second. */
+	static final int GAP = 2;
+
 	private Voices() {
 	}
 
@@ -61,9 +68,17 @@ public final class Voices {
 		};
 	}
 
-	/** Sounds one letter, a little higher or lower by which letter it is, so a line has a tune of its own. */
+	/**
+	 * Sounds one letter, a little higher or lower by which letter it is, so a line has a tune of its own. The note before
+	 * is stopped as this one starts: each is short and clear, and their tails never pile up into a hum.
+	 */
 	public static void say(final Voice voice, final char c) {
 		float wobble = 0.9F + (c * 7 % 11) * 0.02F;
-		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(voice.sound().value(), voice.pitch() * wobble, voice.volume()));
+		SoundManager sounds = Minecraft.getInstance().getSoundManager();
+		if (last != null) {
+			sounds.stop(last);
+		}
+		last = SimpleSoundInstance.forUI(voice.sound().value(), voice.pitch() * wobble, voice.volume());
+		sounds.play(last);
 	}
 }

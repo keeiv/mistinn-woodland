@@ -178,7 +178,8 @@ public final class Plaque extends AbstractButton {
 		g.pose().popMatrix();
 		if (tall) {
 			g.text(font, this.under, x + 10, y + ht - 17, soft, false);
-		} else if (font.width(this.getMessage()) + font.width(this.under) + 34 + ht <= w) {
+		} else if (Math.round(font.width(this.getMessage()) * scale) + font.width(this.under) + 34 + ht <= w) {
+			// the name is drawn larger than the font's own size: it is measured as drawn
 			// left of the woodcut
 			g.text(font, this.under, x + w - 12 - ht - font.width(this.under), nameY, soft, false);
 		}

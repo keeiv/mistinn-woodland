@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.function.Supplier;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.client.Notices;
 import life.shizune.woodland.client.notebook.Goals;
 import life.shizune.woodland.client.notebook.NotebookScreen;
 import life.shizune.woodland.client.screen.Lines;
@@ -201,18 +202,25 @@ public final class WoodlandPauseScreen extends PauseScreen {
 		int y = BAR + 14 + h;
 		g.text(this.font, this.today(), EDGE + 2, y, SOFT, true);
 		y += 18;
-		List<Component> goals = Goals.now();
-		if (goals.isEmpty()) {
-			return;
+		int width = Math.min(220, room - 10);
+		// with news today, fewer things to do are listed, so that both have room
+		List<Component> news = Notices.today();
+		y = this.list(g, Component.translatable("pause.woodland.next"), Goals.now(), y, width, news.isEmpty() ? MOST : 2);
+		this.list(g, Component.translatable("pause.woodland.news"), news, y + 6, width, MOST);
+	}
+
+	/** A heading and a few things under it, as far down as there is room; where it stops. */
+	private int list(final GuiGraphicsExtractor g, final Component heading, final List<Component> things, final int top, final int width, final int most) {
+		int y = top;
+		if (things.isEmpty() || y > this.height - 40) {
+			return y;
 		}
 		g.fill(EDGE, y, EDGE + 3, y + 9, AMBER);
-		g.text(this.font, Component.translatable("pause.woodland.next"), EDGE + 8, y, AMBER, true);
+		g.text(this.font, heading, EDGE + 8, y, AMBER, true);
 		y += 15;
-		int width = Math.min(220, room - 10);
-		for (Component goal : goals.subList(0, Math.min(MOST, goals.size()))) {
-			List<String> lines = Lines.of(this.font, goal, width);
+		for (Component thing : things.subList(0, Math.min(most, things.size()))) {
 			g.text(this.font, "·", EDGE + 2, y, SOFT, true);
-			for (String line : lines) {
+			for (String line : Lines.of(this.font, thing, width)) {
 				g.text(this.font, line, EDGE + 10, y, CREAM, true);
 				y += 10;
 			}
@@ -221,5 +229,6 @@ public final class WoodlandPauseScreen extends PauseScreen {
 				break;
 			}
 		}
+		return y;
 	}
 }

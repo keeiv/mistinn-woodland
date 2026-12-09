@@ -89,16 +89,16 @@ final class Goals {
 		if (contest != null) {
 			goals.add(Component.translatable("goal.woodland.contest." + contest.id(), Contest.score(level, person)));
 		}
-		// Whorl can tell what tomorrow brings, as it can tell the weather
+		Caller caller = Caller.here(valley);
+		if (caller != null) {
+			goals.add(Component.translatable("goal.woodland.caller", Component.translatable("guest.woodland." + caller.id())));
+		}
+		// Whorl can tell what tomorrow brings, as it can tell the weather; last, being only a thing to look forward to
 		int day = Almanac.day(level);
 		Happenings.Kind tomorrow = valley.has(Valley.RUNG) && GuestKind.WHORL.here(valley) ? Happenings.on(level, day + 1) : null;
 		if (tomorrow != null) {
 			goals.add(Component.translatable("goal.woodland.happen.tomorrow." + tomorrow.id(),
 				Component.translatable("place.woodland." + Happenings.busy(day + 1).getSerializedName())));
-		}
-		Caller caller = Caller.here(valley);
-		if (caller != null) {
-			goals.add(Component.translatable("goal.woodland.caller", Component.translatable("guest.woodland." + caller.id())));
 		}
 	}
 }

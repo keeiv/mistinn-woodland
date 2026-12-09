@@ -7,6 +7,7 @@ import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.ValleyFolk;
 import life.shizune.woodland.time.Almanac;
+import life.shizune.woodland.time.Season;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -70,9 +71,15 @@ public final class Greetings {
 				continue;
 			}
 			LAST.put(id, ticks);
-			say(folk.getId(), id, Component.translatable("greet.woodland." + id + "." + which(Almanac.hour(mc.level), folk.getRandom().nextInt(4))), SHOWN, -1);
+			boolean rain = mc.level.isRaining() && Almanac.season(mc.level) != Season.WINTER;
+			say(folk.getId(), id, Component.translatable("greet.woodland." + id + "." + which(Almanac.hour(mc.level), folk.getRandom().nextInt(4), rain)), SHOWN, -1);
 			return;
 		}
+	}
+
+	/** The greeting for the weather when it rains, as everybody says something about the rain; else as {@link #which(double, int)}. */
+	public static String which(final double hour, final int roll, final boolean rain) {
+		return rain && roll < 2 ? "rain" : which(hour, roll);
 	}
 
 	/** The time of day's greeting, or now and then something else that is on their mind. */

@@ -247,6 +247,10 @@ Each has one day a year that is theirs. They tell you which when you know each o
 
 Press `G` to wave, bow, sit, dance and so on, ten gestures in all. Guests nearby answer.
 
+Whenever another part of your cottage is finished, Ringlet "just happens" to have timber over and builds a home for a neighbour without one: a chestnut burr, a house on stilts, a teapot, a flowerpot, a lotus leaf and a bell. They go home to sleep when night tea is over.
+
+![Kettle's teapot, Frond's flowerpot, Longreed's house on stilts and Patter's lotus leaf](images/homes.jpg)
+
 The four passers-by can be neighbours too. Ask one to stay and it builds a small house of its own in the valley. It is at home by day and by the fire in the evening, and its wares are always there. Nobody who stays ever moves out.
 
 ![Pocket's stall under the cherry trees, and Skein's woollen house on the meadow](images/nooks.jpg)

@@ -101,6 +101,9 @@ public final class Rounds {
 				return Hall.INSIDE.offset(-4 * turn, 0, -turn);
 			}
 		}
+		if (Homes.late(hour) && Homes.has(kind, valley)) {
+			return Homes.nook(kind).bed();
+		}
 		// around noon every other one drops in on somebody who has stayed in, a different somebody each day
 		if (Visits.today(level) == kind) {
 			return Places.COTTAGE;

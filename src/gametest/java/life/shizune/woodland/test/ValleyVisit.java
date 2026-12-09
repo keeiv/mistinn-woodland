@@ -7,6 +7,8 @@ import java.util.function.Function;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.client.title.ModeSelectScreen;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerConnection;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl;
 import net.minecraft.client.Minecraft;
@@ -15,6 +17,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A valley made the way a player makes one, from the choice of modes, and left the way the test framework leaves its
@@ -24,10 +27,23 @@ import net.minecraft.server.level.ServerPlayer;
 final class ValleyVisit implements AutoCloseable {
 	private static final int OPENING = 2400;
 	private final ClientGameTestContext context;
+	private final @Nullable MinecraftServer far;
+	private final @Nullable TestDedicatedServerConnection line;
 
 	ValleyVisit(final ClientGameTestContext context, final boolean free) {
 		this.context = context;
+		this.far = null;
+		this.line = null;
 		context.runOnClient(mc -> ModeSelectScreen.create(mc, free, false));
+		context.waitFor(mc -> mc.player != null && mc.level != null && mc.gui.screen() == null, OPENING);
+		context.waitTicks(40);
+	}
+
+	/** A valley on a dedicated server, joined over the line. */
+	ValleyVisit(final ClientGameTestContext context, final TestDedicatedServerContext server) {
+		this.context = context;
+		this.far = server.computeOnServer(s -> s);
+		this.line = server.connect();
 		context.waitFor(mc -> mc.player != null && mc.level != null && mc.gui.screen() == null, OPENING);
 		context.waitTicks(40);
 	}
@@ -35,6 +51,8 @@ final class ValleyVisit implements AutoCloseable {
 	/** A valley that is already among the saves. */
 	ValleyVisit(final ClientGameTestContext context, final String world) {
 		this.context = context;
+		this.far = null;
+		this.line = null;
 		context.runOnClient(mc -> mc.createWorldOpenFlows().openWorld(world, () -> {
 			throw new AssertionError("the world would not open");
 		}));
@@ -46,7 +64,7 @@ final class ValleyVisit implements AutoCloseable {
 	<T> T server(final Function<ServerPlayer, T> what) {
 		CompletableFuture<T> done = new CompletableFuture<>();
 		this.context.runOnClient(mc -> {
-			MinecraftServer server = mc.getSingleplayerServer();
+			MinecraftServer server = this.far == null ? mc.getSingleplayerServer() : this.far;
 			server.execute(() -> {
 				try {
 					done.complete(what.apply(server.getPlayerList().getPlayers().getFirst()));
@@ -91,6 +109,10 @@ final class ValleyVisit implements AutoCloseable {
 
 	@Override
 	public void close() {
+		if (this.line != null) {
+			this.line.close();
+			return;
+		}
 		this.context.runOnClient(mc -> {
 			mc.level.disconnect(Component.translatable("menu.savingLevel"));
 			mc.disconnect(new GenericMessageScreen(Component.translatable("menu.savingLevel")), false);

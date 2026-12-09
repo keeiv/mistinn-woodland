@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.Goods;
+import life.shizune.woodland.guest.Happenings;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.state.Valley;
@@ -173,15 +174,20 @@ public final class ShopScreen extends Screen {
 			Component words = Component.translatable("screen.woodland.wanted", new ItemStack(wanted).getHoverName(), Goods.WANTED);
 			g.text(this.font, words, x + this.panelWidth() / 2 - this.font.width(words) / 2, y + 12, Panel.SOFT, false);
 		}
-		Component shift = Component.translatable("screen.woodland.shift");
+		// on Burr's cheap day the corner says so, in place of the hint
+		boolean sale = !this.bench && this.caller == null && Happenings.today(this.minecraft.level) == Happenings.Kind.SALE;
+		Component shift = Component.translatable(sale ? "screen.woodland.shop.sale" : "screen.woodland.shift");
 		int left = this.bench ? 0 : Store.left(Valley.of(this.minecraft.level));
 		Component note = this.caller != null ? Component.translatable("screen.woodland.after." + this.caller.id())
 			: left > 0 ? Component.translatable("screen.woodland.shop.grows", left) : Component.empty();
 		int wide = this.font.width(note);
-		g.text(this.font, note, x + this.panelWidth() - 12 - wide, y + H - 12, Panel.SOFT, false);
-		// only where both fit on the line
-		if (wide + this.font.width(shift) + 32 < this.panelWidth()) {
-			g.text(this.font, shift, x + 12, y + H - 12, Panel.DIM, false);
+		boolean both = wide + this.font.width(shift) + 32 < this.panelWidth();
+		// where both do not fit on the line, the cheap day comes before the note, and the note before the hint
+		if (!sale || both) {
+			g.text(this.font, note, x + this.panelWidth() - 12 - wide, y + H - 12, Panel.SOFT, false);
+		}
+		if (sale || both) {
+			g.text(this.font, shift, x + 12, y + H - 12, sale ? Panel.AMBER : Panel.DIM, false);
 		}
 	}
 }

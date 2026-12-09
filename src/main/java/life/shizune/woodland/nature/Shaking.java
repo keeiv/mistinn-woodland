@@ -1,10 +1,15 @@
 package life.shizune.woodland.nature;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Deque;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.registry.WoodlandSounds;
@@ -39,6 +44,9 @@ import org.jspecify.annotations.Nullable;
 public final class Shaking {
 	/** How far up from its foot a trunk may go. */
 	private static final int TALL = 14;
+	/** How far from a log its tree may reach sideways, and how many logs a tree may have. */
+	private static final int SPREAD = 6;
+	private static final int WOOD = 160;
 	/** How many trees a day give one person anything. */
 	private static final int GIFTS = 10;
 	/** Which trees have been shaken on which day, by where they stand. */
@@ -66,26 +74,21 @@ public final class Shaking {
 
 	/** The foot of a tree that grew where it stands, from any of its logs; null for logs somebody set down or built with. */
 	public static @Nullable BlockPos foot(final Level level, final BlockPos log) {
-		BlockPos foot = log;
-		for (int i = 0; i < TALL && level.getBlockState(foot.below()).is(BlockTags.LOGS); i++) {
-			foot = foot.below();
-		}
-		if (!level.getBlockState(foot.below()).is(BlockTags.DIRT) || Keepsafe.placed(level, foot) || crown(level, foot).isEmpty()) {
+		List<BlockPos> wood = wood(level, log);
+		BlockPos foot = wood.getFirst();
+		BlockState under = level.getBlockState(foot.below());
+		if (under.isAir() || under.is(BlockTags.LEAVES) || Keepsafe.placed(level, foot) || Keepsafe.placed(level, log) || crown(level, foot).isEmpty()) {
 			return null;
 		}
-		return foot.immutable();
+		return foot;
 	}
 
-	/** The top of the trunk. */
+	/** The highest log of the tree. */
 	public static BlockPos top(final Level level, final BlockPos foot) {
-		BlockPos top = foot;
-		for (int i = 0; i < TALL && level.getBlockState(top.above()).is(BlockTags.LOGS); i++) {
-			top = top.above();
-		}
-		return top;
+		return wood(level, foot).getLast();
 	}
 
-	/** The leaves round the top of the trunk. */
+	/** The leaves round the highest log. */
 	public static List<BlockPos> crown(final Level level, final BlockPos foot) {
 		BlockPos top = top(level, foot);
 		List<BlockPos> leaves = new ArrayList<>();
@@ -95,6 +98,24 @@ public final class Shaking {
 			}
 		}
 		return leaves;
+	}
+
+	/** Every log joined to this one, corners included, near enough to be one tree: lowest first, highest last. */
+	private static List<BlockPos> wood(final Level level, final BlockPos log) {
+		Deque<BlockPos> next = new ArrayDeque<>(List.of(log.immutable()));
+		Set<BlockPos> seen = new HashSet<>(next);
+		while (!next.isEmpty() && seen.size() < WOOD) {
+			BlockPos at = next.remove();
+			for (BlockPos near : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, 1, 1))) {
+				if (Math.abs(near.getX() - log.getX()) <= SPREAD && Math.abs(near.getZ() - log.getZ()) <= SPREAD && Math.abs(near.getY() - log.getY()) <= TALL
+					&& level.getBlockState(near).is(BlockTags.LOGS) && seen.add(near.immutable())) {
+					next.add(near.immutable());
+				}
+			}
+		}
+		List<BlockPos> all = new ArrayList<>(seen);
+		all.sort(Comparator.<BlockPos>comparingInt(BlockPos::getY).thenComparingDouble(p -> p.distSqr(log)));
+		return all;
 	}
 
 	private static void shake(final ServerPlayer player, final BlockPos foot) {

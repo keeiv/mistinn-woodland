@@ -74,6 +74,12 @@ public final class Lanterns {
 				look(server.overworld());
 			}
 		});
+		// one still in the air would be saved where it hangs and never looked for again
+		ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+			if (flown > 0 && shown != null) {
+				shown.discard();
+			}
+		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			shown = null;
 			flown = 0;
@@ -113,6 +119,7 @@ public final class Lanterns {
 		}
 		tree = foot;
 		to = crown(level, foot);
+		level.getEntities(EntityTypes.BLOCK_DISPLAY, d -> d.entityTags().contains(TAG)).forEach(Entity::discard);
 		double away = level.getRandom().nextDouble() * Math.PI * 2.0;
 		from = to.add(Math.cos(away) * 44.0, 20.0, Math.sin(away) * 44.0);
 		shown = show(level, from);

@@ -11,6 +11,7 @@ import life.shizune.woodland.registry.WoodlandSounds;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
+import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.Renewal;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -81,7 +82,8 @@ public final class Mistlings {
 		Ledger person = Valley.of(player);
 		ServerLevel level = player.level();
 		MistlingEntity out = find(player);
-		boolean about = !player.isSpectator() && level == level.getServer().overworld() && (person.has(OURS) || Valley.of(level).many("name/") >= WORDS && Valley.of(level).has(Valley.RUNG));
+		boolean about = !player.isSpectator() && (level == level.getServer().overworld() || Isles.here(level) && !person.has(STAYS)) && (person.has(OURS)
+			|| Valley.of(level).many("name/") >= WORDS && Valley.of(level).has(Valley.RUNG));
 		if (!about) {
 			if (out != null) {
 				out.discard();

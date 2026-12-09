@@ -2,6 +2,7 @@
 	"required": true,
 	"package": "life.shizune.woodland.client.mixin",
 	"compatibilityLevel": "JAVA_25",
-	"client": ["BorderMixin", "CreateWorldMixin", "FogMixin", "GuiMixin", "HudMixin", "OpenWorldMixin", "RecipeToastMixin", "SeasonMixin", "UmbrellaMixin", "WindowMixin"],
+	"client": ["BorderMixin", "CreateWorldMixin", "FogMixin", "GestureMixin",
+    "GuiMixin", "HudMixin", "OpenWorldMixin", "RecipeToastMixin", "SeasonMixin", "UmbrellaMixin", "WindowMixin"],
 	"injectors": { "defaultRequire": 1 }
 }

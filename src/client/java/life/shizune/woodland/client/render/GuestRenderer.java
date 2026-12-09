@@ -74,6 +74,7 @@ public final class GuestRenderer extends MobRenderer<ValleyFolk, GuestState, Gue
 	public void extractRenderState(final ValleyFolk guest, final GuestState state, final float partialTicks) {
 		super.extractRenderState(guest, state, partialTicks);
 		state.id = guest.id();
+		state.maker = guest.getId();
 		state.dozing = guest.dozing();
 	}
 

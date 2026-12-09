@@ -6,4 +6,6 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 public final class GuestState extends LivingEntityRenderState {
 	String id = "whorl";
 	boolean dozing;
+	/** Whose body it is, for gestures. */
+	int maker;
 }

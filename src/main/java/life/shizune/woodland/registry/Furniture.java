@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import life.shizune.woodland.draw.EaselBlock;
 import life.shizune.woodland.home.CharmBlock;
 import life.shizune.woodland.home.DisplayBlock;
 import life.shizune.woodland.home.HomeBlock;
@@ -101,6 +102,17 @@ public final class Furniture {
 			add(part.id(), p -> new HumBlock(p, part), SoundType.STONE);
 		}
 		add("hum_seed", HumSeedBlock::new, SoundType.STONE);
+		plain("driftwood_plank", SoundType.WOOD, 0, 16, 16);
+		plain("sea_glass_pane", SoundType.GLASS, 6, 16, 16);
+		seat("driftwood_bench", SoundType.WOOD, 16, 9, 8);
+		seat("cedar_tub", SoundType.WOOD, 14, 10, 4);
+		lamp("sea_glass_lamp", SoundType.GLASS, 14, 8, 12);
+		lamp("shell_lamp", SoundType.DECORATED_POT, 14, 10, 13);
+		lamp("isle_lantern", SoundType.STONE, 14, 10, 15);
+		plain("bamboo_mat", SoundType.BAMBOO, 0, 16, 1);
+		plain("bamboo_screen", SoundType.BAMBOO, 0, 16, 16);
+		plain("station_sign", SoundType.WOOD, 0, 14, 16);
+		add("easel", EaselBlock::new, SoundType.WOOD);
 		shadows("shadow_lamp", 9, 7.0);
 		shadows("great_shadow_lamp", 34, 9.0);
 		add("display_table", p -> new DisplayBlock(p, 16, 14, 14), SoundType.WOOD);

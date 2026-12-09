@@ -82,5 +82,18 @@
   ["lantern_berry", "find", "pinewood", "aw", "night", "any", "lie"],
   ["ribbon_vine", "find", "orchard", "suaw", "any", "any", "lie"],
   ["hourglass_fig", "find", "orchard", "ua", "any", "any", "lie"],
-  ["crescent_seaglass", "find", "marsh", "suaw", "night", "any", "lie"]
+  ["crescent_seaglass", "find", "marsh", "suaw", "night", "any", "lie"],
+  ["kite_ray", "fish", "adrift:steps,bloom,fruit", "suaw", "day", "any", "swim"],
+  ["snowdome_puffer", "fish", "adrift:frost", "suaw", "any", "any", "swim"],
+  ["lighthouse_squid", "fish", "adrift:lanterns,shell", "suaw", "night", "any", "swim"],
+  ["walking_stick_eel", "fish", "adrift:bamboo,station", "suaw", "any", "any", "swim"],
+  ["kettle_bream", "fish", "adrift:spring,cap", "suaw", "any", "any", "swim"],
+  ["thimble_hermit", "insect", "adrift:shell,star", "suaw", "any", "any", "crawl"],
+  ["fan_mantis", "insect", "adrift:bamboo,fruit", "suaw", "day", "any", "crawl"],
+  ["steam_firefly", "insect", "adrift:spring,lanterns", "suaw", "night", "any", "flutter"],
+  ["bookmark_butterfly", "insect", "adrift:books,bloom", "suaw", "day", "any", "flutter"],
+  ["comet_shell", "find", "adrift:star,shell", "suaw", "any", "any", "lie"],
+  ["milestone_mushroom", "find", "adrift:cap,steps", "suaw", "any", "any", "lie"],
+  ["siding_flower", "find", "adrift:station,books", "suaw", "any", "any", "lie"],
+  ["lost_mitten_moss", "find", "adrift:frost,cap,books", "suaw", "any", "any", "lie"]
 ]

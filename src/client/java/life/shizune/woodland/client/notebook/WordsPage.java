@@ -91,7 +91,7 @@ final class WordsPage extends Page {
 				seasons.append(Component.translatable("season.woodland." + season.name().toLowerCase(Locale.ROOT) + ".short")).append(" ");
 			}
 		}
-		for (Component line : List.of(Component.translatable("place.woodland." + species.zone().getSerializedName()), seasons,
+		for (Component line : List.of(Component.translatable("place.woodland." + (species.zone() == null ? "adrift" : species.zone().getSerializedName())), seasons,
 			Component.translatable(species.rain() ? "hours.woodland.rain" : "hours.woodland." + species.hours()))) {
 			row = write(g, line, x, row, WIDE, SOFT) + 1;
 		}

@@ -93,6 +93,18 @@ public final class Goods {
 		new Recipe(Furniture.of("paper_wall_head").asItem(), 4, Map.of(WoodlandItems.DRY_REED, 4, WoodlandItems.BRANCH, 2)),
 		new Recipe(WoodlandItems.BACKS.get("back_wicker"), 1, Map.of(WoodlandItems.DRY_REED, 12, WoodlandItems.BRANCH, 3)),
 		new Recipe(WoodlandItems.BACKS.get("back_star"), 1, Map.of(WoodlandItems.STAR_SHARD, 5, WoodlandItems.DRY_REED, 4)),
+		new Recipe(WoodlandItems.CLOTH, 2, Map.of(WoodlandItems.DRY_REED, 1)),
+		new Recipe(Furniture.of("easel").asItem(), 1, Map.of(WoodlandItems.BRANCH, 5, WoodlandItems.RIVER_CLAY, 1)),
+		new Recipe(Furniture.of("driftwood_plank").asItem(), 6, Map.of(WoodlandItems.DRIFTWOOD, 1)),
+		new Recipe(Furniture.of("driftwood_bench").asItem(), 1, Map.of(WoodlandItems.DRIFTWOOD, 3)),
+		new Recipe(Furniture.of("sea_glass_pane").asItem(), 4, Map.of(WoodlandItems.SEA_GLASS, 2, WoodlandItems.BRANCH, 1)),
+		new Recipe(Furniture.of("sea_glass_lamp").asItem(), 1, Map.of(WoodlandItems.SEA_GLASS, 3, WoodlandItems.DRIFTWOOD, 1)),
+		new Recipe(Furniture.of("shell_lamp").asItem(), 1, Map.of(WoodlandItems.SEA_GLASS, 2, WoodlandItems.RIVER_CLAY, 2)),
+		new Recipe(Furniture.of("bamboo_mat").asItem(), 4, Map.of(WoodlandItems.ISLE_BAMBOO, 2)),
+		new Recipe(Furniture.of("bamboo_screen").asItem(), 1, Map.of(WoodlandItems.ISLE_BAMBOO, 3)),
+		new Recipe(Furniture.of("isle_lantern").asItem(), 1, Map.of(WoodlandItems.PEBBLE, 5, WoodlandItems.ISLE_BAMBOO, 1)),
+		new Recipe(Furniture.of("cedar_tub").asItem(), 1, Map.of(WoodlandItems.DRIFTWOOD, 2, WoodlandItems.BRANCH, 4)),
+		new Recipe(Furniture.of("station_sign").asItem(), 1, Map.of(WoodlandItems.DRIFTWOOD, 2, WoodlandItems.PEBBLE, 1)),
 		new Recipe(Furniture.of("log_pile").asItem(), 1, Map.of(WoodlandItems.BRANCH, 4)),
 		new Recipe(Furniture.of("picnic_mat").asItem(), 2, Map.of(WoodlandItems.DRY_REED, 3)),
 		new Recipe(Furniture.of("planter").asItem(), 1, Map.of(WoodlandItems.BRANCH, 2, WoodlandItems.DRY_REED, 2)),
@@ -183,7 +195,7 @@ public final class Goods {
 		int index = 0;
 		for (Species species : Species.all()) {
 			index++;
-			if (valley.has("name/" + species.id()) && species.inSeason(Almanac.season(level))) {
+			if (species.zone() != null && valley.has("name/" + species.id()) && species.inSeason(Almanac.season(level))) {
 				could.add(index);
 			}
 		}

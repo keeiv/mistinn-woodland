@@ -21,6 +21,7 @@ import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.time.Season;
 import life.shizune.woodland.world.Hall;
 import life.shizune.woodland.world.House;
+import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.Store;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -115,6 +116,7 @@ public final class Talk {
 			case "house" -> House.stage(valley.count(House.SITE.built())) >= Integer.parseInt(value);
 			case "shop" -> Store.stage(valley) >= Integer.parseInt(value);
 			case "hall" -> Hall.stage(valley) >= Integer.parseInt(value);
+			case "isles" -> Valley.of(player.level()).count(Isles.FOUND) >= Integer.parseInt(value);
 			case "mistling" -> Valley.of(player).has(Mistlings.OURS);
 			case "owed" -> valley.count(Homestead.OWED) > 0;
 			case "home" -> valley.has(Valley.HOME);

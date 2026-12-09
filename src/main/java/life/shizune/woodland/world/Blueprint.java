@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -84,12 +85,24 @@ public final class Blueprint {
 		}
 		part.forEach((pos, state) -> level.setBlock(pos, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE));
 		part.keySet().forEach(pos -> {
-			BlockState placed = level.getBlockState(pos);
-			BlockState joined = Block.updateFromNeighbourShapes(placed, level, pos);
-			if (joined != placed && !joined.isAir()) {
-				level.setBlock(pos, joined, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+			join(level, pos);
+			// what stands just over the edge of the chunk was put there before this was
+			for (Direction side : Direction.Plane.HORIZONTAL) {
+				BlockPos beside = pos.relative(side);
+				BlockState other = part.containsKey(beside) ? null : this.blocks.get(beside);
+				if (other != null && !other.isAir() && level.getBlockState(beside).is(other.getBlock())) {
+					join(level, beside);
+				}
 			}
 		});
+	}
+
+	private static void join(final WorldGenLevel level, final BlockPos pos) {
+		BlockState placed = level.getBlockState(pos);
+		BlockState joined = Block.updateFromNeighbourShapes(placed, level, pos);
+		if (joined != placed && !joined.isAir()) {
+			level.setBlock(pos, joined, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+		}
 	}
 
 	/** Puts the whole of it into the living world, round whatever somebody has set down there. */

@@ -5,7 +5,10 @@ import life.shizune.woodland.Woodland;
 import life.shizune.woodland.client.notebook.NotebookScreen;
 import life.shizune.woodland.client.render.BackLayer;
 import life.shizune.woodland.client.render.BoatRenderer;
+import life.shizune.woodland.client.render.ClothItemRenderer;
+import life.shizune.woodland.client.render.ClothRenderer;
 import life.shizune.woodland.client.render.DisplayRenderer;
+import life.shizune.woodland.client.render.Drawings;
 import life.shizune.woodland.client.render.FloatRenderer;
 import life.shizune.woodland.client.render.GuestRenderer;
 import life.shizune.woodland.client.render.MistlingRenderer;
@@ -13,10 +16,14 @@ import life.shizune.woodland.client.render.ShadowLampRenderer;
 import life.shizune.woodland.client.render.ShadowRenderer;
 import life.shizune.woodland.client.render.WildRenderer;
 import life.shizune.woodland.client.screen.BrewScreen;
+import life.shizune.woodland.client.screen.DrawScreen;
+import life.shizune.woodland.client.screen.GestureScreen;
+import life.shizune.woodland.client.screen.IsleScreen;
 import life.shizune.woodland.client.screen.MistlingScreen;
 import life.shizune.woodland.client.screen.ShopScreen;
 import life.shizune.woodland.client.screen.TalkScreen;
 import life.shizune.woodland.client.screen.TuneScreen;
+import life.shizune.woodland.guest.Gesture;
 import life.shizune.woodland.guest.Goods;
 import life.shizune.woodland.guest.Kitchen;
 import life.shizune.woodland.net.Show;
@@ -36,6 +43,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import org.jspecify.annotations.Nullable;
 
 /** The client's side of the valley. */
@@ -43,11 +51,14 @@ public final class WoodlandClient implements ClientModInitializer {
 	private static final KeyMapping.Category KEYS = KeyMapping.Category.register(Woodland.id("keys"));
 	public static final KeyMapping NOTEBOOK = new KeyMapping("key.woodland.notebook", InputConstants.KEY_N, KEYS);
 
+	public static final KeyMapping GESTURES = new KeyMapping("key.woodland.gestures", InputConstants.KEY_G, KEYS);
+
 	private static @Nullable Season drawn;
 
 	@Override
 	public void onInitializeClient() {
 		KeyMappingHelper.registerKeyMapping(NOTEBOOK);
+		KeyMappingHelper.registerKeyMapping(GESTURES);
 		GuestRenderer.layers();
 		EntityRenderers.register(WoodlandEntities.GUEST, GuestRenderer::new);
 		EntityRenderers.register(WoodlandEntities.CALLER, GuestRenderer::new);
@@ -58,6 +69,8 @@ public final class WoodlandClient implements ClientModInitializer {
 		EntityRenderers.register(WoodlandEntities.MISTLING, MistlingRenderer::new);
 		EntityRenderers.register(WoodlandEntities.SEAT, NoopRenderer::new);
 		BlockEntityRenderers.register(WoodlandEntities.DISPLAY, DisplayRenderer::new);
+		BlockEntityRenderers.register(WoodlandEntities.CLOTH, ClothRenderer::new);
+		SpecialModelRenderers.ID_MAPPER.put(Woodland.id("cloth"), ClothItemRenderer.Unbaked.CODEC);
 		BlockEntityRenderers.register(WoodlandEntities.SHADOW_LAMP, ShadowLampRenderer::new);
 		LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
 			if (renderer instanceof AvatarRenderer<?> avatar) {
@@ -70,6 +83,8 @@ public final class WoodlandClient implements ClientModInitializer {
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> {
 			Hud.clear();
 			Mist.clear();
+			mc.execute(Poses::clear);
+			mc.execute(Drawings::clear);
 			Turning.look(null);
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
@@ -79,6 +94,10 @@ public final class WoodlandClient implements ClientModInitializer {
 			Valley.see(Valley.of(mc.level));
 			season(mc);
 			Umbrellas.tick(mc.player);
+			Poses.tick(mc);
+			while (GESTURES.consumeClick()) {
+				mc.gui.setScreen(new GestureScreen());
+			}
 			while (NOTEBOOK.consumeClick()) {
 				mc.gui.setScreen(new NotebookScreen());
 			}
@@ -107,7 +126,10 @@ public final class WoodlandClient implements ClientModInitializer {
 			case Show.LETTER -> mc.gui.setScreen(NotebookScreen.letter(show.about(), show.options()));
 			case Show.WORD -> Hud.word(show.about());
 			case Show.REACH -> Hud.reach(show.about());
-			case Show.FOG -> Hud.turned();
+			case Show.FOG -> Hud.turned(show.about().isEmpty());
+			case Show.EASEL -> mc.gui.setScreen(new DrawScreen(show.about()));
+			case Show.GESTURE -> Poses.start(mc, Gesture.byId(show.about()), Integer.parseInt(show.options().getFirst()));
+			case Show.ISLES -> mc.gui.setScreen(new IsleScreen());
 			case Show.TUNE -> mc.gui.setScreen(new TuneScreen(show.about(), show.options()));
 			case Show.BREW -> mc.gui.setScreen(new BrewScreen());
 			case Show.SPARK -> Sparks.open(mc, show.options());

@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:special",
+    "base": "woodland:item/cloth",
+    "model": {
+      "type": "woodland:cloth"
+    }
+  }
+}

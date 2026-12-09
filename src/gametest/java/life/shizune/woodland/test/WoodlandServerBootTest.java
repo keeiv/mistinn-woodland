@@ -34,7 +34,7 @@ public final class WoodlandServerBootTest {
 		for (Season season : Season.values()) {
 			for (int parts = 1; parts <= GATES.length; parts++) {
 				int open = parts;
-				long about = Species.all().stream().filter(s -> s.zone().ordinal() < open && s.inSeason(season)).count();
+				long about = Species.all().stream().filter(s -> s.zone() != null && s.zone().ordinal() < open && s.inSeason(season)).count();
 				helper.assertTrue(about >= GATES[parts - 1],
 					String.format(Locale.ROOT, "%s with %d parts open: %d words about, %d needed", season, open, about, GATES[parts - 1]));
 			}

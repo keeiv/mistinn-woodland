@@ -1,12 +1,16 @@
 package life.shizune.woodland.nature;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
+import life.shizune.woodland.world.Isle;
+import life.shizune.woodland.world.IsleKind;
+import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.ValleyShape;
 import life.shizune.woodland.world.Zone;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -36,11 +40,14 @@ public final class Nature {
 	private Nature() {
 	}
 
+	/** How much of the water round an isle stays empty. */
+	private static final double SHALLOWS = 12.0;
+
 	public static void init() {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				Calm.watch(player);
-				if ((server.getTickCount() + player.getId()) % 30 == 0 && player.level().dimension() == Level.OVERWORLD && !player.isSpectator()) {
+				if ((server.getTickCount() + player.getId()) % 30 == 0 && (player.level().dimension() == Level.OVERWORLD || Isles.here(player.level())) && !player.isSpectator()) {
 					around(player.level(), player);
 				}
 			}
@@ -89,13 +96,24 @@ public final class Nature {
 		return about;
 	}
 
+	/** Those of a kind that would be on an isle now: its own, three times over, and what drifts across from a part of the valley like it. */
+	private static List<Species> adrift(final Level level, final IsleKind isle, final Species.Kind kind) {
+		List<Species> about = new ArrayList<>(about(level, isle.akin, kind));
+		for (Species species : Species.all()) {
+			if (species.kind() == kind && species.isles().contains(isle.id()) && species.about(level)) {
+				about.addAll(Collections.nCopies(3 + about.size() / 4, species));
+			}
+		}
+		return about;
+	}
+
 	private static boolean send(final ServerLevel level, final Player player, final Species.Kind kind) {
 		RandomSource random = level.getRandom();
 		Vec3 spot = spot(level, player, 9.0, 30.0);
 		if (spot == null) {
 			return false;
 		}
-		List<Species> about = about(level, Zone.at(spot.x, spot.z), kind);
+		List<Species> about = Isles.here(level) ? adrift(level, Isle.at(spot.x).kind(), kind) : about(level, Zone.at(spot.x, spot.z), kind);
 		if (about.isEmpty()) {
 			return false;
 		}
@@ -137,6 +155,12 @@ public final class Nature {
 			level.addFreshEntity(WildEntity.material(level, new ItemStack(Furniture.of("hum_seed")), spot));
 			return;
 		}
+		if (Isles.here(level) && level.getRandom().nextInt(4) > 0) {
+			boolean stalks = Isle.at(spot.x).kind() == IsleKind.BAMBOO && level.getRandom().nextInt(3) > 0;
+			level.addFreshEntity(WildEntity.material(level, new ItemStack(stalks ? WoodlandItems.ISLE_BAMBOO : level.getRandom().nextBoolean() ? WoodlandItems.SEA_GLASS
+				: WoodlandItems.DRIFTWOOD), spot));
+			return;
+		}
 		// reeds and clay near water, branches and pebbles anywhere
 		boolean bank = Math.abs(spot.y - ValleyShape.WATER - 1.0) < 1.6 && ValleyShape.streamDistance(spot.x, spot.z) < 14.0 || level.getRandom().nextInt(4) == 0;
 		int which = level.getRandom().nextInt(2) + (bank ? 2 : 0);
@@ -150,12 +174,14 @@ public final class Nature {
 		double far = Mth.lerp(random.nextDouble(), least, most);
 		double x = player.getX() + Math.cos(turn) * far;
 		double z = player.getZ() + Math.sin(turn) * far;
-		if (Zone.outside(x, z, Valley.parts(Valley.of(level))) > -1.0 || !level.isLoaded(BlockPos.containing(x, player.getY(), z))) {
+		boolean isle = Isles.here(level);
+		double outside = isle ? Isle.at(x).outside(x, z) + SHALLOWS : Zone.outside(x, z, Valley.parts(Valley.of(level)));
+		if (outside > -1.0 || !level.isLoaded(BlockPos.containing(x, player.getY(), z))) {
 			return null;
 		}
 		int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
 		// not on roofs and not up the rocks
-		return y > ValleyShape.surface(Mth.floor(x), Mth.floor(z)) + 2 ? null : new Vec3(Mth.floor(x) + 0.5, y, Mth.floor(z) + 0.5);
+		return y > (isle ? Isle.at(x).surface(Mth.floor(x), Mth.floor(z)) : ValleyShape.surface(Mth.floor(x), Mth.floor(z))) + 2 ? null : new Vec3(Mth.floor(x) + 0.5, y, Mth.floor(z) + 0.5);
 	}
 
 	/** Their word is back: several come out at once near whoever wrote it down. */

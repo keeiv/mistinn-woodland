@@ -3,6 +3,7 @@ package life.shizune.woodland.guest;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import life.shizune.woodland.draw.EaselBlock;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.nature.Naming;
 import life.shizune.woodland.net.Ask;
@@ -14,6 +15,7 @@ import life.shizune.woodland.registry.WoodlandSounds;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
+import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.Store;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -78,6 +80,9 @@ public final class Errands {
 				}
 			}
 			case "mistname", "miststay" -> Mistlings.answer(player, ask.what(), ask.about());
+			case "sail", "islename" -> Isles.answer(player, ask.what(), ask.about());
+			case "draw" -> EaselBlock.drawn(player, ask.about(), many);
+			case "gesture" -> Gestures.made(player, ask.about());
 			case "note" -> Music.note(player, many - 1);
 			case "brewed" -> {
 				GuestEntity kettle = near(player, "kettle");

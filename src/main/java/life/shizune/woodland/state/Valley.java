@@ -2,11 +2,13 @@ package life.shizune.woodland.state;
 
 import java.util.function.UnaryOperator;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.Zone;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
@@ -57,11 +59,20 @@ public final class Valley {
 		return player.getAttachedOrElse(PERSON, Ledger.EMPTY);
 	}
 
+	/** The sea in the fog is another world, and reads from the same book. */
+	public static void mirror(final MinecraftServer server) {
+		ServerLevel sea = Isles.sea(server);
+		if (sea != null) {
+			sea.setAttached(WORLD, of(server));
+		}
+	}
+
 	public static void change(final MinecraftServer server, final UnaryOperator<Ledger> change) {
 		Ledger before = of(server);
 		Ledger after = change.apply(before);
 		if (after != before) {
 			server.overworld().setAttached(WORLD, after);
+			mirror(server);
 		}
 		latest = after;
 	}

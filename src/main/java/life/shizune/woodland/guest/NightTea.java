@@ -99,7 +99,7 @@ public final class NightTea {
 				case "pine_tea" -> species.kind() == Species.Kind.FIND;
 				default -> true;
 			};
-			if (called && species.zone().ordinal() < Valley.parts(valley) && !valley.has("name/" + species.id()) && !species.inSeason(Almanac.season(level))) {
+			if (called && species.zone() != null && species.zone().ordinal() < Valley.parts(valley) && !valley.has("name/" + species.id()) && !species.inSeason(Almanac.season(level))) {
 				could.add(index);
 			}
 		}

@@ -1,0 +1,10 @@
+{
+  "type": "woodland:valley",
+  "generator": {
+    "type": "woodland:adrift",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "woodland:adrift"
+    }
+  }
+}

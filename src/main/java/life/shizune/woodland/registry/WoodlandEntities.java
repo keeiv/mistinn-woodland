@@ -3,6 +3,7 @@ package life.shizune.woodland.registry;
 import java.util.List;
 import java.util.Set;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.draw.ClothEntity;
 import life.shizune.woodland.guest.CallerEntity;
 import life.shizune.woodland.guest.GuestEntity;
 import life.shizune.woodland.guest.MistlingEntity;
@@ -62,6 +63,8 @@ public final class WoodlandEntities {
 		EntityType.Builder.<SeatEntity>of(SeatEntity::new, MobCategory.MISC).sized(0.1F, 0.1F).passengerAttachments(0.0F).clientTrackingRange(6).noSummon().fireImmune());
 
 	public static final BlockEntityType<StorageEntity> STORAGE = block("storage", StorageEntity::new, StorageBlock.class);
+	public static final BlockEntityType<ClothEntity> CLOTH = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Woodland.id("cloth"), new BlockEntityType<>(ClothEntity::new,
+		Set.of(WoodlandBlocks.DRAWN_CLOTH)));
 	public static final BlockEntityType<DisplayEntity> DISPLAY = block("display", DisplayEntity::new, DisplayBlock.class);
 	public static final BlockEntityType<ShadowLampEntity> SHADOW_LAMP = block("shadow_lamp", ShadowLampEntity::new, ShadowLampBlock.class);
 

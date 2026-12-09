@@ -4,9 +4,11 @@ import java.util.function.Function;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.block.BoundaryBlock;
 import life.shizune.woodland.block.DeskBlock;
+import life.shizune.woodland.block.LandingBlock;
 import life.shizune.woodland.block.MailboxBlock;
 import life.shizune.woodland.block.VerdigrisBellBlock;
 import life.shizune.woodland.block.WorkbenchBlock;
+import life.shizune.woodland.draw.ClothBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -27,6 +29,12 @@ public final class WoodlandBlocks {
 	public static final Block BOUNDARY_STONE = register("boundary_stone", BoundaryBlock::new, fixed(SoundType.STONE));
 	/** 信箱: before the cottage. */
 	public static final Block MAILBOX = register("mailbox", MailboxBlock::new, fixed(SoundType.WOOD));
+
+	/** 筏鈴: on every raft. */
+	public static final Block LANDING_BELL = register("landing_bell", LandingBlock::new, fixed(SoundType.COPPER));
+
+	/** 繪布. */
+	public static final Block DRAWN_CLOTH = register("drawn_cloth", ClothBlock::new, BlockBehaviour.Properties.of().strength(0.2F).sound(SoundType.WOOL).noOcclusion());
 
 	private WoodlandBlocks() {
 	}

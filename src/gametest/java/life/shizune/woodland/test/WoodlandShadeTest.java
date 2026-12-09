@@ -21,13 +21,14 @@ import net.minecraft.util.Brightness;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * Pictures of the valley under a shader pack (-Pshaders, with the pack put in the run folder by hand): the fog at the
  * edge of the valley at two render distances, the ridge at the end of the map, the hours of a day, lamps and painted
- * furniture at night, an isle by day and night, and a valley before its bell has rung. Nothing is checked beyond the scenes being set:
+ * furniture at night, rooms lit at night, an isle by day and night, and a valley before its bell has rung. Nothing is checked beyond the scenes being set:
  * the pictures are there to be looked at and measured.
  */
 @SuppressWarnings("UnstableApiUsage")
@@ -61,6 +62,7 @@ public final class WoodlandShadeTest implements FabricClientGameTest {
 				visit.command("gamemode spectator @a");
 				this.hours(context, visit);
 				this.lamps(context, visit);
+				this.rooms(context, visit);
 				visit.command("gamemode survival @a");
 				this.isle(context, visit);
 				context.runOnClient(mc -> mc.gui.hud.toggle());
@@ -177,6 +179,50 @@ public final class WoodlandShadeTest implements FabricClientGameTest {
 			context.waitTicks(40);
 			visit.photo("shade_lamps_" + time);
 		}
+	}
+
+	/**
+	 * Two rooms at night, as somebody furnishes them: one with a paper wall and every lamp not yet seen, and one with a
+	 * single lamp in a corner, so that the light can be seen falling away across a room.
+	 */
+	private void rooms(final ClientGameTestContext context, final ValleyVisit visit) {
+		int x = -40;
+		int z = -30;
+		int y = visit.server(p -> {
+			int ground = (int) ground(p, x + 3, z + 3);
+			for (int room = 0; room < 2; room++) {
+				int left = x + room * 10;
+				for (BlockPos at : BlockPos.betweenClosed(left, ground - 1, z, left + 6, ground + 4, z + 6)) {
+					boolean edge = at.getX() == left || at.getX() == left + 6 || at.getZ() == z || at.getZ() == z + 6 || at.getY() == ground - 1 || at.getY() == ground + 4;
+					p.level().setBlockAndUpdate(at, edge ? Blocks.SPRUCE_PLANKS.defaultBlockState() : Blocks.AIR.defaultBlockState());
+				}
+			}
+			for (int up = 0; up < 3; up++) {
+				for (int along = 1; along < 6; along++) {
+					p.level().setBlockAndUpdate(new BlockPos(x + along, ground + up, z + 6), Furniture.of(up == 0 ? "paper_wall_foot" : up == 2 ? "paper_wall_head"
+						: "paper_wall").defaultBlockState());
+				}
+			}
+			List<String> lamps = List.of("moss_lantern", "star_globe", "pumpkin_lamp", "sea_glass_lamp", "shell_lamp", "isle_lantern", "shadow_lamp");
+			for (int i = 0; i < lamps.size(); i++) {
+				p.level().setBlockAndUpdate(new BlockPos(x + 1 + i % 5, ground, z + 1 + i / 5 * 3), lit(Furniture.of(lamps.get(i))));
+			}
+			p.level().setBlockAndUpdate(new BlockPos(x + 3, ground + 3, z + 3), lit(Furniture.of("star_mobile")));
+			p.level().setBlockAndUpdate(new BlockPos(x + 5, ground + 1, z), Furniture.of("sea_glass_pane").defaultBlockState());
+			p.level().setBlockAndUpdate(new BlockPos(x + 11, ground, z + 1), lit(Furniture.of("candle_dish")));
+			p.level().setBlockAndUpdate(new BlockPos(x + 14, ground, z + 4), Furniture.of("rattan_chair").defaultBlockState().trySetValue(HomeBlock.PAINT, Paint.PINK));
+			return ground;
+		});
+		visit.command("time set 18000");
+		visit.stand(x + 3.5, y, z + 1.5, 0.0F, 10.0F);
+		context.waitTicks(40);
+		visit.photo("shade_room_paper");
+		visit.stand(x + 3.5, y, z + 4.5, 180.0F, 10.0F);
+		context.waitTicks(20);
+		visit.photo("shade_room_lamps");
+		visit.stand(x + 15.5, y, z + 5.5, 135.0F, 12.0F);
+		context.waitTicks(20);
+		visit.photo("shade_room_one_lamp");
 	}
 
 	private static BlockState lit(final Block block) {

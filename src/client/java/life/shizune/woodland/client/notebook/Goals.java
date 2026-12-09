@@ -3,6 +3,7 @@ package life.shizune.woodland.client.notebook;
 import java.util.ArrayList;
 import java.util.List;
 import life.shizune.woodland.guest.Caller;
+import life.shizune.woodland.guest.Contest;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.NameDays;
 import life.shizune.woodland.guest.Story;
@@ -70,6 +71,10 @@ final class Goals {
 		}
 		if (valley.count("lantern") == Lanterns.CAUGHT) {
 			goals.add(Component.translatable("goal.woodland.lantern", Component.translatable("place.woodland." + Zone.at(valley.count(Lanterns.X), valley.count(Lanterns.Z)).getSerializedName())));
+		}
+		Contest.Kind contest = Contest.open(level);
+		if (contest != null) {
+			goals.add(Component.translatable("goal.woodland.contest." + contest.id(), Contest.score(level, person)));
 		}
 		Caller caller = Caller.here(valley);
 		if (caller != null) {

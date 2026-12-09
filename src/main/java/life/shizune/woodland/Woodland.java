@@ -3,6 +3,7 @@ package life.shizune.woodland;
 import life.shizune.woodland.draw.Drawing;
 import life.shizune.woodland.garden.Glimmer;
 import life.shizune.woodland.guest.Callers;
+import life.shizune.woodland.guest.Contest;
 import life.shizune.woodland.guest.Errands;
 import life.shizune.woodland.guest.Gestures;
 import life.shizune.woodland.guest.Post;
@@ -70,6 +71,7 @@ public final class Woodland implements ModInitializer {
 		PaintBox.init();
 		Shaking.init();
 		Lanterns.init();
+		Contest.init();
 		Glimmer.init();
 		Post.init();
 		Rounds.init();

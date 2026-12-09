@@ -1,0 +1,223 @@
+package life.shizune.woodland.guest;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+import java.util.Random;
+import life.shizune.woodland.nature.Species;
+import life.shizune.woodland.registry.Furniture;
+import life.shizune.woodland.state.Ledger;
+import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.time.Almanac;
+import life.shizune.woodland.time.Season;
+import life.shizune.woodland.world.Renewal;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * 水邊會 and 草間會. On the fifth day of every season one of the neighbours keeps a notebook from morning until six in the
+ * evening: in spring and autumn Frond writes down the small creatures caught in the grass, in summer and winter Longreed
+ * the fish. Whatever somebody catches that day is written down by itself; the three finest different ones are added up,
+ * the harder to come by the more, and at six the notebook is read out against three neighbours who took part too.
+ * Everybody who came is thanked, and the best is given a cup to keep.
+ */
+public final class Contest {
+	/** The day of the season it falls on. */
+	public static final int DAY = 5;
+	/** When the notebook is opened and read out. */
+	public static final double OPENS = 6.0;
+	public static final double READ = 18.0;
+	/** How many catches count. */
+	public static final int BEST = 3;
+	/** What the places bring, first to last; anybody further down is given the last. */
+	private static final int[] THANKS = {500, 250, 120, 60};
+
+	/** Which of the two it is: what is caught, who keeps the notebook, and the cup. */
+	public enum Kind {
+		FISH(Species.Kind.FISH, GuestKind.LONGREED, "reed_cup"),
+		INSECT(Species.Kind.INSECT, GuestKind.FROND, "moth_cup");
+
+		public final Species.Kind caught;
+		public final GuestKind host;
+		public final String cup;
+
+		Kind(final Species.Kind caught, final GuestKind host, final String cup) {
+			this.caught = caught;
+			this.host = host;
+			this.cup = cup;
+		}
+
+		public String id() {
+			return this == FISH ? "fish" : "insect";
+		}
+
+		static Kind of(final Season season) {
+			return season == Season.SUMMER || season == Season.WINTER ? FISH : INSECT;
+		}
+	}
+
+	/** One who took part: a neighbour's name, or the one asking, and what the three came to. */
+	private record Entry(@Nullable GuestKind guest, int score) {
+	}
+
+	private Contest() {
+	}
+
+	public static void init() {
+		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (server.getTickCount() % 100 == 30 && Renewal.valley(server) && Valley.of(server).has(Valley.RUNG)) {
+				server.getPlayerList().getPlayers().forEach(Contest::look);
+			}
+		});
+	}
+
+	/** Which one falls today, whether or not the notebook is open yet; null on every other day. */
+	public static @Nullable Kind today(final Level level) {
+		Ledger valley = Valley.of(level);
+		if (!valley.has(Valley.RUNG) || Almanac.dayOfSeason(level) != DAY) {
+			return null;
+		}
+		Kind kind = Kind.of(Almanac.season(level));
+		return kind.host.here(valley) ? kind : null;
+	}
+
+	/** Which one is being written down right now. */
+	public static @Nullable Kind open(final Level level) {
+		double hour = Almanac.hour(level);
+		return hour >= OPENS && hour < READ ? today(level) : null;
+	}
+
+	/** Whether the notebook is open today for the given kind ("fish" or "insect"), or for either when none is named. */
+	public static boolean running(final Level level, final String kind) {
+		Kind open = open(level);
+		return open != null && (kind.isEmpty() || open.id().equals(kind));
+	}
+
+	/** What somebody's three finest come to today; nought when they have caught nothing yet. */
+	public static int score(final Level level, final Ledger person) {
+		if (person.count("contest/at") != Almanac.day(level) + 1) {
+			return 0;
+		}
+		return best(person).stream().mapToInt(Species::price).sum();
+	}
+
+	private static List<Species> best(final Ledger person) {
+		List<Species> all = List.copyOf(Species.all());
+		List<Species> best = new ArrayList<>();
+		for (int i = 1; i <= BEST; i++) {
+			int index = person.count("contest/" + i) - 1;
+			if (index >= 0 && index < all.size()) {
+				best.add(all.get(index));
+			}
+		}
+		return best;
+	}
+
+	/** Something has been caught; on the day it is written down, and kept if it is among the finest three. */
+	public static void caught(final ServerPlayer player, final Species species) {
+		Kind kind = open(player.level());
+		if (kind == null || species.kind() != kind.caught) {
+			return;
+		}
+		Ledger person = Valley.of(player);
+		int today = Almanac.day(player.level()) + 1;
+		List<Species> best = person.count("contest/at") == today ? new ArrayList<>(best(person)) : new ArrayList<>();
+		int before = best.stream().mapToInt(Species::price).sum();
+		if (best.contains(species)) {
+			return;
+		}
+		best.add(species);
+		best.sort(Comparator.comparingInt(Species::price).reversed());
+		List<Species> kept = best.subList(0, Math.min(BEST, best.size()));
+		int after = kept.stream().mapToInt(Species::price).sum();
+		if (after <= before) {
+			return;
+		}
+		List<Species> all = List.copyOf(Species.all());
+		Valley.change(player, l -> {
+			Ledger next = l.with("contest/at", today).with("contest/kind", kind.ordinal()).with("contest/season", Almanac.season(player.level()).ordinal());
+			for (int i = 1; i <= BEST; i++) {
+				next = next.with("contest/" + i, i <= kept.size() ? all.indexOf(kept.get(i - 1)) + 1 : 0);
+			}
+			return next;
+		});
+		player.sendSystemMessage(Component.translatable("message.woodland.contest.noted", Component.translatable("guest.woodland." + kind.host.id()),
+			Component.translatable("item.woodland." + species.id()), after), false);
+	}
+
+	/** Tells of the day in the morning, and reads out the notebook from six on, or whenever somebody comes back. */
+	private static void look(final ServerPlayer player) {
+		Level level = player.level();
+		Ledger person = Valley.of(player);
+		int today = Almanac.day(level) + 1;
+		Kind kind = today(level);
+		if (kind != null && Almanac.hour(level) >= OPENS - 1.0 && Almanac.hour(level) < READ && person.count("contest/told") != today) {
+			Valley.change(player, l -> l.with("contest/told", today));
+			player.sendSystemMessage(Component.translatable("message.woodland.contest.today." + kind.id(), Component.translatable("guest.woodland." + kind.host.id())), false);
+		}
+		int at = person.count("contest/at");
+		if (at > 0 && person.count("contest/read") != at && (today > at || Almanac.hour(level) >= READ)) {
+			read(player, at);
+		}
+	}
+
+	/** The notebook read out for somebody who took part on the given day (stored one late). */
+	private static void read(final ServerPlayer player, final int at) {
+		Ledger person = Valley.of(player);
+		Kind kind = Kind.values()[Math.floorMod(person.count("contest/kind"), Kind.values().length)];
+		int mine = best(person).stream().mapToInt(Species::price).sum();
+		Season season = Season.values()[Math.floorMod(person.count("contest/season"), Season.values().length)];
+		List<Entry> entries = new ArrayList<>(rivals(Valley.of(player.level()), kind, season, at));
+		entries.add(new Entry(null, mine));
+		entries.sort(Comparator.comparingInt(Entry::score).reversed().thenComparing(e -> e.guest() == null ? 0 : 1));
+		int place = entries.indexOf(entries.stream().filter(e -> e.guest() == null).findFirst().orElseThrow()) + 1;
+		boolean won = place == 1;
+		Valley.change(player, l -> l.with("contest/read", at).with("contests", l.count("contests") + 1)
+			.with("contestwins", l.count("contestwins") + (won ? 1 : 0)).with("cups/" + kind.id(), l.count("cups/" + kind.id()) + (won ? 1 : 0)));
+		Component host = Component.translatable("guest.woodland." + kind.host.id());
+		int thanks = THANKS[Math.min(place, THANKS.length) - 1];
+		player.sendSystemMessage(Component.translatable("message.woodland.contest.result", host, mine, place, entries.size(), thanks), false);
+		if (won) {
+			Story.give(player, new ItemStack(Furniture.of(kind.cup).asItem()));
+			player.sendSystemMessage(Component.translatable("message.woodland.contest.cup", host, Component.translatable(Furniture.of(kind.cup).getDescriptionId())), false);
+		} else {
+			Entry first = entries.getFirst();
+			GuestKind best = Objects.requireNonNull(first.guest());
+			player.sendSystemMessage(Component.translatable("message.woodland.contest.best", Component.translatable("guest.woodland." + best.id()), first.score()), false);
+		}
+		Valley.pay(player, thanks);
+		Errands.befriend(player, kind.host, 2);
+	}
+
+	/**
+	 * Three neighbours who took part, each with three different catches of the season drawn by the day: honest
+	 * catches, any of which somebody could have made, and so they can be beaten by looking for the rarer ones.
+	 */
+	private static List<Entry> rivals(final Ledger valley, final Kind kind, final Season season, final int at) {
+		List<Species> pool = Species.all().stream()
+			.filter(s -> s.kind() == kind.caught && s.zone() != null && s.inSeason(season) && (Almanac.within(s.hours(), 10.0) || Almanac.within(s.hours(), 15.0)))
+			.toList();
+		Random random = new Random(at * 7919L + kind.ordinal());
+		List<Entry> rivals = new ArrayList<>();
+		List<GuestKind> guests = new ArrayList<>(List.of(GuestKind.values()));
+		Collections.shuffle(guests, random);
+		for (GuestKind guest : guests) {
+			if (guest == kind.host || guest == GuestKind.HARMONY || !guest.here(valley) || rivals.size() == BEST || pool.size() < BEST) {
+				continue;
+			}
+			List<Species> drawn = new ArrayList<>(pool);
+			int score = 0;
+			for (int i = 0; i < BEST; i++) {
+				score += drawn.remove(random.nextInt(drawn.size())).price();
+			}
+			rivals.add(new Entry(guest, score));
+		}
+		return rivals;
+	}
+}

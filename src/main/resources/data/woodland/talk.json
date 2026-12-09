@@ -49,7 +49,8 @@
     "rainbow": "rainbow",
     "curtains": "curtains",
     "cabins": "cabins:3",
-    "paint_1": "painted"
+    "paint_1": "painted",
+    "contest": "contest"
   },
   "burr": {
     "first": "once",
@@ -100,7 +101,8 @@
     "cabin_2": "cabin",
     "cabin_3": "cabin",
     "paint_1": "painted",
-    "shook_1": "shook"
+    "shook_1": "shook",
+    "contest": "contest"
   },
   "ringlet": {
     "first": "once",
@@ -149,7 +151,8 @@
     "curtains": "curtains",
     "cabins_1": "cabins:1",
     "cabins_2": "cabins:6",
-    "paint_1": "painted"
+    "paint_1": "painted",
+    "contest": "contest"
   },
   "longreed": {
     "first": "once",
@@ -199,7 +202,9 @@
     "curtains": "curtains",
     "cabin_1": "cabin",
     "cabin_2": "cabin",
-    "cabin_3": "cabin"
+    "cabin_3": "cabin",
+    "contest_fish": "contest:fish",
+    "cup_fish": "cup:fish"
   },
   "frond": {
     "first": "once",
@@ -249,7 +254,9 @@
     "cabin_1": "cabin",
     "cabin_2": "cabin",
     "cabin_3": "cabin",
-    "paint_1": "painted"
+    "paint_1": "painted",
+    "contest_insect": "contest:insect",
+    "cup_insect": "cup:insect"
   },
   "kettle": {
     "first": "once",
@@ -300,7 +307,8 @@
     "cabin_1": "cabin",
     "cabin_2": "cabin",
     "cabin_3": "cabin",
-    "lantern_1": "lantern"
+    "lantern_1": "lantern",
+    "contest": "contest"
   },
   "nightpost": {
     "isle": "once isles:4",
@@ -348,7 +356,8 @@
     "rainbow": "rainbow",
     "curtains": "curtains",
     "cabins": "cabins:1",
-    "lantern_1": "lantern"
+    "lantern_1": "lantern",
+    "contest": "contest"
   },
   "patter": {
     "isle": "once isles:2",
@@ -399,7 +408,8 @@
     "cabin_1": "cabin",
     "cabin_2": "cabin",
     "cabin_3": "cabin",
-    "lantern_1": "lantern"
+    "lantern_1": "lantern",
+    "contest": "contest"
   },
   "harmony": {
     "isle": "once isles:3",

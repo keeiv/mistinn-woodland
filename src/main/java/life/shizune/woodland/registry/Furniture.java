@@ -103,6 +103,8 @@ public final class Furniture {
 		plain("fish_streamer", SoundType.WOOL, 0, 4, 16);
 		plain("snowman", SoundType.SNOW, 0, 12, 18);
 		plain("fish_bowl", SoundType.GLASS, 0, 10, 14);
+		plain("reed_cup", SoundType.GRASS, 0, 12, 11);
+		plain("moth_cup", SoundType.WOOD, 0, 12, 11);
 		add("kite", HungBlock::new, SoundType.WOOL);
 		for (String wall : List.of("paper_wall", "paper_wall_foot", "paper_wall_head")) {
 			ALL.put(wall, WoodlandBlocks.register(wall, PaperWallBlock::new, BlockBehaviour.Properties.of().strength(0.4F).sound(SoundType.WOOL).lightLevel(s -> 13)));

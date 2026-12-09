@@ -10,11 +10,13 @@ import life.shizune.woodland.world.Places;
 import life.shizune.woodland.world.Renewal;
 import life.shizune.woodland.world.Zone;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -29,6 +31,9 @@ public final class Happenings {
 	public static final double FROM = 6.0;
 	/** What Burr asks on a cheap day, out of a hundred. */
 	private static final int SALE = 80;
+	/** The hours the two keen ones spend where it is busy. */
+	private static final double GATHER_FROM = 9.0;
+	private static final double GATHER_TO = 16.0;
 
 	/** The small things that can happen. */
 	public enum Kind {
@@ -98,6 +103,25 @@ public final class Happenings {
 	/** Which part of the valley would be busy on a given day, were it a busy day: drawn from them all, open or not. */
 	public static Zone busy(final int day) {
 		return Zone.values()[new Random(day * 3571L).nextInt(Zone.values().length)];
+	}
+
+	/**
+	 * Where the two who most like fish and small creatures spend the middle of a busy day: on dry ground in the middle of
+	 * the busy part, Longreed nearer, Frond a step further; null for the others, at other hours, or with nowhere to stand.
+	 */
+	public static @Nullable BlockPos gather(final GuestKind kind, final Level level) {
+		int place = kind == GuestKind.LONGREED ? 0 : kind == GuestKind.FROND ? 1 : -1;
+		Zone zone = lively(level);
+		double hour = Almanac.hour(level);
+		if (place < 0 || zone == null || hour < GATHER_FROM || hour >= GATHER_TO || !kind.here(Valley.of(level))) {
+			return null;
+		}
+		BlockPos middle = new BlockPos(zone.x, 0, zone.z);
+		if (!level.hasChunkAt(middle)) {
+			return null;
+		}
+		List<BlockPos> free = Contest.standable(level, level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, middle));
+		return place < free.size() ? free.get(place) : null;
 	}
 
 	/** How many times the usual number of things lie about to be picked up today. */

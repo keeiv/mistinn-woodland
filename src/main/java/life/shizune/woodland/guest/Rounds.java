@@ -102,6 +102,10 @@ public final class Rounds {
 		if (contest != null) {
 			return contest;
 		}
+		BlockPos busy = Happenings.gather(kind, level);
+		if (busy != null) {
+			return busy;
+		}
 		// after tea two of them go and look at the shadows before bed
 		Ledger valley = Valley.of(level);
 		if (hour >= TEA_TO && hour < 23.0 && Hall.stage(valley) > 0 && kind != GuestKind.NIGHTPOST) {

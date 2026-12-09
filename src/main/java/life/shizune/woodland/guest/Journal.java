@@ -6,6 +6,7 @@ import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import life.shizune.woodland.Woodland;
 import life.shizune.woodland.garden.FlowerBlock;
 import life.shizune.woodland.garden.Hue;
 import life.shizune.woodland.net.Show;
@@ -17,11 +18,15 @@ import life.shizune.woodland.world.House;
 import life.shizune.woodland.world.Renewal;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -44,6 +49,8 @@ public final class Journal {
 	/** What each of them can add, after the one bell any valley has; together four. */
 	private static final double[] WEIGHT = {1.5, 1.0, 0.5, 1.0};
 	public static final String[] TIPS = {"decor", "flowers", "hues", "built"};
+	/** Has the ground of the walk loaded wherever anybody happens to be; lets go by itself after a minute. Never saved. */
+	private static final TicketType WALK = Registry.register(BuiltInRegistries.TICKET_TYPE, Woodland.id("journal_walk"), new TicketType(1200L, TicketType.FLAG_LOADING));
 
 	private Journal() {
 	}
@@ -63,25 +70,46 @@ public final class Journal {
 		Ledger valley = Valley.of(server);
 		int today = Almanac.day(level) + 1;
 		if (Almanac.dayOfSeason(level) != Almanac.DAYS_IN_SEASON || Almanac.hour(level) < 6.0 || valley.count("journal/day") == today
-			|| !GuestKind.WHORL.here(valley)) {
+			|| !GuestKind.WHORL.here(valley) || !loaded(level)) {
 			return;
 		}
 		double[] parts = look(level, valley);
-		double points = 0.0;
 		int tip = 0;
 		for (int i = 0; i < parts.length; i++) {
-			points += parts[i] * WEIGHT[i];
 			if (parts[i] < parts[tip]) {
 				tip = i;
 			}
 		}
-		int bells = Math.clamp(1 + Math.round(points), 1, 5);
+		int bells = bells(parts);
 		int lowest = tip;
 		Valley.change(server, l -> l.with("journal/day", today).with("journal/n", l.count("journal/n") + 1).with("journal/bells", bells)
 			.with("journal/tip", lowest + 1));
 	}
 
-	/** How far along each of the four is, from nought to one. */
+	/** How many bells the four come to. */
+	public static int bells(final double[] parts) {
+		double points = 0.0;
+		for (int i = 0; i < parts.length; i++) {
+			points += parts[i] * WEIGHT[i];
+		}
+		return Math.clamp(1 + Math.round(points), 1, 5);
+	}
+
+	/** Whether all the ground of the walk is loaded; what is not is asked for, and the walk waits for it. */
+	private static boolean loaded(final ServerLevel level) {
+		boolean all = true;
+		for (int x = -REACH >> 4; x <= REACH >> 4; x++) {
+			for (int z = -REACH >> 4; z <= REACH >> 4; z++) {
+				if (level.getChunkSource().getChunkNow(x, z) == null) {
+					level.getChunkSource().addTicketWithRadius(WALK, new ChunkPos(x, z), 0);
+					all = false;
+				}
+			}
+		}
+		return all;
+	}
+
+	/** How far along each of the four is, from nought to one, counting only the ground that is loaded. */
 	public static double[] look(final ServerLevel level, final Ledger valley) {
 		Set<Block> furniture = new HashSet<>(Furniture.all());
 		int decor = 0;

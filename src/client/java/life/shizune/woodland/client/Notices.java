@@ -6,6 +6,8 @@ import java.util.Deque;
 import java.util.List;
 import life.shizune.woodland.client.screen.Lines;
 import life.shizune.woodland.client.screen.Panel;
+import life.shizune.woodland.time.Almanac;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -14,7 +16,7 @@ import net.minecraft.util.Mth;
 /**
  * The day's news, on small cards at the top right of the screen: somebody passing through has stopped by the fire, the
  * wind has got up, the contest is on. They come in one under another, stay long enough to be read, and go; never more
- * than three at once, and the chat is left for people.
+ * than three at once, and the chat is left for people. What came today can be read again on the pause screen.
  */
 public final class Notices {
 	private static final int MOST = 3;
@@ -29,6 +31,10 @@ public final class Notices {
 
 	private static final Deque<Card> WAITING = new ArrayDeque<>();
 	private static final List<Card> SHOWN = new ArrayList<>();
+	/** What came today, newest first, for the pause screen to remember; and which day that is. */
+	private static final Deque<Component> TODAY = new ArrayDeque<>();
+	private static int day = -1;
+	private static final int KEPT = 6;
 
 	private Notices() {
 	}
@@ -36,6 +42,25 @@ public final class Notices {
 	/** A piece of news to show. */
 	public static void add(final Component words) {
 		WAITING.add(new Card(words, STAY + words.getString().length() * A_LETTER, 0L));
+		Minecraft mc = Minecraft.getInstance();
+		int now = mc.level == null ? -1 : Almanac.day(mc.level);
+		if (now != day) {
+			TODAY.clear();
+			day = now;
+		}
+		TODAY.addFirst(words);
+		while (TODAY.size() > KEPT) {
+			TODAY.removeLast();
+		}
+	}
+
+	/** Today's news, newest first; none once the day has turned. */
+	public static List<Component> today() {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level == null || Almanac.day(mc.level) != day) {
+			return List.of();
+		}
+		return List.copyOf(TODAY);
 	}
 
 	/** The news being shown now and waiting, for tests. */
@@ -49,6 +74,8 @@ public final class Notices {
 	public static void clear() {
 		WAITING.clear();
 		SHOWN.clear();
+		TODAY.clear();
+		day = -1;
 	}
 
 	static void draw(final GuiGraphicsExtractor g, final Font font) {

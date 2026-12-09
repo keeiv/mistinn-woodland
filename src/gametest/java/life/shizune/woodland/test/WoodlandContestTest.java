@@ -126,22 +126,31 @@ public class WoodlandContestTest implements FabricClientGameTest {
 		}
 	}
 
-	/** Whether, over many days of every season without rain, no neighbour's three come to more than the finest three of that day. */
-	private static boolean fair(final Ledger valley) {
+	/**
+	 * Whether, over many days of every season without rain and however much of the valley is open, no neighbour's three
+	 * come to more than the finest three that could be caught that day.
+	 */
+	private static boolean fair(final Ledger whole) {
 		try {
 			Method rivals = Contest.class.getDeclaredMethod("rivals", Ledger.class, Contest.Kind.class, Season.class, int.class, boolean.class);
 			rivals.setAccessible(true);
-			for (Season season : Season.values()) {
-				Contest.Kind kind = Contest.Kind.of(season);
-				int finest = Species.all().stream().filter(s -> s.kind() == kind.caught && s.zone() != null && s.inSeason(season) && !s.rain()
-						&& (Almanac.within(s.hours(), 10.0) || Almanac.within(s.hours(), 15.0)))
-					.map(Species::price).sorted(Comparator.reverseOrder()).limit(Contest.BEST).mapToInt(Integer::intValue).sum();
-				for (int at = 1; at <= 300; at++) {
-					for (Object entry : (List<?>) rivals.invoke(null, valley, kind, season, at, false)) {
-						Method score = entry.getClass().getDeclaredMethod("score");
-						score.setAccessible(true);
-						if ((int) score.invoke(entry) > finest) {
-							return false;
+			for (int parts = 1; parts <= Zone.values().length; parts++) {
+				// as in Story, where the valley opens a part at a time
+				Ledger valley = whole.without(Valley.FREE).with("parts", parts);
+				int open = parts;
+				for (Season season : Season.values()) {
+					Contest.Kind kind = Contest.Kind.of(season);
+					int finest = Species.all().stream().filter(s -> s.kind() == kind.caught && s.zone() != null && s.zone().ordinal() < open && s.inSeason(season)
+							&& !s.rain() && (Almanac.within(s.hours(), 10.0) || Almanac.within(s.hours(), 15.0)))
+						.map(Species::price).sorted(Comparator.reverseOrder()).limit(Contest.BEST).mapToInt(Integer::intValue).sum();
+					for (int at = 1; at <= 300; at++) {
+						for (Object entry : (List<?>) rivals.invoke(null, valley, kind, season, at, false)) {
+							Method score = entry.getClass().getDeclaredMethod("score");
+							score.setAccessible(true);
+							if ((int) score.invoke(entry) > finest) {
+								Woodland.LOGGER.info("[woodland test] unfair: parts {} {} day {} rival {} finest {}", parts, season, at, score.invoke(entry), finest);
+								return false;
+							}
 						}
 					}
 				}

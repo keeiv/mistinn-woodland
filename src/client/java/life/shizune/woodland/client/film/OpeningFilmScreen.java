@@ -72,7 +72,7 @@ public final class OpeningFilmScreen extends Screen {
 		if (dark > 0) {
 			g.fill(0, 0, this.width, this.height, dark << 24 | 0x040C0C);
 		}
-		if (time > 40.0F && time < OpeningFilm.LENGTH - 40.0F) {
+		if (time > 40.0F && time < this.film.length - 40.0F) {
 			Component hint = Component.translatable("film.woodland.skip");
 			g.text(this.font, hint, this.width - this.font.width(hint) - 8, (bar - 8) / 2, 0x66FFFFFF, false);
 		}

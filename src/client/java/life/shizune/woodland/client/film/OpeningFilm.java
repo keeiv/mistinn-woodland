@@ -1,14 +1,20 @@
 package life.shizune.woodland.client.film;
 
+import java.util.ArrayList;
 import java.util.List;
 import life.shizune.woodland.client.Hud;
 import life.shizune.woodland.net.Show;
 import life.shizune.woodland.world.Places;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
@@ -17,7 +23,7 @@ import org.jspecify.annotations.Nullable;
  * off the player and moved through the real valley in a few shots, black bars in, a card or two at the lower left,
  * and the four lines of the arrival as words under the picture. It comes down through the fog, follows the path up
  * behind them, looks at the hand on the copper in their pocket, goes to the empty bell, and hands the view back
- * at their own eyes. Esc ends it, and the lines not yet shown are told as usual.
+ * at their own eyes. Somebody who comes to a valley that already rings sees a shorter one. Esc ends it, and the lines not yet shown are told as usual.
  */
 public final class OpeningFilm {
 	/** One shot: from when to when, the eye and what it looks at at both ends, the lens, and how the player stands. */
@@ -28,7 +34,11 @@ public final class OpeningFilm {
 	record Card(int from, int to, String key, boolean wordmark) {
 	}
 
+	/** The whole opening, and the shorter one for somebody who comes to a valley already set going. */
 	static final int LENGTH = 600;
+	private static final int SHORT = 350;
+	/** The arrival's lines for a valley whose bell already rings. */
+	private static final String LATE = "arrive.late";
 	/** How long the picture takes to come out of black, and the bars to go at the end. */
 	private static final float FADE = 30.0F;
 	private static final float BARS_OUT = 50.0F;
@@ -48,6 +58,8 @@ public final class OpeningFilm {
 	/** The arrival's lines, each under one shot. */
 	final List<Component> lines;
 	private final Show told;
+	/** How long this opening runs. */
+	public final int length;
 	private int ticks;
 	private final CameraType before;
 	private final boolean hudHidden;
@@ -55,8 +67,13 @@ public final class OpeningFilm {
 	private OpeningFilm(final Minecraft mc, final Show told) {
 		this.told = told;
 		this.lines = told.lines();
-		this.shots = shots(mc);
-		this.cards = List.of(new Card(30, 120, "", true), new Card(400, 490, "film.woodland.bell", false));
+		boolean late = told.about().equals(LATE);
+		this.shots = new ArrayList<>(late ? shortShots(mc) : shots(mc));
+		this.length = this.shots.getLast().to;
+		for (int i = 0; i < this.shots.size(); i++) {
+			this.shots.set(i, clear(mc, this.shots.get(i), i == this.shots.size() - 1));
+		}
+		this.cards = late ? List.of(new Card(30, 120, "", true)) : List.of(new Card(30, 120, "", true), new Card(400, 490, "film.woodland.bell", false));
 		this.before = mc.options.getCameraType();
 		this.hudHidden = mc.gui.hud.isHidden();
 	}
@@ -85,7 +102,7 @@ public final class OpeningFilm {
 	 */
 	public static boolean takes(final Show show) {
 		Minecraft mc = Minecraft.getInstance();
-		if (!wanted || current != null || pending != null || mc.player == null || !show.about().equals("arrive") || show.lines().isEmpty()) {
+		if (!wanted || current != null || pending != null || mc.player == null || !(show.about().equals("arrive") || show.about().equals(LATE)) || show.lines().isEmpty()) {
 			return false;
 		}
 		pending = show;
@@ -109,7 +126,6 @@ public final class OpeningFilm {
 	 */
 	private static List<Shot> shots(final Minecraft mc) {
 		Vec3 me = mc.player.position();
-		Vec3 chest = me.add(0.0, 1.3, 0.0);
 		Vec3 fire = Vec3.atCenterOf(Places.FIRE);
 		Vec3 bell = Vec3.atCenterOf(Places.BELL).add(0.0, 0.2, 0.0);
 		float facing = mc.player.getYRot();
@@ -117,13 +133,110 @@ public final class OpeningFilm {
 			// down through the fog towards the fire
 			new Shot(0, 140, ground(mc, me.x + 6, me.z + 40, 26.0), ground(mc, me.x + 3, me.z + 17, 9.0), fire.add(0, -2, 0), fire.add(0, 1, 0), 60.0F, facing, 0.0F),
 			// up the path, behind them
-			new Shot(140, 270, ground(mc, me.x + 2.5, me.z + 24, 1.9), ground(mc, me.x + 0.6, me.z + 5, 1.8), chest.add(-1.0, 0.2, -12.0), chest.add(-0.4, 0.4, -10.0), 55.0F, facing, 4.0F),
+			path(mc, me, facing),
 			// beside them, the hand at the pocket
 			new Shot(270, 400, me.add(2.2, 1.6, -1.2), me.add(1.6, 1.4, -1.6), me.add(0.2, 0.9, 0.0), me.add(0.1, 1.0, 0.0), 45.0F, facing + 20.0F, 45.0F),
 			// the empty bell on the bent tree
 			new Shot(400, 520, bell.add(4.5, -1.6, 4.0), bell.add(-3.5, -1.4, 4.5), bell, bell.add(0.0, -0.2, 0.0), 50.0F, facing, -8.0F),
 			// back behind them, and the view is theirs again
 			new Shot(520, LENGTH, bell.add(-2.0, -0.6, 8.0), me.add(0.0, mc.player.getEyeHeight(), 0.0), bell, me.add(0.0, mc.player.getEyeHeight() - 0.15, -9.0), 70.0F, facing, 1.0F));
+	}
+
+	/**
+	 * The shorter opening, for somebody who comes to a valley whose bell already rings: down through the fog, up the path
+	 * behind them, and into their own eyes.
+	 */
+	private static List<Shot> shortShots(final Minecraft mc) {
+		Vec3 me = mc.player.position();
+		Vec3 chest = me.add(0.0, 1.3, 0.0);
+		Vec3 fire = Vec3.atCenterOf(Places.FIRE);
+		float facing = mc.player.getYRot();
+		double eye = mc.player.getEyeHeight();
+		return List.of(
+			new Shot(0, 140, ground(mc, me.x + 6, me.z + 40, 26.0), ground(mc, me.x + 3, me.z + 17, 9.0), fire.add(0, -2, 0), fire.add(0, 1, 0), 60.0F, facing, 0.0F),
+			path(mc, me, facing),
+			new Shot(270, SHORT, ground(mc, me.x + 0.6, me.z + 5, 1.8), me.add(0.0, eye, 0.0), chest.add(-0.4, 0.4, -10.0), me.add(0.0, eye - 0.15, -9.0), 70.0F, facing, 1.0F));
+	}
+
+	/**
+	 * Up the path behind them: from straight behind, or from a little to one side where a tree stands straight behind,
+	 * whichever way needs the view lifted least.
+	 */
+	private static Shot path(final Minecraft mc, final Vec3 me, final float facing) {
+		Vec3 chest = me.add(0.0, 1.3, 0.0);
+		Shot best = null;
+		double least = Double.MAX_VALUE;
+		for (int turn : new int[] {0, 30, -30, 60, -60}) {
+			double r = Math.toRadians(turn);
+			Vec3 far = new Vec3(2.5 * Math.cos(r) - 24.0 * Math.sin(r), 0.0, 2.5 * Math.sin(r) + 24.0 * Math.cos(r));
+			Vec3 near = new Vec3(0.6 * Math.cos(r) - 5.0 * Math.sin(r), 0.0, 0.6 * Math.sin(r) + 5.0 * Math.cos(r));
+			Shot shot = new Shot(140, 270, ground(mc, me.x + far.x, me.z + far.z, 1.9), ground(mc, me.x + near.x, me.z + near.z, 1.8),
+				chest.add(-1.0, 0.2, -12.0), chest.add(-0.4, 0.4, -10.0), 55.0F, facing, 4.0F);
+			Shot cleared = clear(mc, shot, false);
+			// a view that cannot see them is the worst of all; past that, the lower the better
+			double score = cleared.eyeFrom.y - shot.eyeFrom.y;
+			for (int i = 0; i <= 8; i++) {
+				double t = i / 8.0;
+				Vec3 eye = cleared.eyeFrom.lerp(cleared.eyeTo, t);
+				if (seen(mc, eye, chest) < 1.0) {
+					score += 10.0;
+				}
+				// leaves right before the lens fill the picture even when they do not hide them
+				Vec3 ahead = cleared.lookFrom.lerp(cleared.lookTo, t);
+				if (seen(mc, eye, ahead) < Math.min(4.0, eye.distanceTo(ahead)) / eye.distanceTo(ahead)) {
+					score += 5.0;
+				}
+			}
+			if (score < least - 0.5) {
+				least = score;
+				best = shot;
+			}
+		}
+		return best;
+	}
+
+	/**
+	 * The shot lifted clear of whatever stands in its way, a tree's crown or a roof: the way the eye goes is looked along,
+	 * and the shot raised by as much as its worst point needs. The last shot ends at the player's eyes, so only its start
+	 * is raised and it comes down to them.
+	 */
+	private static Shot clear(final Minecraft mc, final Shot shot, final boolean last) {
+		double lift = 0.0;
+		for (int round = 0; round < 3; round++) {
+			double need = 0.0;
+			Vec3 from = shot.eyeFrom.add(0.0, lift, 0.0);
+			Vec3 to = last ? shot.eyeTo : shot.eyeTo.add(0.0, lift, 0.0);
+			// the end of the last shot is the player's own head, which is never in the way
+			int samples = last ? 15 : 16;
+			for (int i = 0; i <= samples; i++) {
+				Vec3 at = from.lerp(to, i / 16.0);
+				int up = 0;
+				while (up < 24 && blocked(mc, at.add(0.0, up, 0.0))) {
+					up++;
+				}
+				need = Math.max(need, up == 0 ? 0.0 : up + 2.2);
+			}
+			if (need == 0.0) {
+				break;
+			}
+			lift += need;
+		}
+		if (lift == 0.0) {
+			return shot;
+		}
+		Vec3 up = new Vec3(0.0, lift, 0.0);
+		return new Shot(shot.from, shot.to, shot.eyeFrom.add(up), last ? shot.eyeTo : shot.eyeTo.add(up), shot.lookFrom, shot.lookTo, shot.fov, shot.yaw, shot.pitch);
+	}
+
+	/** How far along the way from the eye to a point one sees before something is in the way, 0 to 1. */
+	private static double seen(final Minecraft mc, final Vec3 eye, final Vec3 point) {
+		HitResult hit = mc.level.clip(new ClipContext(eye, point, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+		return hit.getType() == HitResult.Type.MISS ? 1.0 : eye.distanceTo(hit.getLocation()) / eye.distanceTo(point);
+	}
+
+	private static boolean blocked(final Minecraft mc, final Vec3 at) {
+		BlockState state = mc.level.getBlockState(BlockPos.containing(at));
+		return !state.isAir() && (state.isSolid() || state.canOcclude() || state.is(BlockTags.LEAVES));
 	}
 
 	/** A point this far over the ground there, tree tops and water counted, so that the view is never inside a tree. */
@@ -157,10 +270,10 @@ public final class OpeningFilm {
 		}
 		film.ticks++;
 		// the last few ticks are seen from the player's own eyes, where the shot has come to: their body is not in the way
-		if (film.ticks >= LENGTH - EYES && mc.options.getCameraType() != CameraType.FIRST_PERSON) {
+		if (film.ticks >= film.length - EYES && mc.options.getCameraType() != CameraType.FIRST_PERSON) {
 			mc.options.setCameraType(CameraType.FIRST_PERSON);
 		}
-		if (film.ticks >= LENGTH) {
+		if (film.ticks >= film.length) {
 			film.end(mc, false);
 		}
 	}
@@ -199,7 +312,7 @@ public final class OpeningFilm {
 
 	/** The picture's time, in ticks into the opening. */
 	float time(final float partial) {
-		return Mth.clamp(this.ticks + partial, 0.0F, LENGTH);
+		return Mth.clamp(this.ticks + partial, 0.0F, this.length);
 	}
 
 	private Shot shot(final float time) {
@@ -254,7 +367,7 @@ public final class OpeningFilm {
 
 	/** How far the bars are in, 0 to 1: in at once, out over the last shot. */
 	float bars(final float partial) {
-		return Mth.clamp((LENGTH - this.time(partial)) / BARS_OUT, 0.0F, 1.0F);
+		return Mth.clamp((this.length - this.time(partial)) / BARS_OUT, 0.0F, 1.0F);
 	}
 
 	/** How dark the picture is, 0 to 1: it comes up out of black. */

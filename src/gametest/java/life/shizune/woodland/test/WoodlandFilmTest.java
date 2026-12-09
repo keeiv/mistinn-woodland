@@ -43,6 +43,17 @@ public class WoodlandFilmTest implements FabricClientGameTest {
 			context.waitTicks(2);
 			ValleyVisit.check(context.computeOnClient(mc -> OpeningFilm.current() == null && WoodlandClient.telling()
 				&& mc.options.getCameraType() == CameraType.FIRST_PERSON), "Esc ends it, and the lines it had not shown are told over the world");
+		}
+		// a valley that already rings (the free way of playing) has a shorter opening of its own
+		try (ValleyVisit visit = new ValleyVisit(context, true)) {
+			context.waitFor(mc -> OpeningFilm.current() != null, 400);
+			ValleyVisit.check(context.computeOnClient(mc -> OpeningFilm.current().length < 400), "somebody coming to a valley that rings sees a shorter opening");
+			context.waitFor(mc -> OpeningFilm.current() == null || OpeningFilm.current().ticks() >= 200, 600);
+			visit.photo("film_late_path");
+			context.waitFor(mc -> OpeningFilm.current() == null, 400);
+			context.waitTicks(5);
+			ValleyVisit.check(context.computeOnClient(mc -> mc.gui.screen() == null && !mc.gui.hud.isHidden()
+				&& mc.options.getCameraType() == CameraType.FIRST_PERSON), "and is handed the view after it too");
 		} finally {
 			OpeningFilm.want(false);
 		}

@@ -11,6 +11,7 @@ import life.shizune.woodland.guest.NameDays;
 import life.shizune.woodland.guest.Story;
 import life.shizune.woodland.guest.Work;
 import life.shizune.woodland.nature.Lanterns;
+import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
@@ -45,7 +46,10 @@ public final class Goals {
 
 	private static List<Component> now(final Level level, final Ledger valley, final Ledger person) {
 		if (!valley.has(Valley.RUNG)) {
-			return List.of(Component.translatable(valley.has(Valley.HUNG) ? "goal.woodland.ring" : "goal.woodland.hang"));
+			// the very first things, with the key that does them, for somebody who has never played
+			Component use = Component.keybind("key.use");
+			return List.of(valley.has(Valley.HUNG) ? Component.translatable("goal.woodland.ring", use)
+				: Component.translatable("goal.woodland.hang", Component.translatable(WoodlandItems.BELL_HEART.getDescriptionId()), use));
 		}
 		List<Component> goals = new ArrayList<>();
 		int gate = Valley.nextGate(valley);

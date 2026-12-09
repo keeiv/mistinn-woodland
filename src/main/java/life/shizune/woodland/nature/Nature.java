@@ -3,6 +3,7 @@ package life.shizune.woodland.nature;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import life.shizune.woodland.guest.Happenings;
 import life.shizune.woodland.guest.Mending;
 import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandItems;
@@ -74,7 +75,9 @@ public final class Nature {
 		List<WildEntity> wild = level.getEntitiesOfClass(WildEntity.class, near);
 		long lying = wild.stream().filter(w -> w.move() == Species.Move.LIE).count();
 		long sunk = wild.stream().filter(w -> w.move() == Species.Move.SUNK).count();
-		if (wild.size() - lying - sunk < INSECTS) {
+		// where the valley is busy today there are twice as many
+		int busy = Zone.at(player.getX(), player.getZ()) == Happenings.lively(level) && !Isles.here(level) ? 2 : 1;
+		if (wild.size() - lying - sunk < INSECTS * busy) {
 			send(level, player, Species.Kind.INSECT);
 		}
 		if (lying < LYING) {
@@ -89,7 +92,7 @@ public final class Nature {
 		if (sunk < SUNK && Isles.here(level)) {
 			sink(level, player);
 		}
-		if (level.getEntitiesOfClass(ShadowEntity.class, near).size() < SHADOWS) {
+		if (level.getEntitiesOfClass(ShadowEntity.class, near).size() < SHADOWS * busy) {
 			for (int tries = 0; tries < 6; tries++) {
 				if (send(level, player, Species.Kind.FISH)) {
 					break;

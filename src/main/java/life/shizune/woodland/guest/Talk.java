@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
@@ -34,6 +35,9 @@ import org.jspecify.annotations.Nullable;
  * does not come back within three days, so nobody says the same thing twice in a row.
  */
 public final class Talk {
+	/** What a line about the day itself is conditioned on. */
+	private static final Set<String> TODAY = Set.of("hour", "season", "rain", "snow", "rainbow", "curtains", "tea", "happen", "contest");
+
 	private static final int REST_DAYS = 3;
 
 	/** One line: its place in the language files, and when it fits. */
@@ -41,6 +45,15 @@ public final class Talk {
 		/** Everyday chat: said on any day, at most once somebody else it speaks of is about. */
 		public boolean everyday() {
 			return this.when.stream().allMatch(c -> c.startsWith("with:"));
+		}
+
+		/**
+		 * Whether this is about the day itself (the hour, the weather, the season, the tea, what is on), which is said
+		 * with the first word of the day and not again. Lines about how things stand (a debt, a thing not yet known, a
+		 * bell not yet rung) carry news, and may come up whenever.
+		 */
+		public boolean aboutToday() {
+			return this.when.stream().anyMatch(c -> TODAY.contains(c.contains(":") ? c.substring(0, c.indexOf(':')) : c));
 		}
 	}
 
@@ -76,7 +89,7 @@ public final class Talk {
 		Ledger person = Valley.of(player);
 		int today = Almanac.day(player.level());
 		// the first word of the day is about the day: the hour, the weather, the season, what has happened; after that
-		// it is everyday chat, unless something has happened that wants saying once
+		// it is everyday chat, or news of how things stand, but not the day again
 		boolean again = person.count("talked/" + kind.id()) == today + 1;
 		Line best = again ? best(player, kind, person, today, true) : null;
 		if (best == null) {
@@ -95,7 +108,7 @@ public final class Talk {
 		Line best = null;
 		int bestHeard = 0;
 		for (Line line : LINES.get(kind)) {
-			if (everyday && !line.everyday() && !line.when.contains("once")) {
+			if (everyday && line.aboutToday() && !line.when.contains("once")) {
 				continue;
 			}
 			// stored a day late, so that zero means never

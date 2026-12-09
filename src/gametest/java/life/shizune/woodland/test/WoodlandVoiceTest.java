@@ -7,6 +7,7 @@ import life.shizune.woodland.client.screen.TalkScreen;
 import life.shizune.woodland.client.screen.Voices;
 import life.shizune.woodland.guest.Errands;
 import life.shizune.woodland.guest.GuestKind;
+import life.shizune.woodland.guest.Homestead;
 import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.guest.Talk;
 import life.shizune.woodland.state.Valley;
@@ -44,6 +45,20 @@ public class WoodlandVoiceTest implements FabricClientGameTest {
 			Woodland.LOGGER.info("[woodland test] first talks: {} particular, {} chat; later talks: {} particular, {} chat", counts[0], counts[1], counts[2], counts[3]);
 			ValleyVisit.check(counts[3] >= counts[2] * 3, "after the first word of the day, guests mostly chat");
 			ValleyVisit.check(counts[0] >= counts[1], "and the first word of the day is mostly about the day");
+			// news of how things stand is not kept back for the morning: a debt on the house comes up on a later talk too
+			String owed = visit.server(p -> {
+				Valley.change(p.level().getServer(), l -> l.with(Homestead.OWED, 40));
+				for (int time = 0; time < 3; time++) {
+					String key = Talk.pick(p, GuestKind.BURR);
+					if (key != null && key.endsWith(".owed")) {
+						Valley.change(p.level().getServer(), l -> l.with(Homestead.OWED, 0));
+						return key;
+					}
+				}
+				Valley.change(p.level().getServer(), l -> l.with(Homestead.OWED, 0));
+				return "";
+			});
+			ValleyVisit.check(owed.endsWith(".owed"), "news still comes up after the first word of the day: " + owed);
 			List<String> said = visit.server(p -> {
 				int today = Almanac.day(p.level()) + 1;
 				List<String> lines = new ArrayList<>();

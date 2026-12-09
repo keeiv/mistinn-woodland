@@ -96,8 +96,10 @@ public final class WoodlandStoryTest implements FabricClientGameTest {
 	private static void fish(final ClientGameTestContext context, final ValleyVisit visit) {
 		Vec3 water = visit.server(WoodlandStoryTest::water);
 		hold(visit, new ItemStack(WoodlandItems.REED_ROD));
-		visit.stand(water.x, water.y + 1.2, water.z + 6.0, 180.0F, 15.0F);
+		// held at the surface, wading, before the wait for the world to draw: how long that takes varies, and a player left
+		// to sink through it may end up too deep to cast
 		visit.on(p -> p.setNoGravity(true));
+		visit.stand(water.x, water.y - 0.4, water.z + 6.0, 180.0F, 25.0F);
 		use(context);
 		context.waitTicks(40);
 		ValleyVisit.check(visit.server(p -> !floats(p).isEmpty()), "the float is out");

@@ -22,6 +22,10 @@ public class WoodlandPeopleTest implements FabricClientGameTest {
 			context.waitTicks(10);
 			String later = context.computeOnClient(mc -> String.join("\n", NotebookScreen.card(GuestKind.KETTLE).stream().map(Component::getString).toList()));
 			ValleyVisit.check(!later.contains("not yet known") && later.contains("Loves:"), "and a good friend knows what it loves:\n" + later);
+			visit.on(p -> Valley.change(p, l -> l.with("q/kettle.1", 2)));
+			context.waitTicks(10);
+			String told = context.computeOnClient(mc -> String.join("\n", NotebookScreen.card(GuestKind.KETTLE).stream().map(Component::getString).toList()));
+			ValleyVisit.check(told.contains("You've told them:") && told.contains("Tea: Bitter"), "and what one told it, when it asked:\n" + told);
 			context.setScreen(() -> new NotebookScreen(NotebookScreen.Tab.PEOPLE));
 			context.waitTicks(5);
 			// the cursor on Kettle's name: the page's first name is a row under its heading, fifteen apart

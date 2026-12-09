@@ -113,6 +113,9 @@ final class Hud {
 		if (valley.has(Valley.RUNG) && (mc.gui.screen() == null || mc.gui.screen() instanceof TalkScreen)) {
 			corner(g, mc.font, valley, mc);
 		}
+		if (mc.gui.screen() == null) {
+			FirstSteps.draw(g, mc.font, mc);
+		}
 		Component shadow = ShadowLampRenderer.read();
 		if (shadow != null && mc.gui.screen() == null) {
 			int half = mc.font.width(shadow) / 2;

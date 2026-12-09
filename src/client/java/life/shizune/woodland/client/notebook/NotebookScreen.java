@@ -3,7 +3,10 @@ package life.shizune.woodland.client.notebook;
 import java.util.List;
 import java.util.Locale;
 import life.shizune.woodland.client.WoodlandClient;
+import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.registry.WoodlandSounds;
+import life.shizune.woodland.state.Valley;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
@@ -75,6 +78,10 @@ public final class NotebookScreen extends Screen {
 
 	@Override
 	protected void init() {
+		// the first day's card stops once the book has been found
+		if (this.minecraft.player != null && !Valley.of(this.minecraft.player).has(Valley.READ_BOOK)) {
+			ClientPlayNetworking.send(new Ask("opened", "", 1));
+		}
 		int x = this.left() + 12;
 		for (Tab each : Tab.values()) {
 			// the open one has its name on it, the others only their picture

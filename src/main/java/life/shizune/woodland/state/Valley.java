@@ -28,6 +28,8 @@ public final class Valley {
 	/** The old keeper has come home. */
 	public static final String HOME = "beat/home";
 	public static final String CHESTNUTS = "chestnuts";
+	/** Somebody has opened their notebook at least once (kept with them). */
+	public static final String READ_BOOK = "seen/book";
 
 	/** Words that must be given back before the bell carries over the next part of the valley. */
 	private static final int[] GATES = {0, 4, 10, 17, 24, 30};

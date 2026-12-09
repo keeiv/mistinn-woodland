@@ -52,7 +52,8 @@
     "paint_1": "painted",
     "contest": "contest",
     "journal": "journal",
-    "journal5": "bells:5"
+    "journal5": "bells:5",
+    "happen_windy": "happen:windy"
   },
   "burr": {
     "first": "once",
@@ -363,7 +364,8 @@
     "curtains": "curtains",
     "cabins": "cabins:1",
     "lantern_1": "lantern",
-    "contest": "contest"
+    "contest": "contest",
+    "happen_windy": "happen:windy"
   },
   "patter": {
     "isle": "once isles:2",

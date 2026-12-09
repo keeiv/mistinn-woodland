@@ -80,7 +80,7 @@ public final class Nature {
 		if (wild.size() - lying - sunk < INSECTS * busy) {
 			send(level, player, Species.Kind.INSECT);
 		}
-		if (lying < LYING) {
+		if (lying < (long) LYING * Happenings.blown(level)) {
 			if (level.getRandom().nextInt(3) == 0) {
 				send(level, player, Species.Kind.FIND);
 			} else {

@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/pale_table",
+  "textures": {
+    "p": "woodland:block/pale_plank_purple",
+    "particle": "woodland:block/pale_plank_purple"
+  }
+}

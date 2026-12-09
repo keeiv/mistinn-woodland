@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/shell_lamp",
+  "textures": {
+    "s": "woodland:block/shell_shade_leaf",
+    "particle": "woodland:block/shell_shade_leaf"
+  }
+}

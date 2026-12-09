@@ -1,18 +1,153 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,paint=plain": {
       "model": "woodland:block/wardrobe"
     },
-    "facing=east": {
+    "facing=north,paint=white": {
+      "model": "woodland:block/painted/white/wardrobe"
+    },
+    "facing=north,paint=red": {
+      "model": "woodland:block/painted/red/wardrobe"
+    },
+    "facing=north,paint=yellow": {
+      "model": "woodland:block/painted/yellow/wardrobe"
+    },
+    "facing=north,paint=blue": {
+      "model": "woodland:block/painted/blue/wardrobe"
+    },
+    "facing=north,paint=pink": {
+      "model": "woodland:block/painted/pink/wardrobe"
+    },
+    "facing=north,paint=orange": {
+      "model": "woodland:block/painted/orange/wardrobe"
+    },
+    "facing=north,paint=purple": {
+      "model": "woodland:block/painted/purple/wardrobe"
+    },
+    "facing=north,paint=night": {
+      "model": "woodland:block/painted/night/wardrobe"
+    },
+    "facing=north,paint=leaf": {
+      "model": "woodland:block/painted/leaf/wardrobe"
+    },
+    "facing=east,paint=plain": {
       "model": "woodland:block/wardrobe",
       "y": 90
     },
-    "facing=south": {
+    "facing=east,paint=white": {
+      "model": "woodland:block/painted/white/wardrobe",
+      "y": 90
+    },
+    "facing=east,paint=red": {
+      "model": "woodland:block/painted/red/wardrobe",
+      "y": 90
+    },
+    "facing=east,paint=yellow": {
+      "model": "woodland:block/painted/yellow/wardrobe",
+      "y": 90
+    },
+    "facing=east,paint=blue": {
+      "model": "woodland:block/painted/blue/wardrobe",
+      "y": 90
+    },
+    "facing=east,paint=pink": {
+      "model": "woodland:block/painted/pink/wardrobe",
+      "y": 90
+    },
+    "facing=east,paint=orange": {
+      "model": "woodland:block/painted/orange/wardrobe",
+      "y": 90
+    },
+    "facing=east,paint=purple": {
+      "model": "woodland:block/painted/purple/wardrobe",
+      "y": 90
+    },
+    "facing=east,paint=night": {
+      "model": "woodland:block/painted/night/wardrobe",
+      "y": 90
+    },
+    "facing=east,paint=leaf": {
+      "model": "woodland:block/painted/leaf/wardrobe",
+      "y": 90
+    },
+    "facing=south,paint=plain": {
       "model": "woodland:block/wardrobe",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,paint=white": {
+      "model": "woodland:block/painted/white/wardrobe",
+      "y": 180
+    },
+    "facing=south,paint=red": {
+      "model": "woodland:block/painted/red/wardrobe",
+      "y": 180
+    },
+    "facing=south,paint=yellow": {
+      "model": "woodland:block/painted/yellow/wardrobe",
+      "y": 180
+    },
+    "facing=south,paint=blue": {
+      "model": "woodland:block/painted/blue/wardrobe",
+      "y": 180
+    },
+    "facing=south,paint=pink": {
+      "model": "woodland:block/painted/pink/wardrobe",
+      "y": 180
+    },
+    "facing=south,paint=orange": {
+      "model": "woodland:block/painted/orange/wardrobe",
+      "y": 180
+    },
+    "facing=south,paint=purple": {
+      "model": "woodland:block/painted/purple/wardrobe",
+      "y": 180
+    },
+    "facing=south,paint=night": {
+      "model": "woodland:block/painted/night/wardrobe",
+      "y": 180
+    },
+    "facing=south,paint=leaf": {
+      "model": "woodland:block/painted/leaf/wardrobe",
+      "y": 180
+    },
+    "facing=west,paint=plain": {
       "model": "woodland:block/wardrobe",
+      "y": 270
+    },
+    "facing=west,paint=white": {
+      "model": "woodland:block/painted/white/wardrobe",
+      "y": 270
+    },
+    "facing=west,paint=red": {
+      "model": "woodland:block/painted/red/wardrobe",
+      "y": 270
+    },
+    "facing=west,paint=yellow": {
+      "model": "woodland:block/painted/yellow/wardrobe",
+      "y": 270
+    },
+    "facing=west,paint=blue": {
+      "model": "woodland:block/painted/blue/wardrobe",
+      "y": 270
+    },
+    "facing=west,paint=pink": {
+      "model": "woodland:block/painted/pink/wardrobe",
+      "y": 270
+    },
+    "facing=west,paint=orange": {
+      "model": "woodland:block/painted/orange/wardrobe",
+      "y": 270
+    },
+    "facing=west,paint=purple": {
+      "model": "woodland:block/painted/purple/wardrobe",
+      "y": 270
+    },
+    "facing=west,paint=night": {
+      "model": "woodland:block/painted/night/wardrobe",
+      "y": 270
+    },
+    "facing=west,paint=leaf": {
+      "model": "woodland:block/painted/leaf/wardrobe",
       "y": 270
     }
   }

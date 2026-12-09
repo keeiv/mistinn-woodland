@@ -1,12 +1,9 @@
 package life.shizune.woodland.client.notebook;
 
-import java.util.ArrayList;
 import java.util.List;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.NameDays;
-import life.shizune.woodland.guest.Story;
-import life.shizune.woodland.guest.Work;
 import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
@@ -55,32 +52,6 @@ final class PeoplePage extends Page {
 			row += 15;
 		}
 		int right = heading(g, Component.translatable("screen.woodland.next"), x + RIGHT, y) + 1;
-		for (Component goal : goals(valley)) {
-			right = write(g, goal, x + RIGHT, right, WIDE, INK) + 5;
-		}
-	}
-
-	/** What there is to do now, nearest first. */
-	private static List<Component> goals(final Ledger valley) {
-		if (!valley.has(Valley.RUNG)) {
-			return List.of(Component.translatable(valley.has(Valley.HUNG) ? "goal.woodland.ring" : "goal.woodland.hang"));
-		}
-		List<Component> goals = new ArrayList<>();
-		int gate = Valley.nextGate(valley);
-		if (gate > 0) {
-			goals.add(Component.translatable("goal.woodland.words", valley.many("name/"), gate));
-		} else if (valley.has(Valley.HOME) || valley.has(Valley.FREE)) {
-			goals.add(Component.translatable("goal.woodland.live"));
-		} else if (Story.readyForChord(valley)) {
-			goals.add(Component.translatable("goal.woodland.chord"));
-		} else {
-			goals.add(Component.translatable("goal.woodland.notes", valley.many("note/"), GuestKind.notes()));
-		}
-		Work work = Work.next(valley);
-		if (work != null && GuestKind.RINGLET.here(valley)) {
-			goals.add(Component.translatable("goal.woodland.work", Component.translatable("work.woodland." + work.id())));
-		}
-		goals.add(Component.translatable("goal.woodland.tea"));
-		return goals;
+		Goals.write(g, x + RIGHT, right, 6);
 	}
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/picnic_mat",
+  "textures": {
+    "c": "woodland:block/picnic_cloth_white",
+    "particle": "woodland:block/picnic_cloth_white"
+  }
+}

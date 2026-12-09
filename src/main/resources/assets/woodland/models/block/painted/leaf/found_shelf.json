@@ -1,0 +1,8 @@
+{
+  "parent": "woodland:block/found_shelf",
+  "textures": {
+    "f": "woodland:block/found_shelf_front_leaf",
+    "s": "woodland:block/found_shelf_side_leaf",
+    "particle": "woodland:block/found_shelf_front_leaf"
+  }
+}

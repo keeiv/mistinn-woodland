@@ -1,6 +1,76 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "woodland:block/acorn_stool"
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "paint",
+    "cases": [
+      {
+        "when": "white",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/white/acorn_stool"
+        }
+      },
+      {
+        "when": "red",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/red/acorn_stool"
+        }
+      },
+      {
+        "when": "yellow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/yellow/acorn_stool"
+        }
+      },
+      {
+        "when": "blue",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/blue/acorn_stool"
+        }
+      },
+      {
+        "when": "pink",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/pink/acorn_stool"
+        }
+      },
+      {
+        "when": "orange",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/orange/acorn_stool"
+        }
+      },
+      {
+        "when": "purple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/purple/acorn_stool"
+        }
+      },
+      {
+        "when": "night",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/night/acorn_stool"
+        }
+      },
+      {
+        "when": "leaf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/leaf/acorn_stool"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "woodland:block/acorn_stool"
+    }
   }
 }

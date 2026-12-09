@@ -1,6 +1,76 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "woodland:item/rug_bell"
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "paint",
+    "cases": [
+      {
+        "when": "white",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/white/rug_bell"
+        }
+      },
+      {
+        "when": "red",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/red/rug_bell"
+        }
+      },
+      {
+        "when": "yellow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/yellow/rug_bell"
+        }
+      },
+      {
+        "when": "blue",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/blue/rug_bell"
+        }
+      },
+      {
+        "when": "pink",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/pink/rug_bell"
+        }
+      },
+      {
+        "when": "orange",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/orange/rug_bell"
+        }
+      },
+      {
+        "when": "purple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/purple/rug_bell"
+        }
+      },
+      {
+        "when": "night",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/night/rug_bell"
+        }
+      },
+      {
+        "when": "leaf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/leaf/rug_bell"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "woodland:item/rug_bell"
+    }
   }
 }

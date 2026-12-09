@@ -1,0 +1,502 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/dark_plank",
+        "woodland:block/tea_cabinet_front",
+        "woodland:block/wardrobe_front_top",
+        "woodland:block/wardrobe_front_bottom",
+        "woodland:block/curio_front",
+        "woodland:block/curio_side",
+        "woodland:block/bookcase_high",
+        "woodland:block/bookcase_low",
+        "woodland:block/bookcase_side",
+        "woodland:block/display_side",
+        "woodland:block/display_top",
+        "woodland:block/music_stand",
+        "woodland:block/music_stand_wood",
+        "woodland:block/harmonium",
+        "woodland:block/found_shelf_front",
+        "woodland:block/found_shelf_side",
+        "woodland:block/tea_tray_top",
+        "woodland:block/planter_front",
+        "woodland:block/planter_top",
+        "woodland:block/tub_side"
+      ],
+      "palette_key": "woodland:paint/dark/plain",
+      "permutations": {
+        "white": "woodland:paint/dark/white",
+        "red": "woodland:paint/dark/red",
+        "yellow": "woodland:paint/dark/yellow",
+        "blue": "woodland:paint/dark/blue",
+        "pink": "woodland:paint/dark/pink",
+        "orange": "woodland:paint/dark/orange",
+        "purple": "woodland:paint/dark/purple",
+        "night": "woodland:paint/dark/night",
+        "leaf": "woodland:paint/dark/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/pale_plank",
+        "woodland:block/writing_desk_front",
+        "woodland:block/writing_desk_top",
+        "woodland:block/wash_stand",
+        "woodland:block/wash_stand_top",
+        "woodland:block/spice_shelf"
+      ],
+      "palette_key": "woodland:paint/pale/plain",
+      "permutations": {
+        "white": "woodland:paint/pale/white",
+        "red": "woodland:paint/pale/red",
+        "yellow": "woodland:paint/pale/yellow",
+        "blue": "woodland:paint/pale/blue",
+        "pink": "woodland:paint/pale/pink",
+        "orange": "woodland:paint/pale/orange",
+        "purple": "woodland:paint/pale/purple",
+        "night": "woodland:paint/pale/night",
+        "leaf": "woodland:paint/pale/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/rattan"
+      ],
+      "palette_key": "woodland:paint/rattan/plain",
+      "permutations": {
+        "white": "woodland:paint/rattan/white",
+        "red": "woodland:paint/rattan/red",
+        "yellow": "woodland:paint/rattan/yellow",
+        "blue": "woodland:paint/rattan/blue",
+        "pink": "woodland:paint/rattan/pink",
+        "orange": "woodland:paint/rattan/orange",
+        "purple": "woodland:paint/rattan/purple",
+        "night": "woodland:paint/rattan/night",
+        "leaf": "woodland:paint/rattan/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/driftwood_plank"
+      ],
+      "palette_key": "woodland:paint/drift/plain",
+      "permutations": {
+        "white": "woodland:paint/drift/white",
+        "red": "woodland:paint/drift/red",
+        "yellow": "woodland:paint/drift/yellow",
+        "blue": "woodland:paint/drift/blue",
+        "pink": "woodland:paint/drift/pink",
+        "orange": "woodland:paint/drift/orange",
+        "purple": "woodland:paint/drift/purple",
+        "night": "woodland:paint/drift/night",
+        "leaf": "woodland:paint/drift/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/acorn_scale"
+      ],
+      "palette_key": "woodland:paint/acorn/plain",
+      "permutations": {
+        "white": "woodland:paint/acorn/white",
+        "red": "woodland:paint/acorn/red",
+        "yellow": "woodland:paint/acorn/yellow",
+        "blue": "woodland:paint/acorn/blue",
+        "pink": "woodland:paint/acorn/pink",
+        "orange": "woodland:paint/acorn/orange",
+        "purple": "woodland:paint/acorn/purple",
+        "night": "woodland:paint/acorn/night",
+        "leaf": "woodland:paint/acorn/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/moss_cushion"
+      ],
+      "palette_key": "woodland:paint/moss/plain",
+      "permutations": {
+        "white": "woodland:paint/moss/white",
+        "red": "woodland:paint/moss/red",
+        "yellow": "woodland:paint/moss/yellow",
+        "blue": "woodland:paint/moss/blue",
+        "pink": "woodland:paint/moss/pink",
+        "orange": "woodland:paint/moss/orange",
+        "purple": "woodland:paint/moss/purple",
+        "night": "woodland:paint/moss/night",
+        "leaf": "woodland:paint/moss/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/cloth_indigo"
+      ],
+      "palette_key": "woodland:paint/indigo/plain",
+      "permutations": {
+        "white": "woodland:paint/indigo/white",
+        "red": "woodland:paint/indigo/red",
+        "yellow": "woodland:paint/indigo/yellow",
+        "blue": "woodland:paint/indigo/blue",
+        "pink": "woodland:paint/indigo/pink",
+        "orange": "woodland:paint/indigo/orange",
+        "purple": "woodland:paint/indigo/purple",
+        "night": "woodland:paint/indigo/night",
+        "leaf": "woodland:paint/indigo/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/cloth_rust"
+      ],
+      "palette_key": "woodland:paint/rust/plain",
+      "permutations": {
+        "white": "woodland:paint/rust/white",
+        "red": "woodland:paint/rust/red",
+        "yellow": "woodland:paint/rust/yellow",
+        "blue": "woodland:paint/rust/blue",
+        "pink": "woodland:paint/rust/pink",
+        "orange": "woodland:paint/rust/orange",
+        "purple": "woodland:paint/rust/purple",
+        "night": "woodland:paint/rust/night",
+        "leaf": "woodland:paint/rust/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/cloth_cream"
+      ],
+      "palette_key": "woodland:paint/cream/plain",
+      "permutations": {
+        "white": "woodland:paint/cream/white",
+        "red": "woodland:paint/cream/red",
+        "yellow": "woodland:paint/cream/yellow",
+        "blue": "woodland:paint/cream/blue",
+        "pink": "woodland:paint/cream/pink",
+        "orange": "woodland:paint/cream/orange",
+        "purple": "woodland:paint/cream/purple",
+        "night": "woodland:paint/cream/night",
+        "leaf": "woodland:paint/cream/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/mushroom_cap"
+      ],
+      "palette_key": "woodland:paint/cap/plain",
+      "permutations": {
+        "white": "woodland:paint/cap/white",
+        "red": "woodland:paint/cap/red",
+        "yellow": "woodland:paint/cap/yellow",
+        "blue": "woodland:paint/cap/blue",
+        "pink": "woodland:paint/cap/pink",
+        "orange": "woodland:paint/cap/orange",
+        "purple": "woodland:paint/cap/purple",
+        "night": "woodland:paint/cap/night",
+        "leaf": "woodland:paint/cap/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/paper_glow"
+      ],
+      "palette_key": "woodland:paint/paper/plain",
+      "permutations": {
+        "white": "woodland:paint/paper/white",
+        "red": "woodland:paint/paper/red",
+        "yellow": "woodland:paint/paper/yellow",
+        "blue": "woodland:paint/paper/blue",
+        "pink": "woodland:paint/paper/pink",
+        "orange": "woodland:paint/paper/orange",
+        "purple": "woodland:paint/paper/purple",
+        "night": "woodland:paint/paper/night",
+        "leaf": "woodland:paint/paper/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/parasol_top"
+      ],
+      "palette_key": "woodland:paint/parasol/plain",
+      "permutations": {
+        "white": "woodland:paint/parasol/white",
+        "red": "woodland:paint/parasol/red",
+        "yellow": "woodland:paint/parasol/yellow",
+        "blue": "woodland:paint/parasol/blue",
+        "pink": "woodland:paint/parasol/pink",
+        "orange": "woodland:paint/parasol/orange",
+        "purple": "woodland:paint/parasol/purple",
+        "night": "woodland:paint/parasol/night",
+        "leaf": "woodland:paint/parasol/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/picnic_cloth"
+      ],
+      "palette_key": "woodland:paint/picnic/plain",
+      "permutations": {
+        "white": "woodland:paint/picnic/white",
+        "red": "woodland:paint/picnic/red",
+        "yellow": "woodland:paint/picnic/yellow",
+        "blue": "woodland:paint/picnic/blue",
+        "pink": "woodland:paint/picnic/pink",
+        "orange": "woodland:paint/picnic/orange",
+        "purple": "woodland:paint/picnic/purple",
+        "night": "woodland:paint/picnic/night",
+        "leaf": "woodland:paint/picnic/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/rug_bell"
+      ],
+      "palette_key": "woodland:paint/bell/plain",
+      "permutations": {
+        "white": "woodland:paint/bell/white",
+        "red": "woodland:paint/bell/red",
+        "yellow": "woodland:paint/bell/yellow",
+        "blue": "woodland:paint/bell/blue",
+        "pink": "woodland:paint/bell/pink",
+        "orange": "woodland:paint/bell/orange",
+        "purple": "woodland:paint/bell/purple",
+        "night": "woodland:paint/bell/night",
+        "leaf": "woodland:paint/bell/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/rug_rings"
+      ],
+      "palette_key": "woodland:paint/rings/plain",
+      "permutations": {
+        "white": "woodland:paint/rings/white",
+        "red": "woodland:paint/rings/red",
+        "yellow": "woodland:paint/rings/yellow",
+        "blue": "woodland:paint/rings/blue",
+        "pink": "woodland:paint/rings/pink",
+        "orange": "woodland:paint/rings/orange",
+        "purple": "woodland:paint/rings/purple",
+        "night": "woodland:paint/rings/night",
+        "leaf": "woodland:paint/rings/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/rug_rain"
+      ],
+      "palette_key": "woodland:paint/rain/plain",
+      "permutations": {
+        "white": "woodland:paint/rain/white",
+        "red": "woodland:paint/rain/red",
+        "yellow": "woodland:paint/rain/yellow",
+        "blue": "woodland:paint/rain/blue",
+        "pink": "woodland:paint/rain/pink",
+        "orange": "woodland:paint/rain/orange",
+        "purple": "woodland:paint/rain/purple",
+        "night": "woodland:paint/rain/night",
+        "leaf": "woodland:paint/rain/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/rug_petal"
+      ],
+      "palette_key": "woodland:paint/petal/plain",
+      "permutations": {
+        "white": "woodland:paint/petal/white",
+        "red": "woodland:paint/petal/red",
+        "yellow": "woodland:paint/petal/yellow",
+        "blue": "woodland:paint/petal/blue",
+        "pink": "woodland:paint/petal/pink",
+        "orange": "woodland:paint/petal/orange",
+        "purple": "woodland:paint/petal/purple",
+        "night": "woodland:paint/petal/night",
+        "leaf": "woodland:paint/petal/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/rug_round"
+      ],
+      "palette_key": "woodland:paint/round/plain",
+      "permutations": {
+        "white": "woodland:paint/round/white",
+        "red": "woodland:paint/round/red",
+        "yellow": "woodland:paint/round/yellow",
+        "blue": "woodland:paint/round/blue",
+        "pink": "woodland:paint/round/pink",
+        "orange": "woodland:paint/round/orange",
+        "purple": "woodland:paint/round/purple",
+        "night": "woodland:paint/round/night",
+        "leaf": "woodland:paint/round/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/clay_vase",
+        "woodland:block/clay_vase_top"
+      ],
+      "palette_key": "woodland:paint/vase/plain",
+      "permutations": {
+        "white": "woodland:paint/vase/white",
+        "red": "woodland:paint/vase/red",
+        "yellow": "woodland:paint/vase/yellow",
+        "blue": "woodland:paint/vase/blue",
+        "pink": "woodland:paint/vase/pink",
+        "orange": "woodland:paint/vase/orange",
+        "purple": "woodland:paint/vase/purple",
+        "night": "woodland:paint/vase/night",
+        "leaf": "woodland:paint/vase/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/glaze_blue",
+        "woodland:block/fruit_bowl_top"
+      ],
+      "palette_key": "woodland:paint/glaze/plain",
+      "permutations": {
+        "white": "woodland:paint/glaze/white",
+        "red": "woodland:paint/glaze/red",
+        "yellow": "woodland:paint/glaze/yellow",
+        "blue": "woodland:paint/glaze/blue",
+        "pink": "woodland:paint/glaze/pink",
+        "orange": "woodland:paint/glaze/orange",
+        "purple": "woodland:paint/glaze/purple",
+        "night": "woodland:paint/glaze/night",
+        "leaf": "woodland:paint/glaze/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/post_lamp",
+        "woodland:block/post_lamp_top"
+      ],
+      "palette_key": "woodland:paint/lamp/plain",
+      "permutations": {
+        "white": "woodland:paint/lamp/white",
+        "red": "woodland:paint/lamp/red",
+        "yellow": "woodland:paint/lamp/yellow",
+        "blue": "woodland:paint/lamp/blue",
+        "pink": "woodland:paint/lamp/pink",
+        "orange": "woodland:paint/lamp/orange",
+        "purple": "woodland:paint/lamp/purple",
+        "night": "woodland:paint/lamp/night",
+        "leaf": "woodland:paint/lamp/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/fish_streamer"
+      ],
+      "palette_key": "woodland:paint/fish/plain",
+      "permutations": {
+        "white": "woodland:paint/fish/white",
+        "red": "woodland:paint/fish/red",
+        "yellow": "woodland:paint/fish/yellow",
+        "blue": "woodland:paint/fish/blue",
+        "pink": "woodland:paint/fish/pink",
+        "orange": "woodland:paint/fish/orange",
+        "purple": "woodland:paint/fish/purple",
+        "night": "woodland:paint/fish/night",
+        "leaf": "woodland:paint/fish/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/shell_shade"
+      ],
+      "palette_key": "woodland:paint/shell/plain",
+      "permutations": {
+        "white": "woodland:paint/shell/white",
+        "red": "woodland:paint/shell/red",
+        "yellow": "woodland:paint/shell/yellow",
+        "blue": "woodland:paint/shell/blue",
+        "pink": "woodland:paint/shell/pink",
+        "orange": "woodland:paint/shell/orange",
+        "purple": "woodland:paint/shell/purple",
+        "night": "woodland:paint/shell/night",
+        "leaf": "woodland:paint/shell/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/music_box_side",
+        "woodland:block/music_box_top"
+      ],
+      "palette_key": "woodland:paint/box/plain",
+      "permutations": {
+        "white": "woodland:paint/box/white",
+        "red": "woodland:paint/box/red",
+        "yellow": "woodland:paint/box/yellow",
+        "blue": "woodland:paint/box/blue",
+        "pink": "woodland:paint/box/pink",
+        "orange": "woodland:paint/box/orange",
+        "purple": "woodland:paint/box/purple",
+        "night": "woodland:paint/box/night",
+        "leaf": "woodland:paint/box/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/book_top"
+      ],
+      "palette_key": "woodland:paint/book/plain",
+      "permutations": {
+        "white": "woodland:paint/book/white",
+        "red": "woodland:paint/book/red",
+        "yellow": "woodland:paint/book/yellow",
+        "blue": "woodland:paint/book/blue",
+        "pink": "woodland:paint/book/pink",
+        "orange": "woodland:paint/book/orange",
+        "purple": "woodland:paint/book/purple",
+        "night": "woodland:paint/book/night",
+        "leaf": "woodland:paint/book/leaf"
+      }
+    },
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "woodland:block/tea_stove_front",
+        "woodland:block/tea_stove_side",
+        "woodland:block/tea_stove_top"
+      ],
+      "palette_key": "woodland:paint/stove/plain",
+      "permutations": {
+        "white": "woodland:paint/stove/white",
+        "red": "woodland:paint/stove/red",
+        "yellow": "woodland:paint/stove/yellow",
+        "blue": "woodland:paint/stove/blue",
+        "pink": "woodland:paint/stove/pink",
+        "orange": "woodland:paint/stove/orange",
+        "purple": "woodland:paint/stove/purple",
+        "night": "woodland:paint/stove/night",
+        "leaf": "woodland:paint/stove/leaf"
+      }
+    }
+  ]
+}

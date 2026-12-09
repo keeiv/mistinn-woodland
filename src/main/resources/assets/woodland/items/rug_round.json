@@ -1,6 +1,76 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "woodland:item/rug_round"
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "paint",
+    "cases": [
+      {
+        "when": "white",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/white/rug_round"
+        }
+      },
+      {
+        "when": "red",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/red/rug_round"
+        }
+      },
+      {
+        "when": "yellow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/yellow/rug_round"
+        }
+      },
+      {
+        "when": "blue",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/blue/rug_round"
+        }
+      },
+      {
+        "when": "pink",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/pink/rug_round"
+        }
+      },
+      {
+        "when": "orange",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/orange/rug_round"
+        }
+      },
+      {
+        "when": "purple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/purple/rug_round"
+        }
+      },
+      {
+        "when": "night",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/night/rug_round"
+        }
+      },
+      {
+        "when": "leaf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:item/painted/leaf/rug_round"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "woodland:item/rug_round"
+    }
   }
 }

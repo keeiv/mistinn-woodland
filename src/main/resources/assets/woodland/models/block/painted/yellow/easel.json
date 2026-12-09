@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/easel",
+  "textures": {
+    "d": "woodland:block/dark_plank_yellow",
+    "particle": "woodland:block/dark_plank_yellow"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "woodland:block/fruit_bowl",
+  "textures": {
+    "t": "woodland:block/fruit_bowl_top_blue",
+    "g": "woodland:block/glaze_blue_blue",
+    "particle": "woodland:block/fruit_bowl_top_blue"
+  }
+}

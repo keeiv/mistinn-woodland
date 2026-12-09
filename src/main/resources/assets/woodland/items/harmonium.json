@@ -1,6 +1,76 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "woodland:block/harmonium"
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "paint",
+    "cases": [
+      {
+        "when": "white",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/white/harmonium"
+        }
+      },
+      {
+        "when": "red",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/red/harmonium"
+        }
+      },
+      {
+        "when": "yellow",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/yellow/harmonium"
+        }
+      },
+      {
+        "when": "blue",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/blue/harmonium"
+        }
+      },
+      {
+        "when": "pink",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/pink/harmonium"
+        }
+      },
+      {
+        "when": "orange",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/orange/harmonium"
+        }
+      },
+      {
+        "when": "purple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/purple/harmonium"
+        }
+      },
+      {
+        "when": "night",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/night/harmonium"
+        }
+      },
+      {
+        "when": "leaf",
+        "model": {
+          "type": "minecraft:model",
+          "model": "woodland:block/painted/leaf/harmonium"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "woodland:block/harmonium"
+    }
   }
 }

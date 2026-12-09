@@ -1,0 +1,8 @@
+{
+  "parent": "woodland:block/tea_table",
+  "textures": {
+    "w": "woodland:block/dark_plank_orange",
+    "t": "woodland:block/tea_tray_top_orange",
+    "particle": "woodland:block/dark_plank_orange"
+  }
+}

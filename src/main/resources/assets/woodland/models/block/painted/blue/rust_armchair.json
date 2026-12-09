@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/rust_armchair",
+  "textures": {
+    "c": "woodland:block/cloth_rust_blue",
+    "particle": "woodland:block/cloth_rust_blue"
+  }
+}

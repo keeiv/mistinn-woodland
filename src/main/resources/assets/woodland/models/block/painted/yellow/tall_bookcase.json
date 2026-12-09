@@ -1,0 +1,9 @@
+{
+  "parent": "woodland:block/tall_bookcase",
+  "textures": {
+    "a": "woodland:block/bookcase_high_yellow",
+    "b": "woodland:block/bookcase_low_yellow",
+    "w": "woodland:block/bookcase_side_yellow",
+    "particle": "woodland:block/bookcase_high_yellow"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "woodland:block/writing_desk",
+  "textures": {
+    "p": "woodland:block/pale_plank_white",
+    "f": "woodland:block/writing_desk_front_white",
+    "t": "woodland:block/writing_desk_top_white",
+    "particle": "woodland:block/pale_plank_white"
+  }
+}

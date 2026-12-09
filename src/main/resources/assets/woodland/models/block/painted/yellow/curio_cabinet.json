@@ -1,0 +1,8 @@
+{
+  "parent": "woodland:block/curio_cabinet",
+  "textures": {
+    "f": "woodland:block/curio_front_yellow",
+    "s": "woodland:block/curio_side_yellow",
+    "particle": "woodland:block/curio_front_yellow"
+  }
+}

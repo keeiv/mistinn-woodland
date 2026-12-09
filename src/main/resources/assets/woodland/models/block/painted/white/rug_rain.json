@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/rug_rain",
+  "textures": {
+    "t": "woodland:block/rug_rain_white",
+    "particle": "woodland:block/rug_rain_white"
+  }
+}

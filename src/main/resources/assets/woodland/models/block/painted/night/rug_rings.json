@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/rug_rings",
+  "textures": {
+    "t": "woodland:block/rug_rings_night",
+    "particle": "woodland:block/rug_rings_night"
+  }
+}

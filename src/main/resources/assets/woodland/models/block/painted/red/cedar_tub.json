@@ -1,0 +1,8 @@
+{
+  "parent": "woodland:block/cedar_tub",
+  "textures": {
+    "s": "woodland:block/tub_side_red",
+    "p": "woodland:block/dark_plank_red",
+    "particle": "woodland:block/tub_side_red"
+  }
+}

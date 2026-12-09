@@ -1,0 +1,9 @@
+{
+  "parent": "woodland:block/wash_stand",
+  "textures": {
+    "f": "woodland:block/wash_stand_night",
+    "t": "woodland:block/wash_stand_top_night",
+    "p": "woodland:block/pale_plank_night",
+    "particle": "woodland:block/wash_stand_night"
+  }
+}

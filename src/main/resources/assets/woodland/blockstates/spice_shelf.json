@@ -1,18 +1,153 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,paint=plain": {
       "model": "woodland:block/spice_shelf"
     },
-    "facing=east": {
+    "facing=north,paint=white": {
+      "model": "woodland:block/painted/white/spice_shelf"
+    },
+    "facing=north,paint=red": {
+      "model": "woodland:block/painted/red/spice_shelf"
+    },
+    "facing=north,paint=yellow": {
+      "model": "woodland:block/painted/yellow/spice_shelf"
+    },
+    "facing=north,paint=blue": {
+      "model": "woodland:block/painted/blue/spice_shelf"
+    },
+    "facing=north,paint=pink": {
+      "model": "woodland:block/painted/pink/spice_shelf"
+    },
+    "facing=north,paint=orange": {
+      "model": "woodland:block/painted/orange/spice_shelf"
+    },
+    "facing=north,paint=purple": {
+      "model": "woodland:block/painted/purple/spice_shelf"
+    },
+    "facing=north,paint=night": {
+      "model": "woodland:block/painted/night/spice_shelf"
+    },
+    "facing=north,paint=leaf": {
+      "model": "woodland:block/painted/leaf/spice_shelf"
+    },
+    "facing=east,paint=plain": {
       "model": "woodland:block/spice_shelf",
       "y": 90
     },
-    "facing=south": {
+    "facing=east,paint=white": {
+      "model": "woodland:block/painted/white/spice_shelf",
+      "y": 90
+    },
+    "facing=east,paint=red": {
+      "model": "woodland:block/painted/red/spice_shelf",
+      "y": 90
+    },
+    "facing=east,paint=yellow": {
+      "model": "woodland:block/painted/yellow/spice_shelf",
+      "y": 90
+    },
+    "facing=east,paint=blue": {
+      "model": "woodland:block/painted/blue/spice_shelf",
+      "y": 90
+    },
+    "facing=east,paint=pink": {
+      "model": "woodland:block/painted/pink/spice_shelf",
+      "y": 90
+    },
+    "facing=east,paint=orange": {
+      "model": "woodland:block/painted/orange/spice_shelf",
+      "y": 90
+    },
+    "facing=east,paint=purple": {
+      "model": "woodland:block/painted/purple/spice_shelf",
+      "y": 90
+    },
+    "facing=east,paint=night": {
+      "model": "woodland:block/painted/night/spice_shelf",
+      "y": 90
+    },
+    "facing=east,paint=leaf": {
+      "model": "woodland:block/painted/leaf/spice_shelf",
+      "y": 90
+    },
+    "facing=south,paint=plain": {
       "model": "woodland:block/spice_shelf",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,paint=white": {
+      "model": "woodland:block/painted/white/spice_shelf",
+      "y": 180
+    },
+    "facing=south,paint=red": {
+      "model": "woodland:block/painted/red/spice_shelf",
+      "y": 180
+    },
+    "facing=south,paint=yellow": {
+      "model": "woodland:block/painted/yellow/spice_shelf",
+      "y": 180
+    },
+    "facing=south,paint=blue": {
+      "model": "woodland:block/painted/blue/spice_shelf",
+      "y": 180
+    },
+    "facing=south,paint=pink": {
+      "model": "woodland:block/painted/pink/spice_shelf",
+      "y": 180
+    },
+    "facing=south,paint=orange": {
+      "model": "woodland:block/painted/orange/spice_shelf",
+      "y": 180
+    },
+    "facing=south,paint=purple": {
+      "model": "woodland:block/painted/purple/spice_shelf",
+      "y": 180
+    },
+    "facing=south,paint=night": {
+      "model": "woodland:block/painted/night/spice_shelf",
+      "y": 180
+    },
+    "facing=south,paint=leaf": {
+      "model": "woodland:block/painted/leaf/spice_shelf",
+      "y": 180
+    },
+    "facing=west,paint=plain": {
       "model": "woodland:block/spice_shelf",
+      "y": 270
+    },
+    "facing=west,paint=white": {
+      "model": "woodland:block/painted/white/spice_shelf",
+      "y": 270
+    },
+    "facing=west,paint=red": {
+      "model": "woodland:block/painted/red/spice_shelf",
+      "y": 270
+    },
+    "facing=west,paint=yellow": {
+      "model": "woodland:block/painted/yellow/spice_shelf",
+      "y": 270
+    },
+    "facing=west,paint=blue": {
+      "model": "woodland:block/painted/blue/spice_shelf",
+      "y": 270
+    },
+    "facing=west,paint=pink": {
+      "model": "woodland:block/painted/pink/spice_shelf",
+      "y": 270
+    },
+    "facing=west,paint=orange": {
+      "model": "woodland:block/painted/orange/spice_shelf",
+      "y": 270
+    },
+    "facing=west,paint=purple": {
+      "model": "woodland:block/painted/purple/spice_shelf",
+      "y": 270
+    },
+    "facing=west,paint=night": {
+      "model": "woodland:block/painted/night/spice_shelf",
+      "y": 270
+    },
+    "facing=west,paint=leaf": {
+      "model": "woodland:block/painted/leaf/spice_shelf",
       "y": 270
     }
   }

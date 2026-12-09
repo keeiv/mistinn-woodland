@@ -1,0 +1,8 @@
+{
+  "parent": "woodland:block/music_box",
+  "textures": {
+    "s": "woodland:block/music_box_side_leaf",
+    "t": "woodland:block/music_box_top_leaf",
+    "particle": "woodland:block/music_box_side_leaf"
+  }
+}

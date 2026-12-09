@@ -49,7 +49,7 @@ public final class WoodlandFurnitureTest implements FabricClientGameTest {
 						p.level().setBlockAndUpdate(floor, Blocks.STRIPPED_OAK_WOOD.defaultBlockState());
 					}
 					if (i < all.size()) {
-						p.level().setBlockAndUpdate(at, all.get(i).defaultBlockState().setValue(HomeBlock.FACING, Direction.SOUTH));
+						p.level().setBlockAndUpdate(at, all.get(i).defaultBlockState().trySetValue(HomeBlock.FACING, Direction.SOUTH));
 					}
 				}
 			});

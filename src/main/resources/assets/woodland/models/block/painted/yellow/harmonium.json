@@ -1,0 +1,8 @@
+{
+  "parent": "woodland:block/harmonium",
+  "textures": {
+    "f": "woodland:block/harmonium_yellow",
+    "w": "woodland:block/dark_plank_yellow",
+    "particle": "woodland:block/harmonium_yellow"
+  }
+}

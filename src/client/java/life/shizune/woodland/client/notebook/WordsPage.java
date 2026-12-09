@@ -67,7 +67,8 @@ final class WordsPage extends Page {
 		int right = x + RIGHT;
 		if (one == null) {
 			int row = heading(g, Component.translatable("screen.woodland.words.count", valley.many("name/"), Species.all().size()), right, y);
-			write(g, Component.translatable("screen.woodland.words.hint"), right, row + 2, WIDE, SOFT);
+			row = write(g, Component.translatable("screen.woodland.words.hint"), right, row + 2, WIDE, SOFT) + 12;
+			Goals.write(g, right, heading(g, Component.translatable("screen.woodland.next"), right, row) + 1, 3);
 		} else {
 			about(g, right, y, one, valley.has("name/" + one.id()));
 		}

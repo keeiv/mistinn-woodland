@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/mushroom_stool",
+  "textures": {
+    "c": "woodland:block/mushroom_cap_yellow",
+    "particle": "woodland:block/mushroom_cap_yellow"
+  }
+}

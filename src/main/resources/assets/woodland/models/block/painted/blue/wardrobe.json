@@ -1,0 +1,9 @@
+{
+  "parent": "woodland:block/wardrobe",
+  "textures": {
+    "a": "woodland:block/wardrobe_front_top_blue",
+    "b": "woodland:block/wardrobe_front_bottom_blue",
+    "w": "woodland:block/dark_plank_blue",
+    "particle": "woodland:block/wardrobe_front_top_blue"
+  }
+}

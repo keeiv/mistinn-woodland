@@ -48,6 +48,8 @@ public final class WoodlandItems {
 
 	/** 素布: to draw on. */
 	public static final Item CLOTH = register("cloth", Item::new, new Item.Properties());
+	/** 顏料盒: keeps the colours of flowers. */
+	public static final Item PAINT_BOX = register("paint_box", Item::new, about(new Item.Properties().stacksTo(1), "paint_box"));
 	/** A piece of something old. */
 	public static final Item SHARD = register("shard", Item::new, new Item.Properties());
 	/** Only ever lies on the ground: a patch with something in it. */

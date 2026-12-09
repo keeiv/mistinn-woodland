@@ -1,0 +1,74 @@
+package life.shizune.woodland.client.notebook;
+
+import java.util.ArrayList;
+import java.util.List;
+import life.shizune.woodland.guest.Caller;
+import life.shizune.woodland.guest.GuestKind;
+import life.shizune.woodland.guest.NameDays;
+import life.shizune.woodland.guest.Story;
+import life.shizune.woodland.guest.Work;
+import life.shizune.woodland.state.Ledger;
+import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.time.Sky;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.Level;
+
+/** What there is to do now, nearest first: the story, then whatever the day has brought. */
+final class Goals {
+	private Goals() {
+	}
+
+	/** Writes the first few of them down; returns the next free row. */
+	static int write(final GuiGraphicsExtractor g, final int x, final int y, final int most) {
+		Minecraft mc = Minecraft.getInstance();
+		List<Component> goals = now(mc.level, Valley.of(mc.level), Valley.of(mc.player));
+		int row = y;
+		for (Component goal : goals.subList(0, Math.min(most, goals.size()))) {
+			row = Page.write(g, goal, x, row, Page.WIDE, Page.INK) + 5;
+		}
+		return row;
+	}
+
+	private static List<Component> now(final Level level, final Ledger valley, final Ledger person) {
+		if (!valley.has(Valley.RUNG)) {
+			return List.of(Component.translatable(valley.has(Valley.HUNG) ? "goal.woodland.ring" : "goal.woodland.hang"));
+		}
+		List<Component> goals = new ArrayList<>();
+		int gate = Valley.nextGate(valley);
+		if (gate > 0) {
+			goals.add(Component.translatable("goal.woodland.words", valley.many("name/"), gate));
+		} else if (valley.has(Valley.HOME) || valley.has(Valley.FREE)) {
+			goals.add(Component.translatable("goal.woodland.live"));
+		} else if (Story.readyForChord(valley)) {
+			goals.add(Component.translatable("goal.woodland.chord"));
+		} else {
+			goals.add(Component.translatable("goal.woodland.notes", valley.many("note/"), GuestKind.notes()));
+		}
+		today(goals, level, valley, person);
+		Work work = Work.next(valley);
+		if (work != null && GuestKind.RINGLET.here(valley)) {
+			goals.add(Component.translatable("goal.woodland.work", Component.translatable("work.woodland." + work.id())));
+		}
+		goals.add(Component.translatable("goal.woodland.tea"));
+		return goals;
+	}
+
+	/** What will not look the same tomorrow. */
+	private static void today(final List<Component> goals, final Level level, final Ledger valley, final Ledger person) {
+		if (Sky.rainbow(level) > 0.0F || Sky.curtains(level) > 0.0F) {
+			goals.add(Component.translatable("goal.woodland.sky"));
+		}
+		for (GuestKind kind : GuestKind.values()) {
+			if (kind.here(valley) && NameDays.open(level, person, kind)) {
+				goals.add(Component.translatable("goal.woodland.cake", Component.translatable("guest.woodland." + kind.id())));
+				break;
+			}
+		}
+		Caller caller = Caller.here(valley);
+		if (caller != null) {
+			goals.add(Component.translatable("goal.woodland.caller", Component.translatable("guest.woodland." + caller.id())));
+		}
+	}
+}

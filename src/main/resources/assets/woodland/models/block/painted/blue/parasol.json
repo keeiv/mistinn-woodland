@@ -1,0 +1,7 @@
+{
+  "parent": "woodland:block/parasol",
+  "textures": {
+    "t": "woodland:block/parasol_top_blue",
+    "particle": "woodland:block/parasol_top_blue"
+  }
+}

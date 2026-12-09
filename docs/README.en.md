@@ -353,6 +353,7 @@ Shell Strand, Bamboo Shade, Cap Hollow, The Steps, The Halt, Warm Spring, Flower
 - **The shell gramophone**: the first time each day you play along with Patter, you are given one of the valley's pieces to play at home.
 - **Hum stones** are small stones with a tune in them. Put several together and they play as a band.
 - **The easel**: paint a cloth, and hang it up or lay it on the floor.
+- **The paint box**: touch it to a flower you have grown, or to leaves, and it keeps the colour without taking a petal. Touch it to furniture and the furniture is that colour. There are nine colours and forty-four things to paint, and paint stays on what you pick up.
 - **Bottles**: now and then the stream brings one, with a line from somebody far away on one side of the paper and how to make something on the other.
 - **The letterbox**: one letter a day at most, and it waits for as long as you like. When the box is empty you can write to yourself.
 - **The five evenings**: make what you need, ring the bell with it during night tea, and that is the evening you get.
@@ -364,7 +365,7 @@ Press `N`. Inside are:
 - **What next**: a few things you could do now. You do not have to.
 - **The map**: the valley, how far the fog has drawn off, and where your neighbours and any passer-by are.
 - **The words** you have found, and where, in which season and at what hour to look for the others.
-- **Your neighbours**, **your letters** and **your footprints**: sixty-odd things you did here for the first time. There is no prize. They are only remembered.
+- **Your neighbours**, **your letters** and **your footprints**: about a hundred things you did here for the first time. There is no prize. They are only remembered.
 
 ## With friends
 
@@ -448,7 +449,7 @@ config/         checks for code style, names and file length
 
 ## What we do not know yet
 
-An automated test has walked the story from hanging the bell's heart to the ending, and each new thing in 0.2.0 has a test of its own. Nobody has yet played it slowly from start to finish, how quickly chestnuts come in is only an estimate, and nobody has sat down and listened to the new music. On a dedicated server we have only tested starting up and the basic rules. A valley from 0.1.0 opens as it is, and the new things turn up by themselves. If something seems odd, a line sounds wrong or a piece of music is too loud, please say so in the [Issues](https://github.com/keeiv/mistinn-woodland/issues).
+An automated test has walked the story from hanging the bell's heart to the ending, and each new thing in 0.2.0 has a test of its own. Nobody has yet played it slowly from start to finish, chestnuts have only been counted by a test that never stopped picking things up (about 6,800 an hour), and nobody has sat down and listened to the new music. On a dedicated server we have only tested starting up and the basic rules. A finished valley left running for a whole year of forest time stayed quick and did not fill up. A valley from 0.1.0 opens as it is, and the new things turn up by themselves. If something seems odd, a line sounds wrong or a piece of music is too loud, please say so in the [Issues](https://github.com/keeiv/mistinn-woodland/issues).
 
 ## Contributing
 

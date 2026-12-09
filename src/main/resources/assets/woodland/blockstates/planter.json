@@ -1,18 +1,153 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,paint=plain": {
       "model": "woodland:block/planter"
     },
-    "facing=east": {
+    "facing=north,paint=white": {
+      "model": "woodland:block/painted/white/planter"
+    },
+    "facing=north,paint=red": {
+      "model": "woodland:block/painted/red/planter"
+    },
+    "facing=north,paint=yellow": {
+      "model": "woodland:block/painted/yellow/planter"
+    },
+    "facing=north,paint=blue": {
+      "model": "woodland:block/painted/blue/planter"
+    },
+    "facing=north,paint=pink": {
+      "model": "woodland:block/painted/pink/planter"
+    },
+    "facing=north,paint=orange": {
+      "model": "woodland:block/painted/orange/planter"
+    },
+    "facing=north,paint=purple": {
+      "model": "woodland:block/painted/purple/planter"
+    },
+    "facing=north,paint=night": {
+      "model": "woodland:block/painted/night/planter"
+    },
+    "facing=north,paint=leaf": {
+      "model": "woodland:block/painted/leaf/planter"
+    },
+    "facing=east,paint=plain": {
       "model": "woodland:block/planter",
       "y": 90
     },
-    "facing=south": {
+    "facing=east,paint=white": {
+      "model": "woodland:block/painted/white/planter",
+      "y": 90
+    },
+    "facing=east,paint=red": {
+      "model": "woodland:block/painted/red/planter",
+      "y": 90
+    },
+    "facing=east,paint=yellow": {
+      "model": "woodland:block/painted/yellow/planter",
+      "y": 90
+    },
+    "facing=east,paint=blue": {
+      "model": "woodland:block/painted/blue/planter",
+      "y": 90
+    },
+    "facing=east,paint=pink": {
+      "model": "woodland:block/painted/pink/planter",
+      "y": 90
+    },
+    "facing=east,paint=orange": {
+      "model": "woodland:block/painted/orange/planter",
+      "y": 90
+    },
+    "facing=east,paint=purple": {
+      "model": "woodland:block/painted/purple/planter",
+      "y": 90
+    },
+    "facing=east,paint=night": {
+      "model": "woodland:block/painted/night/planter",
+      "y": 90
+    },
+    "facing=east,paint=leaf": {
+      "model": "woodland:block/painted/leaf/planter",
+      "y": 90
+    },
+    "facing=south,paint=plain": {
       "model": "woodland:block/planter",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,paint=white": {
+      "model": "woodland:block/painted/white/planter",
+      "y": 180
+    },
+    "facing=south,paint=red": {
+      "model": "woodland:block/painted/red/planter",
+      "y": 180
+    },
+    "facing=south,paint=yellow": {
+      "model": "woodland:block/painted/yellow/planter",
+      "y": 180
+    },
+    "facing=south,paint=blue": {
+      "model": "woodland:block/painted/blue/planter",
+      "y": 180
+    },
+    "facing=south,paint=pink": {
+      "model": "woodland:block/painted/pink/planter",
+      "y": 180
+    },
+    "facing=south,paint=orange": {
+      "model": "woodland:block/painted/orange/planter",
+      "y": 180
+    },
+    "facing=south,paint=purple": {
+      "model": "woodland:block/painted/purple/planter",
+      "y": 180
+    },
+    "facing=south,paint=night": {
+      "model": "woodland:block/painted/night/planter",
+      "y": 180
+    },
+    "facing=south,paint=leaf": {
+      "model": "woodland:block/painted/leaf/planter",
+      "y": 180
+    },
+    "facing=west,paint=plain": {
       "model": "woodland:block/planter",
+      "y": 270
+    },
+    "facing=west,paint=white": {
+      "model": "woodland:block/painted/white/planter",
+      "y": 270
+    },
+    "facing=west,paint=red": {
+      "model": "woodland:block/painted/red/planter",
+      "y": 270
+    },
+    "facing=west,paint=yellow": {
+      "model": "woodland:block/painted/yellow/planter",
+      "y": 270
+    },
+    "facing=west,paint=blue": {
+      "model": "woodland:block/painted/blue/planter",
+      "y": 270
+    },
+    "facing=west,paint=pink": {
+      "model": "woodland:block/painted/pink/planter",
+      "y": 270
+    },
+    "facing=west,paint=orange": {
+      "model": "woodland:block/painted/orange/planter",
+      "y": 270
+    },
+    "facing=west,paint=purple": {
+      "model": "woodland:block/painted/purple/planter",
+      "y": 270
+    },
+    "facing=west,paint=night": {
+      "model": "woodland:block/painted/night/planter",
+      "y": 270
+    },
+    "facing=west,paint=leaf": {
+      "model": "woodland:block/painted/leaf/planter",
       "y": 270
     }
   }

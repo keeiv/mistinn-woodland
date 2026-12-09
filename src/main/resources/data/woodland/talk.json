@@ -48,7 +48,8 @@
     "settledall": "settled:4",
     "rainbow": "rainbow",
     "curtains": "curtains",
-    "cabins": "cabins:3"
+    "cabins": "cabins:3",
+    "paint_1": "painted"
   },
   "burr": {
     "first": "once",
@@ -97,7 +98,8 @@
     "curtains": "curtains",
     "cabin_1": "cabin",
     "cabin_2": "cabin",
-    "cabin_3": "cabin"
+    "cabin_3": "cabin",
+    "paint_1": "painted"
   },
   "ringlet": {
     "first": "once",
@@ -145,7 +147,8 @@
     "rainbow": "rainbow",
     "curtains": "curtains",
     "cabins_1": "cabins:1",
-    "cabins_2": "cabins:6"
+    "cabins_2": "cabins:6",
+    "paint_1": "painted"
   },
   "longreed": {
     "first": "once",
@@ -244,7 +247,8 @@
     "curtains": "curtains",
     "cabin_1": "cabin",
     "cabin_2": "cabin",
-    "cabin_3": "cabin"
+    "cabin_3": "cabin",
+    "paint_1": "painted"
   },
   "kettle": {
     "first": "once",

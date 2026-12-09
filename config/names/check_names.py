@@ -176,6 +176,23 @@ def unsynced():
             yield path.relative_to(ROOT).as_posix(), path.stem
 
 
+def permutations():
+    """Textures the block atlas paints from others with a palette: they exist only once the game is running."""
+    made = set()
+    for atlas in ASSETS.glob("*/atlases/*.json"):
+        for source in read_json(atlas).get("sources", []):
+            if source.get("type") != "minecraft:paletted_permutations":
+                continue
+            for palette in [source["palette_key"], *source["permutations"].values()]:
+                space, name = palette.split(":")
+                if not (ASSETS / space / f"textures/palettes/{name}.png").exists():
+                    made.add(f"palette {palette}")
+            for texture in source["textures"]:
+                for suffix in source["permutations"]:
+                    made.add(texture.split(":")[1] + source.get("separator", "_") + suffix)
+    return made
+
+
 def consistency():
     problems = layout()
     for rel, name in unsynced():
@@ -203,9 +220,12 @@ def consistency():
         for code in lang:
             if f"item.woodland.{item}" not in lang[code] and f"block.woodland.{item}" not in lang[code]:
                 problems.append(f"item {item}: no name in {code}.json. Players would read item.woodland.{item} instead.")
+    made = permutations()
+    for missing in sorted(m for m in made if m.startswith("palette ")):
+        problems.append(f"{missing.split(' ')[1]}: a palette named by an atlas, and the file is not there. The whole atlas would fail to load.")
     for model in (MOD / "models").rglob("*.json"):
         for texture in re.findall(r"\"woodland:([a-z0-9_/]+)\"", json.dumps(read_json(model).get("textures", {}))):
-            if not (MOD / f"textures/{texture}.png").exists():
+            if not (MOD / f"textures/{texture}.png").exists() and texture not in made:
                 problems.append(f"{model.relative_to(MOD).as_posix()}: names the texture {texture}, which does not exist. Purple and black it is.")
     for block in sorted(p.stem for p in (MOD / "blockstates").glob("*.json")):
         # a wall sign is named after its sign, as the game does

@@ -23,6 +23,7 @@ import life.shizune.woodland.client.screen.MistlingScreen;
 import life.shizune.woodland.client.screen.ShopScreen;
 import life.shizune.woodland.client.screen.TalkScreen;
 import life.shizune.woodland.client.screen.TuneScreen;
+import life.shizune.woodland.client.screen.WriteScreen;
 import life.shizune.woodland.guest.Gesture;
 import life.shizune.woodland.guest.Goods;
 import life.shizune.woodland.guest.Kitchen;
@@ -127,6 +128,7 @@ public final class WoodlandClient implements ClientModInitializer {
 			case Show.WORD -> Hud.word(show.about());
 			case Show.REACH -> Hud.reach(show.about());
 			case Show.FOG -> Hud.turned(show.about().isEmpty());
+			case Show.WRITE -> mc.gui.setScreen(new WriteScreen());
 			case Show.EASEL -> mc.gui.setScreen(new DrawScreen(show.about()));
 			case Show.GESTURE -> Poses.start(mc, Gesture.byId(show.about()), Integer.parseInt(show.options().getFirst()));
 			case Show.ISLES -> mc.gui.setScreen(new IsleScreen());

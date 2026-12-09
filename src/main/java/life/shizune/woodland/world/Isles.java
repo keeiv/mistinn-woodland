@@ -10,6 +10,7 @@ import life.shizune.woodland.registry.WoodlandBlocks;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.time.Almanac;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
@@ -28,6 +29,7 @@ import net.minecraft.util.StringUtil;
 import net.minecraft.world.Container;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -52,6 +54,11 @@ public final class Isles {
 	public static final String FOUND = "isles";
 	private static final String NAME = "islename/";
 	private static final String SEEN = "islekind/";
+	/** How many plants a day somebody may take home from out there. */
+	private static final int PICKS = 10;
+	private static final String PICKED = "islepicks";
+	private static final String BARE = "islebare/";
+	private static final int MANY = 64;
 	private static final int WORDS = 12;
 	private static final int LONGEST = 16;
 	private static final double CLOSE = 9.0;
@@ -182,6 +189,7 @@ public final class Isles {
 			return false;
 		}
 		go(player, sea, isle.landing(), 180.0F);
+		regrow(sea, isle);
 		String kind = isle.kind().id();
 		Ledger valley = Valley.of(sea);
 		if (!Valley.of(player).has(SEEN + kind)) {
@@ -235,8 +243,45 @@ public final class Isles {
 	}
 
 	/** Whether something growing on an isle may be picked: whoever rows out may bring a flower back. */
-	static boolean picks(final Level level, final BlockPos pos) {
-		Block block = level.getBlockState(pos).getBlock();
-		return here(level) && (block instanceof VegetationBlock || block instanceof BambooStalkBlock || block == Blocks.PUMPKIN || block == Blocks.MELON || block == Blocks.SNOW);
+	static boolean picks(final Level level, final BlockPos pos, final Player player) {
+		return here(level) && grows(level.getBlockState(pos)) && picked(player) < PICKS;
+	}
+
+	/** How many somebody has taken along today. */
+	private static int picked(final Player player) {
+		int count = Valley.of(player).count(PICKED);
+		return count / MANY == Almanac.day(player.level()) + 1 ? count % MANY : 0;
+	}
+
+	/** Something that grew there has been taken; the isle will put it back overnight. */
+	static void pick(final ServerPlayer player, final BlockState what) {
+		if (!here(player.level()) || !grows(what)) {
+			return;
+		}
+		int now = picked(player) + 1;
+		Valley.change(player, l -> l.with(PICKED, (Almanac.day(player.level()) + 1) * MANY + now));
+		Valley.change(player.level().getServer(), l -> l.with(BARE + Isle.at(player.getX()).number(), Almanac.day(player.level()) + 1));
+		if (now == PICKS) {
+			player.sendSystemMessage(Component.translatable("message.woodland.isle.hands"), true);
+		}
+	}
+
+	/** Whatever was picked on an earlier day stands where it stood again. */
+	private static void regrow(final ServerLevel sea, final Isle isle) {
+		int bare = Valley.of(sea).count(BARE + isle.number());
+		if (bare == 0 || bare == Almanac.day(sea) + 1) {
+			return;
+		}
+		IsleWork.of(isle).blocks().forEach((pos, state) -> {
+			if (grows(state) && sea.getBlockState(pos).isAir() && !sea.getBlockState(pos.below()).isAir()) {
+				sea.setBlock(pos, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+			}
+		});
+		Valley.change(sea.getServer(), l -> l.with(BARE + isle.number(), 0));
+	}
+
+	private static boolean grows(final BlockState state) {
+		Block block = state.getBlock();
+		return block instanceof VegetationBlock && state.getFluidState().isEmpty() || block instanceof BambooStalkBlock || block == Blocks.PUMPKIN || block == Blocks.MELON || block == Blocks.SNOW;
 	}
 }

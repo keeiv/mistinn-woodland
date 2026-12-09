@@ -7,6 +7,9 @@ import life.shizune.woodland.guest.Work;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
+import life.shizune.woodland.world.Isle;
+import life.shizune.woodland.world.IsleKind;
+import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.Works;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -70,7 +73,8 @@ public final class Stars {
 				int every = Caller.here(Valley.of(server)) == Caller.TALLY ? EVERY / 2 : EVERY;
 				boolean tower = Work.LOOKOUT.built(Valley.of(server));
 				for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-					if (player.getRandom().nextInt(tower && player.blockPosition().closerThan(Works.TOP, 12.0) ? every / 2 : every) == 0) {
+					boolean high = Isles.here(player.level()) ? Isle.at(player.getX()).kind() == IsleKind.STAR : tower && player.blockPosition().closerThan(Works.TOP, 12.0);
+					if (player.getRandom().nextInt(high ? every / 2 : every) == 0) {
 						drop(player);
 					}
 				}
@@ -86,7 +90,7 @@ public final class Stars {
 	/** Brings one down somewhere near, unless a few already lie about; says whether it did. */
 	public static boolean drop(final ServerPlayer player) {
 		ServerLevel level = player.level();
-		if (level.dimension() != Level.OVERWORLD || player.isSpectator()
+		if (level.dimension() != Level.OVERWORLD && !Isles.here(level) || player.isSpectator()
 			|| level.getEntitiesOfClass(WildEntity.class, player.getBoundingBox().inflate(48.0), w -> w.item().is(WoodlandItems.STAR_SHARD)).size() >= MOST) {
 			return false;
 		}

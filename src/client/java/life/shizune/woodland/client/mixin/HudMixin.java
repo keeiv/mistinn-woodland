@@ -3,11 +3,12 @@ package life.shizune.woodland.client.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import java.util.List;
+import life.shizune.woodland.client.OverlayRoom;
+import life.shizune.woodland.client.screen.Lines;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.FormattedCharSequence;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -33,12 +34,14 @@ public abstract class HudMixin {
 		final int x, final int y, final int width, final int colour, final Operation<Void> draw) {
 		int room = Math.min(g.guiWidth() - WOODLAND_MARGIN, 320);
 		if (width <= room) {
+			OverlayRoom.take(1);
 			draw.call(g, font, text, x, y, width, colour);
 			return;
 		}
-		List<FormattedCharSequence> lines = font.split(text, room);
+		List<String> lines = Lines.of(font, text, room);
+		OverlayRoom.take(lines.size());
 		int row = y - (lines.size() - 1) * (font.lineHeight + 1);
-		for (FormattedCharSequence line : lines) {
+		for (String line : lines) {
 			g.text(font, line, -font.width(line) / 2, row, colour, true);
 			row += font.lineHeight + 1;
 		}

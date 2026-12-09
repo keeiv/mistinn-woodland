@@ -81,6 +81,7 @@ public final class Errands {
 			}
 			case "mistname", "miststay" -> Mistlings.answer(player, ask.what(), ask.about());
 			case "sail", "islename" -> Isles.answer(player, ask.what(), ask.about());
+			case "post" -> OwnLetter.post(player, ask.about(), many - 1);
 			case "draw" -> EaselBlock.drawn(player, ask.about(), many);
 			case "gesture" -> Gestures.made(player, ask.about());
 			case "note" -> Music.note(player, many - 1);

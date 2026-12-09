@@ -60,7 +60,12 @@ public final class Keepsafe {
 			}
 		});
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, entity) -> mayTake(level, pos, player));
-		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, entity) -> mark(level, pos, false));
+		PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, entity) -> {
+			if (player instanceof ServerPlayer picker && !placed(level, pos)) {
+				Isles.pick(picker, state);
+			}
+			mark(level, pos, false);
+		});
 		UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
 			Item item = player.getItemInHand(hand).getItem();
 			boolean shapes = LAND_TOOLS.contains(item) || !(item instanceof BlockItem) && item.getDefaultInstance().isDamageableItem();
@@ -97,7 +102,7 @@ public final class Keepsafe {
 
 	/** Whether somebody may take this block away: anything in creative or a free world, else only what was set down by hand. */
 	public static boolean mayTake(final Level level, final BlockPos pos, final Player player) {
-		return player.hasInfiniteMaterials() || Valley.of(level).has(Valley.FREE) || placed(level, pos) || Isles.picks(level, pos);
+		return player.hasInfiniteMaterials() || Valley.of(level).has(Valley.FREE) || placed(level, pos) || Isles.picks(level, pos, player);
 	}
 
 	public static boolean placed(final Level level, final BlockPos pos) {

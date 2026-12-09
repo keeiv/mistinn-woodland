@@ -11,6 +11,7 @@ import life.shizune.woodland.home.ShadowLampEntity;
 import life.shizune.woodland.nature.Species;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.world.Hall;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -21,6 +22,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
@@ -41,11 +43,12 @@ public final class ShadowLampRenderer implements BlockEntityRenderer<ShadowLampE
 	private static final float STAY = 900.0F;
 	private static final float FADE = 60.0F;
 	private static final float OFF = 0.02F;
+	private static final Identifier PAIR = Woodland.id("textures/item/pair_shadow.png");
 	private static final int DARK = 0x16232A;
 	/** How far off somebody can read a shadow. */
 	private static final double READ = 14.0;
 
-	private static @Nullable Species read;
+	private static @Nullable Component read;
 	private static long readAt;
 
 	/** One shadow: its picture, where its middle lies, the way along the wall, its size and how dark it is. */
@@ -61,7 +64,7 @@ public final class ShadowLampRenderer implements BlockEntityRenderer<ShadowLampE
 	}
 
 	/** The shadow somebody is looking at, if any. */
-	public static @Nullable Species read() {
+	public static @Nullable Component read() {
 		return System.nanoTime() - readAt < 250_000_000L ? read : null;
 	}
 
@@ -93,6 +96,40 @@ public final class ShadowLampRenderer implements BlockEntityRenderer<ShadowLampE
 			float age = own % STAY;
 			float shown = Math.min(1.0F, Math.min(age, STAY - age) / FADE);
 			this.cast(lamp, block, state, species, slot, time, shown, camera, look);
+		}
+		if (block.many > 20 && Hall.stage(valley) > 2) {
+			pair(lamp, state, time, camera, look);
+		}
+	}
+
+	/** Once the hall is whole two more go round it, slowly, along the foot of the walls; they fade before the corners and at the door. */
+	private static void pair(final ShadowLampEntity lamp, final State state, final float time, final Vec3 camera, final Vec3 look) {
+		double angle = time * 0.0011;
+		Vec3 from = Vec3.atLowerCornerWithOffset(lamp.getBlockPos(), 0.5, 0.15, 0.5);
+		BlockHitResult wall = wall(lamp.getLevel(), from, from.add(Math.cos(angle) * 12.0, 0.0, Math.sin(angle) * 12.0));
+		if (wall == null || !(lamp.getLevel().getBlockState(wall.getBlockPos()).getBlock() instanceof PaperWallBlock)) {
+			return;
+		}
+		Vec3 right = wall.getDirection().getCounterClockWise().getUnitVec3();
+		double off = Math.abs(wall.getLocation().subtract(from).dot(right));
+		double shown = Math.min(1.0, (4.9 - off) / 0.7);
+		if (wall.getDirection() == Direction.NORTH) {
+			shown = Math.min(shown, (off - 2.4) / 0.6);
+		}
+		if (shown <= 0.0) {
+			return;
+		}
+		double turning = -Math.sin(angle) * right.x + Math.cos(angle) * right.z;
+		Vec3 along = right.scale(turning > 0.0 ? -1.0 : 1.0);
+		int colour = (int) (shown * 190) << 24 | DARK;
+		Vec3 at = wall.getLocation().add(0.0, 0.03 * Math.abs(Math.sin(time * 0.12)), 0.0);
+		state.thrown.add(new Thrown(PAIR, at.add(wall.getDirection().getUnitVec3().scale(OFF * 1.5)), along, 2.2F, 2.2F, colour));
+		state.thrown.add(new Thrown(PAIR, at.subtract(wall.getDirection().getUnitVec3().scale(1.0 + OFF * 1.5)), along, 2.2F, 2.2F, colour));
+		Vec3 to = at.subtract(camera);
+		double far = to.dot(look);
+		if (far > 0.0 && far < READ && to.subtract(look.scale(far)).length() < 0.9) {
+			read = Component.translatable("hud.woodland.pair");
+			readAt = System.nanoTime();
 		}
 	}
 
@@ -138,7 +175,7 @@ public final class ShadowLampRenderer implements BlockEntityRenderer<ShadowLampE
 		Vec3 to = at.subtract(camera);
 		double far = to.dot(look);
 		if (shown > 0.5F && far > 0.0 && far < READ && to.subtract(look.scale(far)).length() < size * 0.45) {
-			read = species;
+			read = Component.translatable("item.woodland." + species.id());
 			readAt = System.nanoTime();
 		}
 	}

@@ -10,7 +10,6 @@ import life.shizune.woodland.client.render.ShadowLampRenderer;
 import life.shizune.woodland.client.screen.Lines;
 import life.shizune.woodland.client.screen.Panel;
 import life.shizune.woodland.client.screen.TalkScreen;
-import life.shizune.woodland.nature.Species;
 import life.shizune.woodland.net.Show;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
@@ -114,15 +113,14 @@ final class Hud {
 		if (valley.has(Valley.RUNG) && (mc.gui.screen() == null || mc.gui.screen() instanceof TalkScreen)) {
 			corner(g, mc.font, valley, mc);
 		}
-		Species shadow = ShadowLampRenderer.read();
+		Component shadow = ShadowLampRenderer.read();
 		if (shadow != null && mc.gui.screen() == null) {
-			Component name = Component.translatable("item.woodland." + shadow.id());
-			int half = mc.font.width(name) / 2;
-			int y = g.guiHeight() / 2 + 14;
+			int half = mc.font.width(shadow) / 2;
+			int y = g.guiHeight() / 2 - 25;
 			g.fill(g.guiWidth() / 2 - half - 6, y - 3, g.guiWidth() / 2 + half + 6, y + 11, 0x96081414);
-			g.text(mc.font, name, g.guiWidth() / 2 - half, y, Panel.TEXT, true);
+			g.text(mc.font, shadow, g.guiWidth() / 2 - half, y, Panel.TEXT, true);
 		}
-		told(g, mc.font);
+		told(g, mc.font, OverlayRoom.rows());
 	}
 
 	private static void corner(final GuiGraphicsExtractor g, final Font font, final Ledger valley, final Minecraft mc) {
@@ -149,7 +147,7 @@ final class Hud {
 		};
 	}
 
-	private static void told(final GuiGraphicsExtractor g, final Font font) {
+	private static void told(final GuiGraphicsExtractor g, final Font font, final int below) {
 		// a talk or a page comes first; the tale waits
 		if (now == null && !TO_TELL.isEmpty() && Minecraft.getInstance().gui.screen() == null) {
 			now = TO_TELL.poll();
@@ -170,8 +168,10 @@ final class Hud {
 			banner(g, font, now, centre, alpha, shown);
 			return;
 		}
-		int y = g.guiHeight() - 92;
-		for (String line : Lines.of(font, now.words, Math.min(340, g.guiWidth() - 40))) {
+		List<String> lines = Lines.of(font, now.words, Math.min(340, g.guiWidth() - 40));
+		// the last row stays put and the others stand on it, clear of whatever is written above the hotbar
+		int y = g.guiHeight() - 78 - 14 * lines.size() - 10 * Math.max(0, below - 1);
+		for (String line : lines) {
 			int half = font.width(line) / 2;
 			g.fill(centre - half - 8, y - 3, centre + half + 8, y + 11, (int) (150 * shown) << 24 | 0x081414);
 			g.text(font, line, centre - half, y, alpha | Panel.TEXT & 0xFFFFFF, true);

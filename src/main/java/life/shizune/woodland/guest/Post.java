@@ -39,6 +39,8 @@ public final class Post {
 	/** Days between two small things. */
 	private static final int SMALL_DAYS = 3;
 	private static final int NOTES = 8;
+	/** Something one wrote oneself has come. */
+	static final String OWN = "post/own";
 	private static final String PARCEL = "parcel";
 
 	/** One letter: who wrote it is the first half of its id. */
@@ -67,6 +69,7 @@ public final class Post {
 	}
 
 	public static void init() {
+		OwnLetter.init();
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 40 != 0) {
 				return;
@@ -74,6 +77,7 @@ public final class Post {
 			boolean any = false;
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				bring(player);
+				OwnLetter.bring(player);
 				any |= waiting(Valley.of(player));
 			}
 			ServerLevel level = server.overworld();
@@ -139,9 +143,20 @@ public final class Post {
 				return;
 			}
 		}
+		if (person.has(OWN)) {
+			int order = person.count("letters") + 1;
+			int which = OwnLetter.open(player, order);
+			Valley.change(player, l -> l.without(OWN).with("letters", order));
+			if (which >= 0) {
+				Valley.change(player, l -> l.with("ownread", l.count("ownread") + 1));
+				page(player, "own:" + which);
+				return;
+			}
+		}
 		int parcel = person.count(PARCEL);
 		if (parcel == 0) {
-			player.sendSystemMessage(Component.translatable("message.woodland.post.empty"), true);
+			// nothing in it: there is paper, and somebody to write to
+			Show.to(player, Show.WRITE, "", List.of());
 			return;
 		}
 		List<Item> could = new ArrayList<>(WoodlandItems.MATERIALS);

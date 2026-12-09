@@ -3,8 +3,10 @@ package life.shizune.woodland.test;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
+import life.shizune.woodland.Woodland;
 import life.shizune.woodland.client.notebook.NotebookScreen;
 import life.shizune.woodland.guest.Contest;
+import life.shizune.woodland.guest.GuestEntity;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.nature.Species;
@@ -18,8 +20,10 @@ import life.shizune.woodland.world.Zone;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Waterside Day in summer: catches are written down by themselves, only the finest three different ones count, a fish
@@ -73,11 +77,7 @@ public class WoodlandContestTest implements FabricClientGameTest {
 			context.waitTicks(10);
 			visit.photo("contest_notebook");
 			context.setScreen(() -> null);
-			visit.stand(Places.LANDING.getX() - 6.5, Places.LANDING.getY() + 1, Places.LANDING.getZ() - 7.5, -30.0F, 15.0F);
-			context.waitTicks(500);
-			visit.on(p -> ValleyVisit.check(Arrays.stream(GuestKind.values())
-				.filter(g -> g != GuestKind.LONGREED && Rounds.target(g, p.level()).closerThan(Places.LANDING, 12.0)).count() == Contest.BEST,
-				"three neighbours who take part spend the day at the landing"));
+			gather(context, visit, Places.LANDING, Contest.Kind.FISH, "three neighbours who take part come down to the landing, and Longreed stays");
 			visit.photo("contest_landing");
 			int chestnuts = visit.server(p -> Valley.of(p).count(Valley.CHESTNUTS));
 			visit.command("time set " + EVENING);
@@ -108,6 +108,32 @@ public class WoodlandContestTest implements FabricClientGameTest {
 			visit.stand(-38.0, y + 0.6, 18.6, 30.0F, 24.0F);
 			context.waitTicks(40);
 			visit.photo("contest_cups");
+			visit.command("time set " + ((Contest.DAY - 1) * (long) Almanac.DAY + 4000L));
+			context.waitTicks(40);
+			visit.on(p -> ValleyVisit.check(Contest.open(p.level()) == Contest.Kind.INSECT, "the fifth day of spring is Grass Day"));
+			gather(context, visit, Places.GARDEN, Contest.Kind.INSECT, "and on Grass Day they come to the garden, and Frond stays");
+			visit.photo("contest_garden");
 		}
+	}
+
+	/** Waits until those who take part stand on their places round the one keeping the notebook, who is at home. */
+	private static void gather(final ClientGameTestContext context, final ValleyVisit visit, final BlockPos home, final Contest.Kind kind, final String what) {
+		visit.stand(home.getX() - 6.5, home.getY() + 1, home.getZ() - 7.5, -40.0F, 15.0F);
+		boolean came = false;
+		for (int i = 0; i < 75 && !came; i++) {
+			context.waitTicks(40);
+			came = visit.server(p -> {
+				long there = Arrays.stream(GuestKind.values()).filter(g -> g != kind.host && Rounds.target(g, p.level()).closerThan(home, 8.0) && at(g, p)).count();
+				return there == Contest.BEST && at(kind.host, p);
+			});
+		}
+		visit.on(p -> Arrays.stream(GuestKind.values()).filter(g -> Rounds.find(g) != null).forEach(g -> Woodland.LOGGER.info("[woodland test] {} at {} for {}", g.id(),
+			Rounds.find(g).blockPosition().toShortString(), Rounds.target(g, p.level()).toShortString())));
+		ValleyVisit.check(came, what);
+	}
+
+	private static boolean at(final GuestKind kind, final ServerPlayer player) {
+		GuestEntity guest = Rounds.find(kind);
+		return guest != null && guest.position().distanceTo(Vec3.atBottomCenterOf(Rounds.target(kind, player.level()))) < 1.6;
 	}
 }

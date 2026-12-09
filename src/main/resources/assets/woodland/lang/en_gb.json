@@ -585,6 +585,7 @@
   "goal.woodland.happen.tomorrow.lively": "Whorl says %s will be busy tomorrow",
   "goal.woodland.happen.tomorrow.tasting": "Whorl says Kettle will try something new tomorrow",
   "goal.woodland.happen.tomorrow.windy": "Whorl says it will be windy tomorrow",
+  "message.woodland.happen.learned": "Kettle tells you how it is made, too. Now you can make %s yourself.",
   "option.woodland.house": "About the house",
   "screen.woodland.home": "Home",
   "screen.woodland.home.title": "Your house",

@@ -3,7 +3,6 @@ package life.shizune.woodland.guest;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
-import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
@@ -20,9 +19,10 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * 今天的小事. On about one day in two something small is different from the morning on, and everybody is told at six:
- * Burr has a corner of the stall cheaper, one part of the valley is busier with fish and small creatures, Kettle
- * hands round a taste of something at the fire, or the wind has blown in twice as many things to pick up. What falls on a day follows from the day alone, so the notebook knows it
- * as well as the valley does; the same thing never comes two days running, and a contest day is left to the contest.
+ * Burr has a corner of the stall cheaper, one part of the valley is busier with fish and small creatures, Kettle hands
+ * round a taste of something at the fire (and how to make it, if it was one only a bottle tells of), or the wind has
+ * blown in twice as many things to pick up. What falls on a day follows from the day alone, so the notebook knows it as
+ * well as the valley does; the same thing never comes two days running, and a contest day is left to the contest.
  */
 public final class Happenings {
 	/** From when the day's happening is told. */
@@ -126,11 +126,20 @@ public final class Happenings {
 		}
 		if (kind == Kind.TASTING && Rounds.teaHour(Almanac.hour(level)) && person.count("happen/tasted") != today
 			&& player.blockPosition().closerThan(Places.FIRE, 8.0)) {
-			List<Item> dishes = List.copyOf(WoodlandItems.DISHES.values());
-			Item dish = dishes.get(new Random(today * 131L).nextInt(dishes.size()));
-			Valley.change(player, l -> l.with("happen/tasted", today).with("tasted", l.count("tasted") + 1));
+			// a dish only found out from a bottle comes first, and once tasted its making is known
+			List<Goods.Recipe> unknown = Kitchen.DISHES.stream().filter(r -> !r.known(person)).toList();
+			List<Goods.Recipe> from = unknown.isEmpty() ? Kitchen.DISHES : unknown;
+			Goods.Recipe recipe = from.get(new Random(today * 131L).nextInt(from.size()));
+			Item dish = recipe.result();
+			Valley.change(player, l -> {
+				Ledger tasted = l.with("happen/tasted", today).with("tasted", l.count("tasted") + 1);
+				return unknown.isEmpty() ? tasted : tasted.with("recipe/" + Goods.id(dish));
+			});
 			Story.give(player, new ItemStack(dish));
 			player.sendSystemMessage(Component.translatable("message.woodland.happen.tasted", new ItemStack(dish).getHoverName()), false);
+			if (!unknown.isEmpty()) {
+				player.sendSystemMessage(Component.translatable("message.woodland.happen.learned", new ItemStack(dish).getHoverName()), false);
+			}
 		}
 	}
 }

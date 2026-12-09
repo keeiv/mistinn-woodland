@@ -69,7 +69,7 @@ public class WoodlandSoakTest implements FabricClientGameTest {
 	/** The first day with the given small thing, and when it is a busy day, one busy where the player is. */
 	private static int busiest(final ServerPlayer player, final Happenings.Kind kind, final Zone zone) {
 		for (int day = 1; day < 1000; day++) {
-			if (Happenings.on(player.level(), day) == kind && (kind != Happenings.Kind.LIVELY || Happenings.busy(player.level(), day) == zone)) {
+			if (Happenings.on(player.level(), day) == kind && (kind != Happenings.Kind.LIVELY || Happenings.busy(day) == zone)) {
 				return day;
 			}
 		}

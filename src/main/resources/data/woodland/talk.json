@@ -104,7 +104,8 @@
     "cabin_3": "cabin",
     "paint_1": "painted",
     "shook_1": "shook",
-    "contest": "contest"
+    "contest": "contest",
+    "happen_sale": "happen:sale"
   },
   "ringlet": {
     "first": "once",
@@ -206,7 +207,8 @@
     "cabin_2": "cabin",
     "cabin_3": "cabin",
     "contest_fish": "contest:fish",
-    "cup_fish": "cup:fish"
+    "cup_fish": "cup:fish",
+    "happen_lively": "happen:lively"
   },
   "frond": {
     "first": "once",
@@ -258,7 +260,8 @@
     "cabin_3": "cabin",
     "paint_1": "painted",
     "contest_insect": "contest:insect",
-    "cup_insect": "cup:insect"
+    "cup_insect": "cup:insect",
+    "happen_lively": "happen:lively"
   },
   "kettle": {
     "first": "once",
@@ -310,7 +313,8 @@
     "cabin_2": "cabin",
     "cabin_3": "cabin",
     "lantern_1": "lantern",
-    "contest": "contest"
+    "contest": "contest",
+    "happen_tasting": "happen:tasting"
   },
   "nightpost": {
     "isle": "once isles:4",

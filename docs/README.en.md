@@ -460,7 +460,7 @@ config/         checks for code style, names and file length
 
 ## What we do not know yet
 
-An automated test has walked the story from hanging the bell's heart to the ending, and each new thing in 0.2.0 has a test of its own. Nobody has yet played it slowly from start to finish, chestnuts have only been counted by a test that never stopped picking things up (about 6,800 an hour), and nobody has sat down and listened to the new music. On a dedicated server a test has walked the story from start to end too, but nobody has yet played there together. A finished valley left running for a whole year of forest time stayed quick and did not fill up. A valley from 0.1.0 opens as it is, and the new things turn up by themselves. If something seems odd, a line sounds wrong or a piece of music is too loud, please say so in the [Issues](https://github.com/keeiv/mistinn-woodland/issues).
+An automated test has walked the story from hanging the bell's heart to the ending, and each new thing in 0.2.0 and 0.2.1 has a test of its own. Nobody has yet played it slowly from start to finish, chestnuts have only been counted by a test that never stopped picking things up (about 6,800 an hour), and nobody has sat down and listened to the new music. On a dedicated server a test has walked the story from start to end too, but nobody has yet played there together. A finished valley left running for a whole year of forest time stayed quick and did not fill up. A valley from 0.1.0 opens as it is, and the new things turn up by themselves. If something seems odd, a line sounds wrong or a piece of music is too loud, please say so in the [Issues](https://github.com/keeiv/mistinn-woodland/issues).
 
 ## Contributing
 

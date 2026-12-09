@@ -1,0 +1,97 @@
+package life.shizune.woodland.client;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import life.shizune.woodland.guest.ValleyFolk;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.RandomSource;
+import org.jspecify.annotations.Nullable;
+
+/**
+ * Two guests who stand together say something to each other now and then, when somebody is about to hear it: one
+ * says a small thing to the other by name, and the other answers in its own way. Over their heads, as a greeting is,
+ * and seldom, so that it is overheard rather than performed.
+ */
+public final class Asides {
+	/** How near two guests stand to be talking, and how near one has to be to hear. */
+	private static final double TOGETHER = 3.5;
+	private static final double HEARD = 14.0;
+	/** How long the first words stay up, the pause before the answer, and how long the answer stays. */
+	static final int SAID = 80;
+	private static final int PAUSE = 8;
+	private static final int ANSWER = 60;
+	/** How seldom: a minute between any two, five between the same two. */
+	private static final int APART = 1200;
+	private static final int SAME = 6000;
+	private static final int LINES = 4;
+	private static final int ANSWERS = 3;
+
+	/** When the last one was, and when each pair last talked. */
+	private static long last = -APART;
+	private static final Map<String, Long> PAIRS = new HashMap<>();
+	/** The answer to come: who, in what words, and when. */
+	private static @Nullable Reply reply;
+
+	private record Reply(int entity, String who, Component words, long at) {
+	}
+
+	private Asides() {
+	}
+
+	/** Gets on with an exchange, or starts one; true while one is under way, for greetings to wait. */
+	static boolean tick(final Minecraft mc) {
+		Reply waiting = reply;
+		if (waiting != null) {
+			if (Greetings.now() >= waiting.at()) {
+				reply = null;
+				if (mc.level.getEntity(waiting.entity()) instanceof ValleyFolk folk && folk.distanceTo(mc.player) < HEARD + 4.0) {
+					Greetings.say(waiting.entity(), waiting.who(), waiting.words(), ANSWER);
+				}
+			}
+			return true;
+		}
+		if (Greetings.now() - last < APART || Greetings.now() % 20 != 0) {
+			return false;
+		}
+		List<ValleyFolk> near = mc.level.getEntitiesOfClass(ValleyFolk.class, mc.player.getBoundingBox().inflate(HEARD),
+			f -> Greetings.isGuest(f.id()) && !f.dozing());
+		for (ValleyFolk one : near) {
+			for (ValleyFolk other : near) {
+				if (one == other || one.distanceTo(other) > TOGETHER || one.id().equals(other.id())) {
+					continue;
+				}
+				String pair = one.id().compareTo(other.id()) < 0 ? one.id() + "/" + other.id() : other.id() + "/" + one.id();
+				if (Greetings.now() - PAIRS.getOrDefault(pair, -SAME * 2L) < SAME) {
+					continue;
+				}
+				start(one, other, pair);
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static void start(final ValleyFolk one, final ValleyFolk other, final String pair) {
+		RandomSource random = one.getRandom();
+		long now = Greetings.now();
+		last = now;
+		PAIRS.put(pair, now);
+		Component name = Component.translatable("guest.woodland." + other.id());
+		Greetings.say(one.getId(), one.id(), Component.translatable("aside.woodland." + one.id() + "." + (1 + random.nextInt(LINES)), name), SAID);
+		reply = new Reply(other.getId(), other.id(), Component.translatable("reply.woodland." + other.id() + "." + (1 + random.nextInt(ANSWERS))), now + SAID + PAUSE);
+	}
+
+	/** Who would say what to whom, for the game test: the opener's key and the answer's. */
+	public static String[] keys(final String one, final String other, final int line, final int answer) {
+		return new String[] {"aside.woodland." + one + "." + line, "reply.woodland." + other + "." + answer, "guest.woodland." + other};
+	}
+
+	/** On leaving a world: nothing half said. */
+	static void clear() {
+		reply = null;
+		last = -APART;
+		PAIRS.clear();
+	}
+}

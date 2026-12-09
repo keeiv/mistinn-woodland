@@ -15,10 +15,13 @@ import java.util.Map;
 import java.util.stream.Stream;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.client.Greetings;
+import life.shizune.woodland.client.screen.Lines;
 import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.ValleyFolk;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -30,6 +33,8 @@ import net.minecraft.world.entity.EntityAttachment;
 
 /** Draws everybody who lives in the valley or passes through it, each with its own shape and paint. */
 public final class GuestRenderer extends MobRenderer<ValleyFolk, GuestState, GuestModel> {
+	/** How wide words over a head may be before they take a second line. */
+	private static final int WIDE = 150;
 	private static final List<String> ALL = Stream.concat(Stream.of(GuestKind.values()).map(GuestKind::id), Stream.of(Caller.values()).map(Caller::id)).toList();
 
 	private final Map<String, GuestModel> models = new HashMap<>();
@@ -79,10 +84,19 @@ public final class GuestRenderer extends MobRenderer<ValleyFolk, GuestState, Gue
 		state.id = guest.id();
 		state.maker = guest.getId();
 		state.dozing = guest.dozing();
-		// a greeting is drawn where a name would be, over the head
+		// a greeting is drawn where a name would be, over the head; a longer one in two lines, the second where a score
+		// would go under a name
 		Component greeting = Greetings.over(guest.getId());
 		if (greeting != null) {
-			state.nameTag = greeting;
+			Font font = Minecraft.getInstance().font;
+			List<String> lines = Lines.of(font, greeting, WIDE);
+			if (lines.size() > 2) {
+				lines = Lines.of(font, greeting, font.width(greeting) / 2 + 12);
+			}
+			String all = greeting.getString();
+			String first = lines.getFirst();
+			state.nameTag = Component.literal(first);
+			state.scoreText = lines.size() > 1 && all.length() > first.length() ? Component.literal(all.substring(first.length()).strip()) : null;
 			state.nameTagAttachment = guest.getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, guest.getYRot(partialTicks));
 		}
 	}

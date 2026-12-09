@@ -29,6 +29,7 @@ public final class Greetings {
 	private static int speaker = -1;
 	private static @Nullable Component words;
 	private static int left;
+	private static int shown = SHOWN;
 	private static String voice = "";
 	/** When each guest last greeted, by the client's own tick count. */
 	private static final Map<String, Long> LAST = new HashMap<>();
@@ -41,7 +42,7 @@ public final class Greetings {
 		ticks++;
 		if (left > 0) {
 			left--;
-			int said = SHOWN - left;
+			int said = shown - left;
 			if (said % 4 == 1 && said / 4 < NOTES && words != null) {
 				Voices.say(Voices.of(voice), words.getString().charAt(Math.min(said, words.getString().length() - 1)));
 			}
@@ -54,16 +55,16 @@ public final class Greetings {
 		if (mc.player == null || mc.level == null || mc.gui.screen() != null) {
 			return;
 		}
+		if (Asides.tick(mc)) {
+			return;
+		}
 		for (ValleyFolk folk : mc.level.getEntitiesOfClass(ValleyFolk.class, mc.player.getBoundingBox().inflate(NEAR))) {
 			String id = folk.id();
 			if (!isGuest(id) || folk.dozing() || folk.distanceTo(mc.player) > NEAR || ticks - LAST.getOrDefault(id, -AGAIN * 2L) < AGAIN) {
 				continue;
 			}
 			LAST.put(id, ticks);
-			speaker = folk.getId();
-			voice = id;
-			words = Component.translatable("greet.woodland." + id + "." + which(Almanac.hour(mc.level), folk.getRandom().nextInt(4)));
-			left = SHOWN;
+			say(folk.getId(), id, Component.translatable("greet.woodland." + id + "." + which(Almanac.hour(mc.level), folk.getRandom().nextInt(4))), SHOWN);
 			return;
 		}
 	}
@@ -76,7 +77,26 @@ public final class Greetings {
 		return hour >= 5.0 && hour < 10.0 ? "morning" : hour >= 10.0 && hour < 18.0 ? "day" : "night";
 	}
 
-	private static boolean isGuest(final String id) {
+	/** Puts words over somebody's head, in their voice, for so long. */
+	static void say(final int entity, final String who, final Component said, final int ticksShown) {
+		speaker = entity;
+		voice = who;
+		words = said;
+		shown = ticksShown;
+		left = ticksShown;
+	}
+
+	/** Whether somebody has words over their head now. */
+	static boolean busy() {
+		return left > 0;
+	}
+
+	/** The client's own tick count, for those that wait on it. */
+	static long now() {
+		return ticks;
+	}
+
+	static boolean isGuest(final String id) {
 		for (GuestKind kind : GuestKind.values()) {
 			if (kind.id().equals(id)) {
 				return true;
@@ -96,5 +116,6 @@ public final class Greetings {
 		words = null;
 		left = 0;
 		LAST.clear();
+		Asides.clear();
 	}
 }

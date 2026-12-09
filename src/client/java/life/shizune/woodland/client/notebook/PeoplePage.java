@@ -81,6 +81,10 @@ final class PeoplePage extends Page {
 		days.add(Map.entry(Almanac.DAYS_IN_SEASON, Component.translatable("screen.woodland.season.journal")));
 		days.removeIf(day -> day.getKey() < today);
 		days.sort(Map.Entry.comparingByKey());
+		// the heading and at least one day, or nothing
+		if (days.isEmpty() || y + 16 + font().lineHeight > bottom) {
+			return;
+		}
 		int row = heading(g, Component.translatable("screen.woodland.season"), x, y) + 1;
 		for (Map.Entry<Integer, Component> day : days) {
 			if (row + font().lineHeight > bottom) {

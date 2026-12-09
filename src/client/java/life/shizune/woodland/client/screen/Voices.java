@@ -24,16 +24,21 @@ public final class Voices {
 	}
 
 	private static final Voice PLAIN = new Voice(SoundEvents.NOTE_BLOCK_HARP, 1.0F, 0.16F, 3);
-	private static final Map<String, Voice> GUESTS = Map.of(
-		"whorl", new Voice(SoundEvents.NOTE_BLOCK_FLUTE, 0.84F, 0.16F, 4),
-		"burr", new Voice(SoundEvents.NOTE_BLOCK_BASS, 0.9F, 0.3F, 3),
-		"ringlet", new Voice(SoundEvents.NOTE_BLOCK_BANJO, 1.2F, 0.18F, 3),
-		"longreed", new Voice(SoundEvents.NOTE_BLOCK_DIDGERIDOO, 0.94F, 0.2F, 4),
-		"frond", new Voice(SoundEvents.NOTE_BLOCK_CHIME, 1.26F, 0.1F, 3),
-		"kettle", new Voice(SoundEvents.NOTE_BLOCK_BIT, 1.5F, 0.12F, 2),
-		"nightpost", new Voice(SoundEvents.NOTE_BLOCK_XYLOPHONE, 1.06F, 0.16F, 3),
-		"patter", new Voice(SoundEvents.NOTE_BLOCK_PLING, 1.12F, 0.14F, 2),
-		"harmony", new Voice(SoundEvents.NOTE_BLOCK_HARP, 0.8F, 0.16F, 3));
+	private static final Map<String, Voice> GUESTS = Map.ofEntries(
+		Map.entry("whorl", new Voice(SoundEvents.NOTE_BLOCK_FLUTE, 0.84F, 0.16F, 4)),
+		Map.entry("burr", new Voice(SoundEvents.NOTE_BLOCK_BASS, 0.9F, 0.3F, 3)),
+		Map.entry("ringlet", new Voice(SoundEvents.NOTE_BLOCK_BANJO, 1.2F, 0.18F, 3)),
+		Map.entry("longreed", new Voice(SoundEvents.NOTE_BLOCK_DIDGERIDOO, 0.94F, 0.2F, 4)),
+		Map.entry("frond", new Voice(SoundEvents.NOTE_BLOCK_CHIME, 1.26F, 0.1F, 3)),
+		Map.entry("kettle", new Voice(SoundEvents.NOTE_BLOCK_BIT, 1.5F, 0.12F, 2)),
+		Map.entry("nightpost", new Voice(SoundEvents.NOTE_BLOCK_XYLOPHONE, 1.06F, 0.16F, 3)),
+		Map.entry("patter", new Voice(SoundEvents.NOTE_BLOCK_PLING, 1.12F, 0.14F, 2)),
+		Map.entry("harmony", new Voice(SoundEvents.NOTE_BLOCK_HARP, 0.8F, 0.16F, 3)),
+		// the callers who pass through: a road guitar, a soft high harp, a small clear bar, a wooden click
+		Map.entry("pocket", new Voice(SoundEvents.NOTE_BLOCK_GUITAR, 1.0F, 0.16F, 3)),
+		Map.entry("skein", new Voice(SoundEvents.NOTE_BLOCK_HARP, 1.35F, 0.12F, 3)),
+		Map.entry("tally", new Voice(SoundEvents.NOTE_BLOCK_IRON_XYLOPHONE, 1.3F, 0.12F, 3)),
+		Map.entry("drawer", new Voice(SoundEvents.NOTE_BLOCK_HAT, 0.7F, 0.22F, 3)));
 	/** The guests who have been drawn, whose picture stands by their words. */
 	private static final Set<String> DRAWN = Set.of("whorl", "burr", "ringlet", "longreed", "frond", "kettle", "nightpost", "patter", "harmony");
 

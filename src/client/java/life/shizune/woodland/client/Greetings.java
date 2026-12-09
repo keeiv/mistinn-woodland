@@ -3,6 +3,7 @@ package life.shizune.woodland.client;
 import java.util.HashMap;
 import java.util.Map;
 import life.shizune.woodland.client.screen.Voices;
+import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.ValleyFolk;
 import life.shizune.woodland.time.Almanac;
@@ -14,7 +15,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Guests say something small over their heads when somebody comes near: good morning at the right hour, or whatever is
+ * Guests, and those passing through, say something small over their heads when somebody comes near: good morning at the right hour, or whatever is
  * on their mind, in their own voice. Not every time: each waits a while before it greets again, and only one speaks
  * at once, so that the valley is friendly and not loud.
  */
@@ -65,7 +66,7 @@ public final class Greetings {
 		}
 		for (ValleyFolk folk : mc.level.getEntitiesOfClass(ValleyFolk.class, mc.player.getBoundingBox().inflate(NEAR))) {
 			String id = folk.id();
-			if (!isGuest(id) || folk.dozing() || folk.distanceTo(mc.player) > NEAR || ticks - LAST.getOrDefault(id, -AGAIN * 2L) < AGAIN) {
+			if (!isGuest(id) && !isCaller(id) || folk.dozing() || folk.distanceTo(mc.player) > NEAR || ticks - LAST.getOrDefault(id, -AGAIN * 2L) < AGAIN) {
 				continue;
 			}
 			LAST.put(id, ticks);
@@ -100,6 +101,16 @@ public final class Greetings {
 	/** The client's own tick count, for those that wait on it. */
 	static long now() {
 		return ticks;
+	}
+
+	/** Whether this is somebody passing through, who greets as the guests do. */
+	static boolean isCaller(final String id) {
+		for (Caller caller : Caller.values()) {
+			if (caller.id().equals(id)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	static boolean isGuest(final String id) {

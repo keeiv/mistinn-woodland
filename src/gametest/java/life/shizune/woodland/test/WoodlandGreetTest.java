@@ -1,6 +1,8 @@
 package life.shizune.woodland.test;
 
 import life.shizune.woodland.client.Greetings;
+import life.shizune.woodland.client.screen.Voices;
+import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.ValleyFolk;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -27,6 +29,19 @@ public class WoodlandGreetTest implements FabricClientGameTest {
 				}
 				return true;
 			}), "everybody has five greetings written down");
+			ValleyVisit.check(context.computeOnClient(mc -> {
+				for (Caller caller : Caller.values()) {
+					for (String which : new String[] {"morning", "day", "night", "any_1", "any_2"}) {
+						if (!Language.getInstance().has("greet.woodland." + caller.id() + "." + which)) {
+							return false;
+						}
+					}
+					if (Voices.of(caller.id()) == Voices.of("nobody")) {
+						return false;
+					}
+				}
+				return true;
+			}), "and so has everybody passing through, each in a voice of its own");
 			ValleyVisit.check(Greetings.which(7.0, 0).equals("morning") && Greetings.which(13.0, 1).equals("day") && Greetings.which(22.0, 0).equals("night")
 				&& Greetings.which(2.0, 1).equals("night") && Greetings.which(13.0, 2).equals("any_1") && Greetings.which(7.0, 3).equals("any_2"),
 				"the hour chooses good morning or good night, and now and then something else");

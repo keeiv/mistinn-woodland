@@ -16,6 +16,7 @@ import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.time.Sky;
+import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.Zone;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -66,6 +67,10 @@ public final class Goals {
 		Work work = Work.next(valley);
 		if (work != null && GuestKind.RINGLET.here(valley)) {
 			goals.add(Component.translatable("goal.woodland.work", Component.translatable("work.woodland." + work.id())));
+		}
+		// the raft is only said to be there; without this nobody learns that its bell takes them anywhere
+		if (valley.count(Isles.SITE.built()) > 0 && valley.count(Isles.FOUND) == 0) {
+			goals.add(Component.translatable("goal.woodland.raft", Isles.REEDS, Component.keybind("key.use")));
 		}
 		int bells = valley.count("journal/bells");
 		if (valley.count("journal/n") > 0 && bells < 5) {

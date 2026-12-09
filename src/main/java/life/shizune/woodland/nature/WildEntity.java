@@ -1,8 +1,10 @@
 package life.shizune.woodland.nature;
 
+import life.shizune.woodland.guest.Happenings;
 import life.shizune.woodland.guest.Mending;
 import life.shizune.woodland.registry.WoodlandEntities;
 import life.shizune.woodland.registry.WoodlandItems;
+import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.world.ValleyShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -204,6 +206,9 @@ public final class WildEntity extends Entity {
 				return InteractionResult.SUCCESS;
 			}
 			ItemStack caught = this.item().copy();
+			if (this.move() == Species.Move.LIE && Happenings.today(level) == Happenings.Kind.WINDY) {
+				Valley.change(catcher, l -> l.with("blown", l.count("blown") + 1));
+			}
 			this.discard();
 			level.playSound(null, this.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.3F, 0.9F + this.random.nextFloat() * 0.3F);
 			Naming.caught(catcher, caught, this.species);

@@ -5,6 +5,7 @@ import life.shizune.woodland.client.Greetings;
 import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.ValleyFolk;
+import life.shizune.woodland.state.Valley;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.Minecraft;
@@ -12,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
 
@@ -48,6 +50,34 @@ public class WoodlandAsideTest implements FabricClientGameTest {
 				}
 				return Asides.many("aside.woodland.whorl") == 4;
 			}), "and those passing through join in, with three or four things of their own");
+			// what one once told a guest comes up between neighbours now and then, and never before it was told
+			ValleyVisit.check(context.computeOnClient(mc -> {
+				RandomSource random = RandomSource.create(7L);
+				for (int i = 0; i < 60; i++) {
+					if (Asides.told("kettle", Component.literal("Burr"), random) != null) {
+						return false;
+					}
+				}
+				return true;
+			}), "nothing told, nothing passed on");
+			visit.on(p -> Valley.change(p, l -> l.with("q/kettle.1", 1).with("q/kettle.2", 2)));
+			context.waitTicks(10);
+			String told = context.computeOnClient(mc -> {
+				RandomSource random = RandomSource.create(7L);
+				int many = 0;
+				String said = "";
+				for (int i = 0; i < 60; i++) {
+					Component line = Asides.told("kettle", Component.literal("Burr"), random);
+					if (line != null) {
+						many++;
+						said = line.getString();
+					}
+				}
+				return many + " " + said;
+			});
+			int times = Integer.parseInt(told.substring(0, told.indexOf(' ')));
+			ValleyVisit.check(times > 8 && times < 35 && told.contains("Burr") && (told.contains("Tea: Sweet") || told.contains("Fires: Quiet")),
+				"and once told, Kettle passes it on now and then: " + told);
 			visit.command("time set 6000");
 			BlockPos burr = GuestKind.BURR.place;
 			// Kettle comes over to Burr's stall

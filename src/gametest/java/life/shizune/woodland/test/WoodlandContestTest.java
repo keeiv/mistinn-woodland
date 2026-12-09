@@ -1,5 +1,6 @@
 package life.shizune.woodland.test;
 
+import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -65,6 +66,7 @@ public class WoodlandContestTest implements FabricClientGameTest {
 				Contest.caught(p, fish.get(1));
 				ValleyVisit.check(Contest.score(p.level(), Valley.of(p)) == three, "a lesser fish changes nothing");
 			});
+			visit.on(p -> ValleyVisit.check(fair(Valley.of(p.level())), "on a dry day nobody can beat the finest three that could be caught"));
 			visit.on(p -> Valley.change(p, l -> {
 				Ledger known = l;
 				for (GuestKind kind : GuestKind.values()) {
@@ -113,6 +115,32 @@ public class WoodlandContestTest implements FabricClientGameTest {
 			visit.on(p -> ValleyVisit.check(Contest.open(p.level()) == Contest.Kind.INSECT, "the fifth day of spring is Grass Day"));
 			gather(context, visit, Places.GARDEN, Contest.Kind.INSECT, "and on Grass Day they come to the garden, and Frond stays");
 			visit.photo("contest_garden");
+		}
+	}
+
+	/** Whether, over many days of every season without rain, no neighbour's three come to more than the finest three of that day. */
+	private static boolean fair(final Ledger valley) {
+		try {
+			Method rivals = Contest.class.getDeclaredMethod("rivals", Ledger.class, Contest.Kind.class, Season.class, int.class, boolean.class);
+			rivals.setAccessible(true);
+			for (Season season : Season.values()) {
+				Contest.Kind kind = Contest.Kind.of(season);
+				int finest = Species.all().stream().filter(s -> s.kind() == kind.caught && s.zone() != null && s.inSeason(season) && !s.rain()
+						&& (Almanac.within(s.hours(), 10.0) || Almanac.within(s.hours(), 15.0)))
+					.map(Species::price).sorted(Comparator.reverseOrder()).limit(Contest.BEST).mapToInt(Integer::intValue).sum();
+				for (int at = 1; at <= 300; at++) {
+					for (Object entry : (List<?>) rivals.invoke(null, valley, kind, season, at, false)) {
+						Method score = entry.getClass().getDeclaredMethod("score");
+						score.setAccessible(true);
+						if ((int) score.invoke(entry) > finest) {
+							return false;
+						}
+					}
+				}
+			}
+			return true;
+		} catch (ReflectiveOperationException e) {
+			throw new AssertionError(e);
 		}
 	}
 

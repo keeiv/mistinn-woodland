@@ -29,6 +29,8 @@ public final class Rounds {
 	/** Between the stools, as many as there are guests. */
 	private static final int[][] SEATS = {{-2, -4}, {4, -2}, {2, 4}, {-4, 2}, {2, -4}, {-4, -2}, {0, -4}, {-2, 4}, {4, 2}};
 
+	/** Further than this from anybody, a guest can be moved without anybody seeing it go. */
+	private static final double UNSEEN = 48.0;
 	private static final Map<GuestKind, GuestEntity> OUT = new EnumMap<>(GuestKind.class);
 
 	private Rounds() {
@@ -64,8 +66,8 @@ public final class Rounds {
 				}
 				continue;
 			}
+			BlockPos at = target(kind, level);
 			if (guest == null) {
-				BlockPos at = target(kind, level);
 				if (level.isPositionEntityTicking(at)) {
 					GuestEntity made = new GuestEntity(WoodlandEntities.GUEST, level);
 					made.kind(kind);
@@ -74,6 +76,9 @@ public final class Rounds {
 						OUT.put(kind, made);
 					}
 				}
+			} else if (!level.isPositionEntityTicking(guest.blockPosition()) && level.isPositionEntityTicking(at) && level.getNearestPlayer(guest, UNSEEN) == null) {
+				// left standing where nobody is, it cannot walk; where it is wanted somebody is, so it is simply there
+				guest.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, guest.getYRot(), 0.0F);
 			}
 		}
 	}

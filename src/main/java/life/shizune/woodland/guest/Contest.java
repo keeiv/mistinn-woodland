@@ -166,6 +166,10 @@ public final class Contest {
 			Valley.change(player, l -> l.with("contest/told", today));
 			player.sendSystemMessage(Component.translatable("message.woodland.contest.today." + kind.id(), Component.translatable("guest.woodland." + kind.host.id())), false);
 		}
+		// whether it rained while the notebook was open: only then may the others have caught what comes out in the rain
+		if (open(level) != null && level.isRaining() && person.count("contest/wet") != today) {
+			Valley.change(player, l -> l.with("contest/wet", today));
+		}
 		int at = person.count("contest/at");
 		if (at > 0 && person.count("contest/read") != at && (today > at || Almanac.hour(level) >= READ)) {
 			read(player, at);
@@ -178,7 +182,7 @@ public final class Contest {
 		Kind kind = Kind.values()[Math.floorMod(person.count("contest/kind"), Kind.values().length)];
 		int mine = best(person).stream().mapToInt(Species::price).sum();
 		Season season = Season.values()[Math.floorMod(person.count("contest/season"), Season.values().length)];
-		List<Entry> entries = new ArrayList<>(rivals(Valley.of(player.level()), kind, season, at));
+		List<Entry> entries = new ArrayList<>(rivals(Valley.of(player.level()), kind, season, at, person.count("contest/wet") == at));
 		entries.add(new Entry(null, mine));
 		entries.sort(Comparator.comparingInt(Entry::score).reversed().thenComparing(e -> e.guest() == null ? 0 : 1));
 		int place = entries.indexOf(entries.stream().filter(e -> e.guest() == null).findFirst().orElseThrow()) + 1;
@@ -202,11 +206,13 @@ public final class Contest {
 
 	/**
 	 * Three neighbours who took part, each with three different catches of the season drawn by the day: honest
-	 * catches, any of which somebody could have made, and so they can be beaten by looking for the rarer ones.
+	 * catches, any of which somebody could have made that day (what comes out only in the rain only if it rained), and so
+	 * they can be beaten by looking for the rarer ones.
 	 */
-	private static List<Entry> rivals(final Ledger valley, final Kind kind, final Season season, final int at) {
+	private static List<Entry> rivals(final Ledger valley, final Kind kind, final Season season, final int at, final boolean wet) {
 		List<Species> pool = Species.all().stream()
-			.filter(s -> s.kind() == kind.caught && s.zone() != null && s.inSeason(season) && (Almanac.within(s.hours(), 10.0) || Almanac.within(s.hours(), 15.0)))
+			.filter(s -> s.kind() == kind.caught && s.zone() != null && s.inSeason(season) && (wet || !s.rain())
+				&& (Almanac.within(s.hours(), 10.0) || Almanac.within(s.hours(), 15.0)))
 			.toList();
 		Random random = new Random(at * 7919L + kind.ordinal() + 1L);
 		List<Entry> rivals = new ArrayList<>();

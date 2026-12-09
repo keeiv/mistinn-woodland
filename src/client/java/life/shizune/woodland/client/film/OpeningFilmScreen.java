@@ -89,7 +89,11 @@ public final class OpeningFilmScreen extends Screen {
 		}
 		Component line = this.film.lines.get(this.film.line(time));
 		List<String> parts = Lines.of(this.font, line, Math.min(this.width - 40, 360));
-		int y = this.height - bar / 2 - parts.size() * 11 / 2;
+		if (parts.size() > 2) {
+			// a long line is let out wider rather than spill out of the bar
+			parts = Lines.of(this.font, line, Math.min(this.width - 40, 520));
+		}
+		int y = Math.min(this.height - bar / 2 - parts.size() * 11 / 2, this.height - 2 - parts.size() * 11);
 		for (String part : parts) {
 			g.centeredText(this.font, part, this.width / 2, y, a << 24 | CREAM);
 			y += 11;

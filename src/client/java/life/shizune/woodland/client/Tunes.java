@@ -1,6 +1,10 @@
 package life.shizune.woodland.client;
 
+import java.util.EnumMap;
+import java.util.Map;
+import life.shizune.woodland.guest.Piece;
 import life.shizune.woodland.registry.WoodlandSounds;
+import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.time.Season;
 import life.shizune.woodland.world.Isles;
@@ -30,11 +34,20 @@ public final class Tunes {
 	private static final Music UNDER = piece(WoodlandSounds.MUSIC_UNDER);
 	private static final Music HOME = piece(WoodlandSounds.MUSIC_HOME);
 
+	/** What the shell gramophone plays: at once, and again and again. */
+	private static final Map<Piece, Music> SHELL = new EnumMap<>(Map.of(
+		Piece.DAWN, shell(DAWN), Piece.DAY, shell(DAY), Piece.EVENING, shell(EVENING), Piece.NIGHT, shell(NIGHT), Piece.RAIN, shell(RAIN),
+		Piece.SNOW, shell(SNOW), Piece.ISLE, shell(ISLE), Piece.UNDER, shell(UNDER), Piece.TITLE, shell(TITLE), Piece.HOME, shell(HOME)));
+
 	private Tunes() {
 	}
 
 	private static Music piece(final Holder<SoundEvent> sound) {
 		return new Music(sound, SHORT, LONG, false);
+	}
+
+	private static Music shell(final Music music) {
+		return new Music(music.sound(), 20, 60, true);
 	}
 
 	/** The music for this moment, in front of the title or in the valley; what the game chose itself anywhere else. */
@@ -55,7 +68,8 @@ public final class Tunes {
 		}
 		BlockPos at = player.blockPosition();
 		if (at.closerThan(Places.COTTAGE.north(6), 13.0) && !level.canSeeSky(at)) {
-			return HOME;
+			Piece on = Piece.on(Valley.of(level));
+			return on == null ? HOME : SHELL.get(on);
 		}
 		if (level.isRaining()) {
 			return Almanac.season(level) == Season.WINTER ? SNOW : RAIN;

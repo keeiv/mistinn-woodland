@@ -74,15 +74,25 @@ public final class Music {
 		}
 		int today = Almanac.day(player.level()) + 1;
 		List<Component> lines = new ArrayList<>();
+		Piece piece = null;
 		if (Valley.of(player).count("tuneday") != today) {
 			Valley.change(player, l -> l.with("tuneday", today));
 			Errands.befriend(player, guest.kind(), 2);
+			piece = Piece.next(Valley.of(player));
+		}
+		Component handed = piece == null ? null : Component.translatable("talk.woodland.piece", piece.title());
+		if (piece != null) {
+			String mark = "piece/" + piece.id();
+			Valley.change(player, l -> l.with(mark));
 		}
 		guest.hum(1.2F);
 		if (lesson.isEmpty()) {
 			Ledger person = Valley.of(player);
 			Valley.change(player, l -> l.with("tunes", l.count("tunes") + 1));
 			lines.add(Component.translatable("talk.woodland.tune.again." + (person.count("tunes") % AGAIN + 1)));
+			if (handed != null) {
+				lines.add(handed);
+			}
 			Errands.say(player, guest, lines);
 			return;
 		}
@@ -93,6 +103,9 @@ public final class Music {
 		if (first) {
 			Story.give(player, new ItemStack(WoodlandItems.FLUTE));
 			lines.add(Component.translatable("talk.woodland.tune.flute"));
+		}
+		if (handed != null) {
+			lines.add(handed);
 		}
 		if (Song.next(Valley.of(player)) == null) {
 			Story.give(player, new ItemStack(WoodlandItems.MEDALS.get("medal_drum")));

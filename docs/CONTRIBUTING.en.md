@@ -75,7 +75,7 @@ Code follows the **[Mistinn Code Style](CODE_STYLE.en.md)** shared by all Mistin
 
 - Server logic goes in `src/main`, screens in `src/client`. Use a mixin only where there is no event for it, and start its methods with `woodland$`.
 - Everything the player reads is in `assets/woodland/lang`. `zh_tw.json`, `en_gb.json` and `ja_jp.json` are all written by hand; raw machine translation is not accepted.
-- When a guest says which line is in `data/woodland/talk.json`. The seasons, hours and places of the fifty-six things are in `data/woodland/species.json`.
+- When a guest says which line is in `data/woodland/talk.json`. The seasons, hours and places of the hundred and five things are in `data/woodland/species.json`.
 
 ## Art
 

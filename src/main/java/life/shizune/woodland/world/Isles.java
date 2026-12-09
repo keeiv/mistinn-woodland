@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.guest.Story;
 import life.shizune.woodland.net.Show;
 import life.shizune.woodland.registry.WoodlandBlocks;
 import life.shizune.woodland.registry.WoodlandItems;
@@ -50,6 +51,8 @@ import org.jspecify.annotations.Nullable;
 public final class Isles {
 	/** What a new one costs, in dry reeds. */
 	public static final int REEDS = 3;
+	/** How many kinds of isle somebody has seen when the raft gives them its tally. */
+	private static final int TALLY = 5;
 	/** Where the valley keeps how many have been found. */
 	public static final String FOUND = "isles";
 	private static final String NAME = "islename/";
@@ -156,6 +159,15 @@ public final class Isles {
 		}
 	}
 
+	/** Brings somebody to the raft that is nearest: the one on the pond, or the one that took them out. */
+	public static void aboard(final ServerPlayer player) {
+		if (here(player.level())) {
+			go(player, player.level(), Isle.at(player.getX()).landing(), 180.0F);
+		} else if (player.level() == player.level().getServer().overworld() && Valley.of(player.level()).count(SITE.built()) > 0) {
+			go(player, player.level(), new Vec3(RAFT.getX() + 0.5, RAFT.getY() + 1.0, RAFT.getZ() + 0.5), 180.0F);
+		}
+	}
+
 	private static void home(final ServerPlayer player) {
 		if (here(player.level())) {
 			go(player, player.level().getServer().overworld(), new Vec3(RAFT.getX() + 0.5, RAFT.getY() + 1.0, RAFT.getZ() + 0.5), 180.0F);
@@ -194,6 +206,9 @@ public final class Isles {
 		Ledger valley = Valley.of(sea);
 		if (!Valley.of(player).has(SEEN + kind)) {
 			Valley.change(player, l -> l.with(SEEN + kind));
+			if (Valley.of(player).many(SEEN) == TALLY) {
+				Story.give(player, new ItemStack(WoodlandItems.RAFT_TOKEN));
+			}
 			Show.to(player, Show.TALE, "", List.of(Component.translatable("tale.woodland.isle." + kind + ".1"), Component.translatable("tale.woodland.isle." + kind + ".2")));
 		} else {
 			player.sendSystemMessage(called(valley, isle.number()), true);

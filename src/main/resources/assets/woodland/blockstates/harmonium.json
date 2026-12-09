@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/harmonium"
+    },
+    "facing=east": {
+      "model": "woodland:block/harmonium",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/harmonium",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/harmonium",
+      "y": 270
+    }
+  }
+}

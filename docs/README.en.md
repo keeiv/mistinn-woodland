@@ -12,7 +12,7 @@
 **There is a valley in the fog that has been silent for nineteen years. Its bell's heart is in your pocket.**
 
 A slow-living mod for Minecraft Java: hang the bell again, get to know eight neighbours,<br>
-and give the forest back the words it lent, one at a time. No fighting, no hunger, and nothing that has to be done today.
+give the forest back the words it lent, and make the cottage your own, a room at a time. No fighting, no hunger, and nothing that has to be done today.
 
 [![CI](https://github.com/keeiv/mistinn-woodland/actions/workflows/ci.yml/badge.svg)](https://github.com/keeiv/mistinn-woodland/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/keeiv/mistinn-woodland?color=7FBFA0)](https://github.com/keeiv/mistinn-woodland/releases/latest)
@@ -64,8 +64,13 @@ and give the forest back the words it lent, one at a time. No fighting, no hunge
 - [Insects, fish and finds](#insects-fish-and-finds)
 - [The guests](#the-guests)
 - [Night tea](#night-tea)
+- [Your cottage](#your-cottage)
 - [Chestnuts, the stall and the workbench](#chestnuts-the-stall-and-the-workbench)
 - [Building together](#building-together)
+- [Vegetables, flowers and cooking](#vegetables-flowers-and-cooking)
+- [The drifting isles](#the-drifting-isles)
+- [Small things in the forest](#small-things-in-the-forest)
+- [The notebook and the map](#the-notebook-and-the-map)
 - [With friends](#with-friends)
 - [The main menu and the guest book](#the-main-menu-and-the-guest-book)
 - [Controls](#controls)
@@ -88,28 +93,39 @@ Now you have come back. Your name is sewn into the lining of your coat, and in y
 | What | How it works |
 | --- | --- |
 | The verdigris bell | Hang its heart again and ring it, and the days begin. The more words you give back, the further the bell carries and the further the fog draws off. |
-| Fifty-six words | Twenty fish, twenty insects and sixteen finds. Until one is written down, nobody can name it. Write it down at the desk in the House of Names and everybody can say it again. |
+| A hundred and five words | Thirty-five fish, thirty-four insects and thirty-six finds. Until one is written down, nobody can name it. Write it down at the desk in the House of Names and everybody can say it again. |
 | Six places | The Clearing, Thread Stream, Windlean Meadow, the Whispering Pines, the Old Orchard and Quilt Marsh. In Story they open one at a time. |
 | Eight guests | Neighbours who are half animal and half plant or household thing. Each has a home, a daily round, a favourite present, three memories and one note the keeper used to hum. |
 | Night tea | Every evening everybody sits down by the fire. Ring the bell and somebody tells a tale; there are twelve. Bring tea, and the next day brings a visitor out of its season. |
 | Insects | No net. Crouch, go slowly, or stand still and let a butterfly come to your hand. |
 | Fishing | You can see the shadows in the water. Ignore the nibbles and draw in when the float goes under. |
 | Chestnuts | The money here. You get them for writing words down, helping and selling. |
-| Burr's stall | Three new things a day. Whatever you have seen once you can always buy later. |
-| The workbench | Ten pieces of furniture and ten building materials, made of branches, pebbles, reeds and clay. |
-| Building together | A bridge over the stream, lamps along the paths and a bower by the fire. Everybody brings a little. |
-| The notebook | Press `N` for what you could do next, where and when to find each of the fifty-six, and where your neighbours are. |
-| Four seasons | Seven days each, or by the month where you are. Some things only come in some seasons, and they will be there again next year. |
+| Your cottage | It begins as one room and can be added to six times: a big room, a back room, an east room, a glasshouse, an upstairs and a cellar. Build first and pay later, with no interest and no date. Walls, roof, door, floor and wallpaper can all be changed. |
+| Burr's shop | The more you trade, the bigger it gets, three times over. Whatever you have seen once you can always buy later. |
+| Furniture | Over a hundred pieces to sit on, see by, hang up, keep things in and make sounds with. Some you make, some you buy and some are given to you. |
+| Building together | Ten works, from the bridge over the stream to a long pier across the marsh. Everybody brings a little. |
+| Vegetables and flowers | Four vegetables, and three flowers in eight colours each. Flowers never wilt, and grown side by side they come up in new colours. |
+| Cooking | Thirteen dishes. They make you walk a little faster, jump a little higher or swim more easily. |
+| The drifting isles | Take the raft out to small islands in the fog. There are twelve kinds, and whoever lands first may name one. There are things on the sea floor, too. |
+| The House of Shadows | Words go back to the forest; their shadows stay on these walls. It grows with the words. |
+| A mistling | A small piece of fog that goes about with you. It would like a sweet first. |
+| Passers-by | Four travellers take turns to stop by the fire, with things and tales from other valleys. They wait until you have spoken to them. |
+| Five evenings | Leaves, the Snow Bell, Sparks, Paper Boats and Singing. They happen when you want one, so there is nothing to miss. |
+| Letters | The guests write to you, and you can write to yourself: for tomorrow, next week, next month, a rainy day or some day. |
+| Music | Learn six short songs that make things happen when you play them on the flute, write the bell a tune, and put on the shell gramophone at home. |
+| Drawing | Paint a cloth at the easel, then hang it up or lay it on the floor. |
+| The notebook | Press `N` for what you could do next, the map, where and when to find each word, your neighbours, your letters and your footprints. |
+| Four seasons | Seven days each, or by the month where you are. Grass, leaves, the orchard's cherry trees and the snow on the ground all follow. Some things only come in some seasons, and they will be there again next year. |
 | Two clocks | The forest's time, or yours. |
 | Free mode | The whole valley open, everybody at home, and creative on or off whenever you like. |
 | Nothing hurts | No health, hunger or air. Fall somewhere deep and you are back at the way in. There are no monsters, and fire does not spread. |
 | Nothing breaks | In Story you can only take away blocks you placed yourself. |
-| The edge of the fog | Walk on to where the bell cannot be heard and you walk out again where you went in, facing home. |
+| The edge of the map | Walk on to where the bell cannot be heard and you walk out again where you went in, facing home. Stones stand round the valley where it ends, and the ridge behind them is the end of the world. |
 | Main menu | The clearing on a misty night, wooden plaques on straw cords, and whichever guest happens to be there today. |
 | The guest book | Meet the eight guests, and ask one of them to be at the door every time. |
 | Languages | Traditional Chinese, British English and Japanese. |
 
-![Pixel art of the fifty-six: fish, insects, and what the wind and the stream bring](images/words.png)
+![Pixel art of all hundred and five: fish, insects, and what the wind, the stream and the sea bring](images/words.png)
 
 ## Playing
 
@@ -133,7 +149,7 @@ You need Minecraft Java 26.3, [Fabric Loader](https://fabricmc.net/use/installer
 
 ## Two modes
 
-![Choosing a mode: two wooden boards, one for Story and one for Free](images/modes-en.jpg)
+![Choosing a mode: two panels in front of the clearing at night, Story on the left and Free on the right](images/modes-en.jpg)
 
 | | Story | Free |
 |---|---|---|
@@ -148,7 +164,7 @@ You need Minecraft Java 26.3, [Fabric Loader](https://fabricmc.net/use/installer
 
 Choose one when you make a valley:
 
-- **The forest's time**: a day lasts forty-eight minutes and a season seven days.
+- **The forest's time**: a day lasts forty-eight minutes, a season seven days and a year twenty-eight.
 - **Your time**: follows your computer's clock and month. March to May is spring, June to August summer, and so on.
 
 In Story, time stands still until the bell first rings. It is always three in the afternoon, so look round for as long as you like.
@@ -186,17 +202,20 @@ The desk pays you in chestnuts, as much as Burr would. Things without a word tur
 
 ## Insects, fish and finds
 
-**Insects (20)**<br>
+**Insects (34)**<br>
 Stride to within four and a half blocks and they are gone. Crouch, go slowly, and right-click to take one up gently. Those that fly are easier still: stand still for a second and a half and they come to see what you are.
 
-**Fish (20)**<br>
+**Fish (35)**<br>
 You are given a reed rod when the bell first rings. Drop the float within five blocks of a shadow. It nibbles one to four times, then pulls the float right under, and you have about a second to draw in. Too early or too late and it swims off; there will be another. The bigger the shadow, the more it is worth.
 
-**Finds (16)**<br>
-What the wind and the stream bring. They lie on the ground; right-click to pick them up.
+**Finds (36)**<br>
+What the wind and the stream bring. They lie on the ground; right-click to pick them up. If one lies in tall grass, click the grass. Eight of them are only on the sea floor by the isles: follow the bubbles down.
 
 **Materials**<br>
-Branches and pebbles lie everywhere, reeds and clay mostly near water. There are always more.
+Branches and pebbles lie everywhere, reeds and clay mostly near water. There are always more. On clear nights a star comes down now and then, and leaves a splinter in the grass.
+
+**Loose earth**<br>
+Three presses on a patch of loose earth bring up a piece of something old. Take four to Kettle, who mends them with pine resin and a little gold. There are twelve things to put back together.
 
 Some things only come at night, around dawn or in the rain. The notebook says which.
 
@@ -215,14 +234,18 @@ Some things only come at night, around dawn or in the rain. The notebook says wh
 | **Nightpost** | A moth with envelopes for wings | Carries letters by night and dozes by day |
 | **Patter** | A frog under a lotus leaf | Drums for the rain |
 
-- **Talking**: each has two things to say a day, then only hums. What they say changes with the season, the weather, the hour and the words that are back.
+- **Talking**: each has two things to say a day, then only hums. What they say changes with the season, the weather, the hour, the words that are back and what you have been doing. Each has between thirty-five and forty-five things to say.
 - **Presents**: each takes one a day. Nobody turns up their nose, and the right present makes somebody very happy.
-- **Small wishes**: ask if there is anything they would like. A wish waits for as long as you need. The thanks are chestnuts, and now and then a piece of furniture.
+- **Small wishes**: ask if there is anything they would like. They may want something found, a parcel taken round, an insect to look at, a piece of furniture about the place or a game of hide and seek. A wish waits for as long as you need, and you can always ask for another.
 - **Memories**: once you know each other, each guest tells you three things about the keeper. With the third they remember their note.
 
 Friendship has no number, and it does not fade while you are away.
 
-The guests have days of their own. They call on each other at noon, come to the fire in the evening and sleep late at night.
+The guests have days of their own. They call on each other at noon, come to the fire in the evening and sleep late at night. Stand near two who are talking and you can hear what they say. Once your cottage has more than one room, somebody drops in around noon and leaves something small.
+
+Each has one day a year that is theirs. They tell you which when you know each other well enough. Bring a cake; a few days late is fine.
+
+Press `G` to wave, bow, sit, dance and so on, ten gestures in all. Guests nearby answer.
 
 ## Night tea
 
@@ -239,18 +262,42 @@ From a little after six until half past nine in the evening everybody is at the 
 
 It is always something not yet written down. The first tale does not wait for evening: you can hear it as soon as the first word is back.
 
+## Your cottage
+
+![The cottage with all six parts built: white walls, a verdigris roof and a pink door, with Ringlet on the path](images/house.jpg)
+
+The cottage east of the bell is yours. Tell Burr what you would like and Ringlet gets to work. Go for a walk, and it is done when you come back.
+
+| | What is built | Chestnuts |
+|---|---|---|
+| 1 | **Big room** | 400 |
+| 2 | **Back room** | 900 |
+| 3 | **East room** | 1,800 |
+| 4 | **Glasshouse** | 3,200 |
+| 5 | **Upstairs** | 5,000 |
+| 6 | **Cellar** | 8,000 |
+
+- It is built first and paid for afterwards, one chestnut at a time if you like. Friends can help.
+- There is no interest and no date, and nobody asks for it. When one is paid off you can build the next.
+- Walls, roof, door, floor and wallpaper can be changed. Once everything is paid off, changing them costs nothing.
+- If you have rebuilt the house yourself, Ringlet leaves it alone.
+
 ## Chestnuts, the stall and the workbench
 
-Burr always has three teas, lanterns and dirt, and three more things each day: flowers, saplings, moss, paintings, bookshelves, candles, Mist Tea and so on. Whatever you have seen stays on your list.
+Burr always has three teas, lanterns, dirt, a watering can and seeds, and a few other things that change every day. Whatever you have seen stays on your list.
 
-Burr only buys what can be named, since something has to go on the label. The pickier a thing is about its season and hour, the better the price.
+Every chestnut that crosses the counter, buying or selling, helps the shop to grow:
 
-The workbench makes:
+| In all | It becomes | New each day |
+|---|---|---|
+| To begin with | A stall under a striped cloth | 3 |
+| 1,500 | A longer stall | 5 |
+| 6,000 | A shop with a roof | 7 |
+| 15,000 | A shop with rooms to spare | 10 |
 
-- **Furniture**: stump table, bark stool, moss lantern, reed mat, clay vase, pile of old books, pebble chime, leaf screen, tea stove, shelf of found things.
-- **Building materials**: spruce planks, oak planks, spruce fences, spruce stairs, spruce doors, cobblestone, stone bricks, bricks, glass, chests.
+Burr only buys what can be named, since something has to go on the label. The pickier a thing is about its season and hour, the better the price. There is usually one thing Burr particularly wants, which fetches three times as much, whichever day you bring it.
 
-Hold `Shift` to do a whole stack at once.
+The workbench makes furniture, building materials, hats, things to carry on your back, and what you need for the evenings. You know most of it from the start. The rest you learn from bottles in the stream, from the guests and from passers-by. Hold `Shift` to do a whole stack at once.
 
 ## Building together
 
@@ -261,10 +308,57 @@ When Ringlet comes back, out come the plans. Hand over the materials a few at a 
 | **The bridge over the stream** | 10 | 6 | | |
 | **The lamps along the paths** | | | 8 | 8 |
 | **The bower by the fire** | 14 | 8 | 8 | |
+| **The well by the fire** | 6 | 20 | | |
+| **The glass house by the garden** | 10 | 12 | | 16 |
+| **The lookout on the meadow** | 30 | | 10 | |
+| **The footbath in the pinewood** | 8 | 24 | | 12 |
+| **The little windmill in the orchard** | 24 | 16 | 16 | |
+| **The gate on the south path** | 20 | 8 | 8 | |
+| **The long pier over the marsh** | 36 | | 20 | 8 |
+
+## Vegetables, flowers and cooking
+
+**Vegetables**: Fist Pumpkin, Dusk Bean, Honeyroot and Mist Rice. They grow in any earth at any time of year, never die, and bear again after you pick them.
+
+**Flowers**: chimebells, wickflowers and mist thistles. The stall only sells white, red and yellow. A flower that has been watered sets a bud beside itself, and its colour depends on the neighbours. Pink, orange, blue, purple and night you have to grow.
+
+**Glowing ground**: every day one small patch of the valley glows. Plant ten chestnuts there and a chestnut tree comes up. If you do not find it today, there is another tomorrow.
+
+**The tea stove**: thirteen dishes. You can also make tea with Kettle: choose a leaf, wait for the water, pour slowly. No cup is a wrong one. You just may not know yet whose it is.
+
+## The drifting isles
+
+![Four of the isles: flowers planted in an old boat on a beach, rings of flowers, a small station in the fog, and a pool at night](images/isles.jpg)
+
+Once twelve words are back, a raft lies on the pond. Ring its small bell to look for a new isle in the fog; that takes three dry reeds for the lashings. Isles you have been to cost nothing and stay where they are for good. Once you have seen five kinds you are given a raft tally: hold it up, and you are at the raft.
+
+Shell Strand, Bamboo Shade, Cap Hollow, The Steps, The Halt, Warm Spring, Flower Rings, Frost Holm, Fruit Holm, Lantern Wood, The Reading Room and Star Pool: there are twelve kinds. The isles have fish, insects and finds of their own, and driftwood, sea glass and bamboo to take home and build with. Whoever lands first may give an isle its name.
+
+## Small things in the forest
+
+- **The House of Shadows** is behind the bell. It grows when 8, 36 and 84 words are back. Go in the evening, and the shadows tell you their names.
+- **The mistling**: a small piece of fog waits at the cottage door. Give it a Mist Candy, and it goes about with you or minds the house. You give it its name.
+- **The reed flute**: Patter teaches you a song a day. The six of them say hello, bring rain, stop it, water the flowers, make small lights and take you home.
+- **The bell's tune**: hold a bell score, touch the bell and write eight beats. From then on the bell sings every morning, noon and evening.
+- **The shell gramophone**: the first time each day you play along with Patter, you are given one of the valley's pieces to play at home.
+- **Hum stones** are small stones with a tune in them. Put several together and they play as a band.
+- **The easel**: paint a cloth, and hang it up or lay it on the floor.
+- **Bottles**: now and then the stream brings one, with a line from somebody far away on one side of the paper and how to make something on the other.
+- **The letterbox**: one letter a day at most, and it waits for as long as you like. When the box is empty you can write to yourself.
+- **The five evenings**: make what you need, ring the bell with it during night tea, and that is the evening you get.
+
+## The notebook and the map
+
+Press `N`. Inside are:
+
+- **What next**: a few things you could do now. You do not have to.
+- **The map**: the valley, how far the fog has drawn off, and where your neighbours and any passer-by are.
+- **The words** you have found, and where, in which season and at what hour to look for the others.
+- **Your neighbours**, **your letters** and **your footprints**: sixty-odd things you did here for the first time. There is no prize. They are only remembered.
 
 ## With friends
 
-- The valley's words, works and story are shared. Friendships, wishes and chestnuts are each person's own.
+- The valley's words, works, cottage, shop, isles and story are shared. Friendships, wishes, letters and chestnuts are each person's own.
 - In a Free world opened to your local network, the host can use creative; friends can too once commands are allowed.
 - A **dedicated server** always plays Story. Before making the world, set `level-type` in `server.properties` to `woodland\:valley`. The server and every player need the same version of Woodland.
 
@@ -294,6 +388,7 @@ With the game set to another language, Chinese shows Traditional Chinese and eve
 | Right-click with the reed rod | Throw the float; again to draw in |
 | Crouch | Keeps insects calm |
 | `N` | Opens and closes the notebook (can be changed in the key settings) |
+| `G` | Gestures: wave, sit, dance and so on (can be changed in the key settings) |
 | Any key | Skips the opening marks |
 
 ## Building from source
@@ -312,23 +407,29 @@ The JAR is in `build/libs`. To try the game straight away, run `.\build.ps1 runC
 
 ```text
 src/main/java/life/shizune/woodland/
-├── block/      the bell, the desk, the workbench and the furniture
-├── guest/      the guests: their rounds, talk, wishes, the stall, night tea and the story
-├── item/       the reed rod, and the fifty-six
-├── nature/     insects, shadows in the water, fishing, and writing words down
-├── net/        the two messages between screens and server
+├── block/      the bell, the desk and the workbench
+├── draw/       the easel and the cloths
+├── garden/     flowers, vegetables and chestnut trees
+├── guest/      guests and passers-by: rounds, talk, wishes, the shop, night tea, letters and the story
+├── home/       furniture
+├── item/       the reed rod, and the hundred and five
+├── nature/     insects, shadows in the water, fishing, stars, and writing words down
+├── net/        the messages between screens and server
+├── registry/   the lists of blocks, items, sounds and entities
 ├── state/      the valley's ledger, and each person's own
 ├── time/       the clock and the seasons
-└── world/      the land, the buildings, the edge of the fog and what keeps it all safe
+└── world/      the land, the buildings, how cottage and shop grow, the isles, the border and what keeps it all safe
 
 src/client/java/life/shizune/woodland/client/
+├── notebook/   the notebook's pages
 ├── render/     how guests, insects and shadows look
-├── screen/     talking, the notebook, the stall and the workbench
+├── screen/     talking, the shop, writing, drawing and so on
 └── title/      the opening, the main menu, the guest book and choosing a mode
 
 src/main/resources/
 ├── assets/woodland/lang/            three languages
-├── data/woodland/species.json       the fifty-six: season, hour and place
+├── data/woodland/species.json       the hundred and five: season, hour and place
+├── data/woodland/letters.json       when each guest sends which letter
 └── data/woodland/talk.json          when each guest says what
 
 src/gametest/   tests that really start the game
@@ -337,7 +438,7 @@ config/         checks for code style, names and file length
 
 ## What we do not know yet
 
-0.1.0 is the first public version. An automated test has walked the story from hanging the bell's heart to the ending. Nobody has yet played it slowly from start to finish, and a dedicated server has only been tested for starting up and the basic rules. If something is odd, a line sounds wrong or a piece of music is too loud, please tell us in [Issues](https://github.com/keeiv/mistinn-woodland/issues).
+An automated test has walked the story from hanging the bell's heart to the ending, and each new thing in 0.2.0 has a test of its own. Nobody has yet played it slowly from start to finish, how quickly chestnuts come in is only an estimate, and nobody has sat down and listened to the new music. On a dedicated server we have only tested starting up and the basic rules. A valley from 0.1.0 opens as it is, and the new things turn up by themselves. If something seems odd, a line sounds wrong or a piece of music is too loud, please say so in the [Issues](https://github.com/keeiv/mistinn-woodland/issues).
 
 ## Contributing
 

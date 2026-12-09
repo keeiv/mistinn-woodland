@@ -19,6 +19,11 @@ Find something nobody can name → write it down → the word goes back to the f
 | 抓蟲靠安靜，不用網子 / Insects come to stillness, not a net | 「慢慢來」要是玩法，不只是口號。/ Going slowly should be how you play, not a slogan. |
 | 夜茶 / Night tea | 每天有一個大家都在的時刻，去不去都好。/ One moment a day when everybody is there, whether you come or not. |
 | 每個季節的字都足夠打開整座山谷 / Any season has words enough to open the whole valley | 不管哪一天開始，都走得完故事；有測試守著。/ Whatever day you begin, you can finish the story. A test holds us to it. |
+| 先蓋房子，再慢慢還 / Build first, pay whenever | 欠著的東西應該是期待，不是壓力；所以沒有利息、期限，也沒有人來催。/ What you owe should be something to look forward to, not a weight. So there is no interest, no date, and nobody asks. |
+| 店靠來來去去的栗子長大 / The shop grows with what crosses the counter | 平常在做的事，過一陣子看得見。/ What you do every day shows, after a while. |
+| 特別的傍晚由你決定 / You choose the special evenings | 節日要是照日曆來，就會有人錯過。/ A festival on a calendar is one that somebody misses. |
+| 過路客等到說過話才走 / Passers-by wait until you have spoken | 同一個原因。/ The same reason. |
+| 走過的痕跡沒有獎勵 / Footprints have no prize | 記得做過的事就好，不是待辦清單。/ They remember what you did. They are not a list of things to do. |
 | 故事模式只拿得走自己放的方塊 / In Story you take away only what you placed | 山谷是別人的家。/ The valley is other people's home. |
 
 ## 故事 / The story

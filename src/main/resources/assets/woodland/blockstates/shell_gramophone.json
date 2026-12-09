@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/shell_gramophone"
+    },
+    "facing=east": {
+      "model": "woodland:block/shell_gramophone",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/shell_gramophone",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/shell_gramophone",
+      "y": 270
+    }
+  }
+}

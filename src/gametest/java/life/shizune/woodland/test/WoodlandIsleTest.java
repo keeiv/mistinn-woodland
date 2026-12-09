@@ -9,6 +9,7 @@ import java.util.stream.IntStream;
 import life.shizune.woodland.client.screen.IsleScreen;
 import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.net.Show;
+import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.world.Isle;
 import life.shizune.woodland.world.IsleKind;
@@ -21,6 +22,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /** The raft on the pond, all twelve kinds of isle, a name for one, the fog round them, and the way home. */
 @SuppressWarnings("UnstableApiUsage")
@@ -68,6 +70,11 @@ public final class WoodlandIsleTest implements FabricClientGameTest {
 			for (int n = 0; n < 12; n++) {
 				this.look(context, visit, new Isle(n));
 			}
+			ValleyVisit.check(visit.server(p -> p.getInventory().countItem(WoodlandItems.RAFT_TOKEN) == 1), "the fifth kind of isle brings the raft's tally, once");
+			visit.stand(0.5, 67.0, 20.5, 180.0F, 0.0F);
+			visit.on(Isles::aboard);
+			context.waitTicks(60);
+			ValleyVisit.check(visit.server(p -> p.position().distanceTo(new Vec3(17.5, 64.0, 11.5)) < 2.0), "held up, it brings somebody to the pond's raft");
 			visit.on(p -> Show.to(p, Show.ISLES, "", List.of()));
 			context.waitForScreen(IsleScreen.class);
 			visit.photo("isle_list");

@@ -13,6 +13,7 @@ import life.shizune.woodland.item.BottleItem;
 import life.shizune.woodland.item.EveningItem;
 import life.shizune.woodland.item.FluteItem;
 import life.shizune.woodland.item.PresentItem;
+import life.shizune.woodland.item.RaftTallyItem;
 import life.shizune.woodland.item.ReedRodItem;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.nature.Species;
@@ -58,7 +59,7 @@ public final class WoodlandItems {
 	public static final Item DRIFTWOOD = register("driftwood", Item::new, new Item.Properties());
 	public static final Item ISLE_BAMBOO = register("isle_bamboo", Item::new, new Item.Properties());
 	/** 筏牌: the picture on the way to somewhere new. */
-	public static final Item RAFT_TOKEN = register("raft_token", Item::new, new Item.Properties().stacksTo(1));
+	public static final Item RAFT_TOKEN = register("raft_token", RaftTallyItem::new, about(new Item.Properties().stacksTo(1), "raft_token"));
 
 	public static final Item PINE_TEA = register("pine_tea", Item::new, new Item.Properties());
 	public static final Item PLUM_TEA = register("plum_tea", Item::new, new Item.Properties());

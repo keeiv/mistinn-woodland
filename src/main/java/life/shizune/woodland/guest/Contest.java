@@ -15,10 +15,12 @@ import life.shizune.woodland.time.Season;
 import life.shizune.woodland.world.Renewal;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -38,6 +40,8 @@ public final class Contest {
 	public static final int BEST = 3;
 	/** What the places bring, first to last; anybody further down is given the last. */
 	private static final int[] THANKS = {500, 250, 120, 60};
+	/** Where those who take part may stand round the one keeping the notebook, nearest first. */
+	private static final int[][] AROUND = {{-2, 2}, {2, 2}, {-2, -2}, {2, -2}, {0, 3}, {-3, 0}, {3, 0}, {0, -3}, {-4, 3}, {4, 3}, {-4, -3}, {4, -3}};
 
 	/** Which of the two it is: what is caught, who keeps the notebook, and the cup. */
 	public enum Kind {
@@ -227,14 +231,48 @@ public final class Contest {
 		return guests.stream().filter(g -> g != kind.host && g != GuestKind.HARMONY && g.here(valley)).limit(BEST).toList();
 	}
 
-	/** Where a neighbour who takes part spends the day: beside the one keeping the notebook, a few steps apart. */
+	/**
+	 * Where somebody spends the day while the notebook is open: the one keeping it stays at home, and those who take
+	 * part stand round it on ground they can stand on, never in the water.
+	 */
 	static @Nullable BlockPos spot(final GuestKind guest, final Level level) {
 		Kind kind = open(level);
 		if (kind == null) {
 			return null;
 		}
 		Ledger valley = Valley.of(level);
+		BlockPos home = Rounds.home(kind.host, valley);
+		if (guest == kind.host) {
+			return home;
+		}
 		int place = entrants(valley, kind, Almanac.day(level) + 1).indexOf(guest);
-		return place < 0 ? null : Rounds.home(kind.host, valley).offset(-2 - place * 2, 0, place % 2 == 0 ? 2 : -2);
+		if (place < 0) {
+			return null;
+		}
+		List<BlockPos> free = standable(level, home);
+		return place < free.size() ? free.get(place) : home;
+	}
+
+	private static List<BlockPos> standable(final Level level, final BlockPos home) {
+		List<BlockPos> free = new ArrayList<>();
+		for (int[] step : AROUND) {
+			BlockPos column = home.offset(step[0], 0, step[1]);
+			if (!level.hasChunkAt(column)) {
+				continue;
+			}
+			for (int y = 3; y >= -3; y--) {
+				BlockPos at = column.above(y);
+				if (clear(level, at) && clear(level, at.above()) && level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP)) {
+					free.add(at);
+					break;
+				}
+			}
+		}
+		return free;
+	}
+
+	private static boolean clear(final Level level, final BlockPos at) {
+		BlockState state = level.getBlockState(at);
+		return state.getFluidState().isEmpty() && state.getCollisionShape(level, at).isEmpty();
 	}
 }

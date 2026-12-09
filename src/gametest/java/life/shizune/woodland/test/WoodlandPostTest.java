@@ -1,9 +1,12 @@
 package life.shizune.woodland.test;
 
+import java.util.stream.Stream;
 import life.shizune.woodland.block.MailboxBlock;
 import life.shizune.woodland.guest.Goods;
 import life.shizune.woodland.guest.GuestKind;
+import life.shizune.woodland.guest.Kitchen;
 import life.shizune.woodland.guest.Post;
+import life.shizune.woodland.guest.Talk;
 import life.shizune.woodland.nature.WildEntity;
 import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandBlocks;
@@ -59,7 +62,11 @@ public final class WoodlandPostTest implements FabricClientGameTest {
 				context.waitTicks(45);
 				open(visit);
 			}
-			ValleyVisit.check(visit.server(p -> Valley.of(p).count("letters")) == Post.letters().size(), "every letter can be had");
+			// a letter waiting on the valley (names found, isles, the hall) is not owed yet; every other one has come
+			String missing = visit.server(p -> Post.letters().stream()
+				.filter(l -> Valley.of(p).count("letter/" + l.id()) == 0 && l.when().stream().allMatch(c -> Talk.fits(c, p, GuestKind.byId(l.from()))))
+				.map(Post.Letter::id).toList().toString());
+			ValleyVisit.check(missing.equals("[]"), "every letter that is owed can be had (still missing: " + missing + ")");
 			context.waitTicks(10);
 			visit.photo("post_many");
 			visit.on(p -> Valley.change(p, l -> l.with("postday", 0).with("parcelday", -9)));
@@ -87,7 +94,8 @@ public final class WoodlandPostTest implements FabricClientGameTest {
 				p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(WoodlandItems.DRIFT_BOTTLE));
 				WoodlandItems.DRIFT_BOTTLE.use(p.level(), p, InteractionHand.MAIN_HAND);
 			});
-			ValleyVisit.check(visit.server(WoodlandPostTest::known) == before + 1, "a bottle teaches something");
+			int after = visit.server(WoodlandPostTest::known);
+			ValleyVisit.check(after == before + 1, "a bottle teaches something (" + before + " known before, " + after + " after)");
 			visit.on(p -> Furniture.all().stream().skip(26).limit(26).forEach(b -> p.getInventory().add(new ItemStack(b))));
 			context.waitTicks(30);
 			visit.photo("post_bottle");
@@ -98,7 +106,8 @@ public final class WoodlandPostTest implements FabricClientGameTest {
 	}
 
 	private static int known(final ServerPlayer player) {
-		return (int) Goods.RECIPES.stream().filter(r -> r.known(Valley.of(player))).count();
+		// a bottle may teach a dish as well as a thing to make
+		return (int) Stream.concat(Goods.RECIPES.stream(), Kitchen.DISHES.stream()).filter(r -> r.known(Valley.of(player))).count();
 	}
 
 	private static void open(final ValleyVisit visit) {

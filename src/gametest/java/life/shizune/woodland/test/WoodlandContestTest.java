@@ -2,9 +2,12 @@ package life.shizune.woodland.test;
 
 import java.util.Comparator;
 import java.util.List;
+import life.shizune.woodland.client.notebook.NotebookScreen;
 import life.shizune.woodland.guest.Contest;
+import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.nature.Species;
 import life.shizune.woodland.registry.Furniture;
+import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.time.Season;
@@ -55,6 +58,18 @@ public class WoodlandContestTest implements FabricClientGameTest {
 				Contest.caught(p, fish.get(1));
 				ValleyVisit.check(Contest.score(p.level(), Valley.of(p)) == three, "a lesser fish changes nothing");
 			});
+			visit.on(p -> Valley.change(p, l -> {
+				Ledger known = l;
+				for (GuestKind kind : GuestKind.values()) {
+					known = known.with("friend/" + kind.id(), 12);
+				}
+				return known;
+			}));
+			context.waitTicks(10);
+			context.setScreen(() -> new NotebookScreen(NotebookScreen.Tab.PEOPLE));
+			context.waitTicks(10);
+			visit.photo("contest_notebook");
+			context.setScreen(() -> null);
 			int chestnuts = visit.server(p -> Valley.of(p).count(Valley.CHESTNUTS));
 			visit.command("time set " + EVENING);
 			context.waitTicks(140);

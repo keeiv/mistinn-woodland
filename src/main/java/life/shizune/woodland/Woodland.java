@@ -16,6 +16,7 @@ import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.registry.WoodlandSounds;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
+import life.shizune.woodland.time.Sky;
 import life.shizune.woodland.world.FogEdge;
 import life.shizune.woodland.world.Groundcover;
 import life.shizune.woodland.world.IsleGenerator;
@@ -58,6 +59,7 @@ public final class Woodland implements ModInitializer {
 		Renewal.init();
 		Isles.init();
 		Nook.init();
+		Sky.init();
 		Groundcover.init();
 		Nature.init();
 		Errands.init();

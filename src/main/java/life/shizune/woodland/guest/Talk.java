@@ -19,6 +19,7 @@ import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.time.Season;
+import life.shizune.woodland.time.Sky;
 import life.shizune.woodland.world.Hall;
 import life.shizune.woodland.world.House;
 import life.shizune.woodland.world.Isles;
@@ -103,6 +104,8 @@ public final class Talk {
 			case "season" -> Almanac.season(player.level()).name().equals(value.toUpperCase(Locale.ROOT));
 			case "rain" -> player.level().isRaining() && Almanac.season(player.level()) != Season.WINTER;
 			case "snow" -> player.level().isRaining() && Almanac.season(player.level()) == Season.WINTER;
+			case "rainbow" -> Sky.rainbow(player.level()) > 0.0F;
+			case "curtains" -> Sky.curtains(player.level()) > 0.0F;
 			case "tea" -> Rounds.teaHour(hour);
 			case "known" -> valley.has("name/" + value);
 			case "unknown" -> !valley.has("name/" + value);

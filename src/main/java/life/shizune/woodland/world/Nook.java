@@ -213,6 +213,9 @@ public enum Nook {
 			this.put(b, x, 3, 2, Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.X));
 		}
 		for (int up = 1; up <= 2; up++) {
+			for (int x = -1; x <= 1; x++) {
+				this.put(b, x, up, 3, Blocks.AIR);
+			}
 			this.put(b, 0, up, 2, Blocks.AIR);
 			this.put(b, -1, up, 2, Blocks.STRIPPED_SPRUCE_LOG);
 			this.put(b, 1, up, 2, Blocks.STRIPPED_SPRUCE_LOG);

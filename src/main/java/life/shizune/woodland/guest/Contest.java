@@ -14,6 +14,7 @@ import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.time.Season;
 import life.shizune.woodland.world.Renewal;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -203,13 +204,11 @@ public final class Contest {
 		List<Species> pool = Species.all().stream()
 			.filter(s -> s.kind() == kind.caught && s.zone() != null && s.inSeason(season) && (Almanac.within(s.hours(), 10.0) || Almanac.within(s.hours(), 15.0)))
 			.toList();
-		Random random = new Random(at * 7919L + kind.ordinal());
+		Random random = new Random(at * 7919L + kind.ordinal() + 1L);
 		List<Entry> rivals = new ArrayList<>();
-		List<GuestKind> guests = new ArrayList<>(List.of(GuestKind.values()));
-		Collections.shuffle(guests, random);
-		for (GuestKind guest : guests) {
-			if (guest == kind.host || guest == GuestKind.HARMONY || !guest.here(valley) || rivals.size() == BEST || pool.size() < BEST) {
-				continue;
+		for (GuestKind guest : entrants(valley, kind, at)) {
+			if (pool.size() < BEST) {
+				break;
 			}
 			List<Species> drawn = new ArrayList<>(pool);
 			int score = 0;
@@ -219,5 +218,23 @@ public final class Contest {
 			rivals.add(new Entry(guest, score));
 		}
 		return rivals;
+	}
+
+	/** The three neighbours who take part on the given day (stored one late), drawn by the day. */
+	static List<GuestKind> entrants(final Ledger valley, final Kind kind, final int at) {
+		List<GuestKind> guests = new ArrayList<>(List.of(GuestKind.values()));
+		Collections.shuffle(guests, new Random(at * 7919L + kind.ordinal()));
+		return guests.stream().filter(g -> g != kind.host && g != GuestKind.HARMONY && g.here(valley)).limit(BEST).toList();
+	}
+
+	/** Where a neighbour who takes part spends the day: beside the one keeping the notebook, a few steps apart. */
+	static @Nullable BlockPos spot(final GuestKind guest, final Level level) {
+		Kind kind = open(level);
+		if (kind == null) {
+			return null;
+		}
+		Ledger valley = Valley.of(level);
+		int place = entrants(valley, kind, Almanac.day(level) + 1).indexOf(guest);
+		return place < 0 ? null : Rounds.home(kind.host, valley).offset(-2 - place * 2, 0, place % 2 == 0 ? 2 : -2);
 	}
 }

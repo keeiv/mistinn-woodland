@@ -93,6 +93,10 @@ public final class Rounds {
 		if (teaHour(hour) || Evening.now(level) != null) {
 			return seat(kind);
 		}
+		BlockPos contest = Contest.spot(kind, level);
+		if (contest != null) {
+			return contest;
+		}
 		// after tea two of them go and look at the shadows before bed
 		Ledger valley = Valley.of(level);
 		if (hour >= TEA_TO && hour < 23.0 && Hall.stage(valley) > 0 && kind != GuestKind.NIGHTPOST) {

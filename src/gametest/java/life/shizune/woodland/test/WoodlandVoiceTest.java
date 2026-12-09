@@ -49,6 +49,12 @@ public class WoodlandVoiceTest implements FabricClientGameTest {
 				}
 				return true;
 			}), "seven things each");
+			ValleyVisit.check(java.util.Arrays.stream(GuestKind.values()).allMatch(k -> Voices.picture(k.id()) != null
+				&& context.computeOnClient(mc -> mc.getResourceManager().getResource(Voices.picture(k.id())).isPresent())), "everybody has a picture to stand by their words");
+			context.setScreen(() -> new TalkScreen("harmony", List.of(Component.translatable("talk.woodland.harmony.chat_2")), List.of()));
+			context.waitTicks(30);
+			visit.photo("voice_harmony_picture");
+			context.setScreen(() -> null);
 			ValleyVisit.check(java.util.Arrays.stream(GuestKind.values()).map(k -> Voices.of(k.id())).map(v -> v.sound().value().location() + "@" + v.pitch()).distinct().count()
 				== GuestKind.values().length, "everybody sounds like themselves");
 			int plain = ticksToWrite(context, "嗯嗯嗯嗯嗯嗯嗯嗯");

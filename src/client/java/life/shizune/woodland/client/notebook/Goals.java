@@ -22,7 +22,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 
 /** What there is to do now, nearest first: the story, then whatever the day has brought. */
-final class Goals {
+public final class Goals {
 	private Goals() {
 	}
 
@@ -35,6 +35,12 @@ final class Goals {
 			row = Page.write(g, goal, x, row, Page.WIDE, Page.INK) + 5;
 		}
 		return row;
+	}
+
+	/** What there is to do now, nearest first, for screens other than the notebook; nothing outside a world. */
+	public static List<Component> now() {
+		Minecraft mc = Minecraft.getInstance();
+		return mc.level == null || mc.player == null ? List.of() : now(mc.level, Valley.of(mc.level), Valley.of(mc.player));
 	}
 
 	private static List<Component> now(final Level level, final Ledger valley, final Ledger person) {

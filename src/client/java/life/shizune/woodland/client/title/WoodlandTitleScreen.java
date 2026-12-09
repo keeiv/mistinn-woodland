@@ -1,7 +1,5 @@
 package life.shizune.woodland.client.title;
 
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -59,7 +57,6 @@ public final class WoodlandTitleScreen extends TitleScreen {
 	private static final int AMBER = 0xFFF4D58C;
 	private static final int CREAM = 0xFFEDE6D0;
 	private static final int SOFT = 0xFFA9C4B4;
-	private static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm");
 
 	private final long opened = System.nanoTime();
 	private final List<Plaque> plaques = new ArrayList<>();
@@ -237,61 +234,19 @@ public final class WoodlandTitleScreen extends TitleScreen {
 		g.enableScissor(0, BAR, this.width, this.height);
 		g.pose().pushMatrix();
 		g.pose().mul(this.cluster);
-		this.cords(g);
+		Plaque.cords(g, this.plaques, this.clusterY + 40, GAP);
 		for (Plaque plaque : this.plaques) {
 			plaque.draw(g, mouseX, mouseY);
 		}
 		g.pose().popMatrix();
 		g.disableScissor();
-		this.bar(g);
+		TopBar.draw(g, this.font, this.width, Component.translatable("title.woodland.place"), Component.translatable("title.woodland.kettle"));
 		this.name(g);
 		this.voice(g);
 		float dark = 1.0F - Math.min(1.0F, this.seconds() / FADE_SECONDS);
 		if (dark > 0.0F) {
 			g.fill(0, 0, this.width, this.height, (int) (dark * dark * 255) << 24 | 0x040C0C);
 		}
-	}
-
-	/** The straw cords the plaques hang by: two from above to each of the first row, and on to the rows under it. */
-	private void cords(final GuiGraphicsExtractor g) {
-		for (Plaque plaque : this.plaques) {
-			int from = plaque.getY() == 0 ? -this.clusterY - 40 : plaque.getY() - GAP - 2;
-			for (int x : new int[] {plaque.getX() + 14, plaque.getX() + plaque.getWidth() - 22}) {
-				for (int y = plaque.getY() + 3; y > from; y -= 32) {
-					int part = Math.min(32, y - from);
-					g.blit(RenderPipelines.GUI_TEXTURED, Plaque.tex("cord"), x, y - part, 0.0F, 64.0F - part * 2, 8, part, 16, part * 2, 16, 64);
-				}
-			}
-		}
-	}
-
-	/** The line along the top: where this is, then the hour, the date and the version. */
-	private void bar(final GuiGraphicsExtractor g) {
-		g.fill(0, 0, this.width, BAR - 1, 0x90081414);
-		g.fill(0, BAR - 1, this.width, BAR, 0x507FBFA0);
-		LocalDateTime now = LocalDateTime.now();
-		String version = FabricLoader.getInstance().getModContainer(Woodland.ID).map(m -> m.getMetadata().getVersion().getFriendlyString()).orElse("");
-		String right = now.format(CLOCK) + "   v" + version;
-		int rightX = this.width - EDGE - this.font.width(right);
-		g.text(this.font, right, rightX, 7, CREAM, true);
-		Component hour = Component.translatable("title.woodland.hour." + hour(now.getHour()));
-		int chip = rightX - 14 - this.font.width(hour);
-		g.fill(chip - 5, 4, rightX - 9, 17, VERDIGRIS);
-		g.fill(chip - 6, 5, rightX - 8, 16, VERDIGRIS);
-		g.text(this.font, hour, chip, 7, 0xFF0C1C1C, false);
-		Component place = Component.translatable("title.woodland.place");
-		int x = EDGE + 58;
-		g.fill(x - 8, 9, x - 5, 12, AMBER);
-		g.text(this.font, place, x, 7, CREAM, true);
-		Component kettle = Component.translatable("title.woodland.kettle");
-		int kettleX = x + this.font.width(place) + 12;
-		if (kettleX + this.font.width(kettle) < chip - 12) {
-			g.text(this.font, kettle, kettleX, 7, SOFT, true);
-		}
-	}
-
-	private static String hour(final int hour) {
-		return hour < 5 || hour >= 20 ? "night" : hour < 9 ? "dawn" : hour < 17 ? "day" : "dusk";
 	}
 
 	/** The wordmark, and under it what the forest is said to remember. */

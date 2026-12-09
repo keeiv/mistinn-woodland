@@ -1,5 +1,6 @@
 package life.shizune.woodland.client.title;
 
+import java.util.List;
 import life.shizune.woodland.Woodland;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -67,6 +68,22 @@ public final class Plaque extends AbstractButton {
 		this.under = Component.translatable(words.key() + ".sub");
 		this.space = space;
 		this.action = action;
+	}
+
+	/**
+	 * The straw cords plaques hang by, drawn in the plaques' own space: two from {@code above} over the top row to each of
+	 * the first row, and on to the rows under it, {@code gap} apart.
+	 */
+	static void cords(final GuiGraphicsExtractor g, final List<Plaque> plaques, final int above, final int gap) {
+		for (Plaque plaque : plaques) {
+			int from = plaque.getY() == 0 ? -above : plaque.getY() - gap - 2;
+			for (int x : new int[] {plaque.getX() + 14, plaque.getX() + plaque.getWidth() - 22}) {
+				for (int y = plaque.getY() + 3; y > from; y -= 32) {
+					int part = Math.min(32, y - from);
+					g.blit(RenderPipelines.GUI_TEXTURED, tex("cord"), x, y - part, 0.0F, 64.0F - part * 2, 8, part, 16, part * 2, 16, 64);
+				}
+			}
+		}
 	}
 
 	static Identifier tex(final String name) {

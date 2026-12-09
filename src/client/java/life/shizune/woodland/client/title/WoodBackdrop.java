@@ -99,6 +99,21 @@ public final class WoodBackdrop {
 		pose.popMatrix();
 	}
 
+	/** Only the mist, drifting along the foot of the screen over whatever is behind it: for the pause menu. */
+	static void mist(final GuiGraphicsExtractor g, final int width, final int height, final float strength) {
+		float time = (System.nanoTime() / 1_000_000L % 10_000_000L) / 1000.0F;
+		float scale = Math.max(width / (float) ART_W, height / (float) ART_H);
+		int alpha = Math.round(Mth.clamp(strength, 0.0F, 1.0F) * 255.0F);
+		Matrix3x2fStack pose = g.pose();
+		pose.pushMatrix();
+		pose.translate(0.0F, height - ART_H * scale);
+		pose.scale(scale, scale);
+		fog(g, FOG_FAR, 120, time * 3.0F, 0.0F, 0.0F, 0.0F, alpha * 6 / 10 << 24 | 0xFFFFFF);
+		fog(g, FOG_MID, 150, -time * 4.0F, 0.0F, 0.0F, 0.0F, alpha * 7 / 10 << 24 | 0xFFFFFF);
+		fog(g, FOG_NEAR, 182, time * 7.0F, 0.0F, 0.0F, 0.0F, alpha * 5 / 10 << 24 | 0xFFFFFF);
+		pose.popMatrix();
+	}
+
 	private static void layer(final GuiGraphicsExtractor g, final Identifier texture, final float depth, final float lookX, final float lookY) {
 		Matrix3x2fStack pose = g.pose();
 		pose.pushMatrix();

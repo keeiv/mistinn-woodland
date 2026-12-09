@@ -25,6 +25,8 @@ public final class Colours {
 	private static final double CROWN = 7.0;
 	private static final int PINE = 0xFF619961;
 	private static final int BIRCH = 0xFF80A755;
+	/** A cherry crown through the year; in autumn it turns like any other. */
+	private static final int[] CHERRY = {0xFFFFBED7, 0xFF93C566, 0xFFFFA84C, 0xFFD3C6C0};
 
 	private Colours() {
 	}
@@ -32,6 +34,17 @@ public final class Colours {
 	static void init() {
 		BlockColorRegistry.register(List.of(leaves(0xFF48B518, true, 1.0F)), Blocks.OAK_LEAVES, Blocks.DARK_OAK_LEAVES);
 		BlockColorRegistry.register(List.of(leaves(BIRCH, false, 0.9F)), Blocks.BIRCH_LEAVES);
+		BlockColorRegistry.register(List.of(new BlockTintSource() {
+			@Override
+			public int color(final BlockState state) {
+				return CHERRY[0];
+			}
+
+			@Override
+			public int colorInWorld(final BlockState state, final BlockAndTintGetter level, final BlockPos pos) {
+				return cherry(pos);
+			}
+		}), Blocks.CHERRY_LEAVES);
 		BlockColorRegistry.register(List.of(leaves(PINE, false, 0.0F)), Blocks.SPRUCE_LEAVES);
 	}
 
@@ -64,6 +77,13 @@ public final class Colours {
 		float place = Mth.clamp((at - 0.5F) * 1.5F + 0.5F, 0.0F, 0.999F) * (AUTUMN.length - 1);
 		int first = (int) place;
 		return ARGB.linearLerp(place - first, 0xFF000000 | AUTUMN[first], 0xFF000000 | AUTUMN[first + 1]);
+	}
+
+	/** The colour a cherry standing here has now. */
+	public static int cherry(final BlockPos pos) {
+		Season season = Turning.now();
+		int colour = CHERRY[season == null ? 0 : season.ordinal()];
+		return season == Season.AUTUMN ? ARGB.linearLerp(0.6F, colour, autumn(pos)) : colour;
 	}
 
 	private static float dice(final int x, final int z) {

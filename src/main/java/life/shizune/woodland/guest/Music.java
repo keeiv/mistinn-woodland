@@ -37,6 +37,8 @@ public final class Music {
 	private static final double EARSHOT = 20.0;
 	private static final int ROUND = 7;
 	private static final int REST = 20 * 30;
+	/** What it says when there is nothing new to learn. */
+	private static final int AGAIN = 8;
 	private static final Vec3 DOOR = new Vec3(17.5, 66.0, -2.5);
 
 	private static final Map<UUID, StringBuilder> PLAYED = new HashMap<>();
@@ -78,7 +80,9 @@ public final class Music {
 		}
 		guest.hum(1.2F);
 		if (lesson.isEmpty()) {
-			lines.add(Component.translatable("talk.woodland.tune.again." + (player.getRandom().nextInt(4) + 1)));
+			Ledger person = Valley.of(player);
+			Valley.change(player, l -> l.with("tunes", l.count("tunes") + 1));
+			lines.add(Component.translatable("talk.woodland.tune.again." + (person.count("tunes") % AGAIN + 1)));
 			Errands.say(player, guest, lines);
 			return;
 		}

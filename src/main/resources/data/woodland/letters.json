@@ -114,5 +114,17 @@
   "kettle_mist": {
     "when": "names:6",
     "gift": "woodland:mist_candy*2"
+  },
+  "kettle_shard": {
+    "when": "names:10",
+    "gift": "woodland:shard*4"
+  },
+  "patter_score": {
+    "when": "parts:5",
+    "gift": "woodland:bell_score"
+  },
+  "longreed_bubble": {
+    "when": "isles:1",
+    "gift": "woodland:sea_glass*2"
   }
 }

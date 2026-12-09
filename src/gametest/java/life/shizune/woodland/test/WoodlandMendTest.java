@@ -1,5 +1,6 @@
 package life.shizune.woodland.test;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import java.util.Set;
 import java.util.stream.Stream;
 import life.shizune.woodland.client.screen.BellTuneScreen;
@@ -10,6 +11,7 @@ import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.Mending;
 import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.guest.Story;
+import life.shizune.woodland.guest.Talk;
 import life.shizune.woodland.nature.Species;
 import life.shizune.woodland.nature.WildEntity;
 import life.shizune.woodland.net.Ask;
@@ -22,6 +24,7 @@ import life.shizune.woodland.world.ValleyShape;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -59,6 +62,8 @@ public final class WoodlandMendTest implements FabricClientGameTest {
 		Vec3 at = visit.server(p -> {
 			WildEntity patch = earth(p).findFirst().orElseThrow(() -> new AssertionError("no loose earth came up"));
 			p.getInventory().clearContent();
+			// in the thick of it, where the grass is in the way
+			p.level().setBlockAndUpdate(patch.blockPosition(), Blocks.SHORT_GRASS.defaultBlockState());
 			p.connection.teleport(patch.getX(), patch.getY(), patch.getZ() + 1.3, 180.0F, 48.0F);
 			return patch.position();
 		});
@@ -83,15 +88,28 @@ public final class WoodlandMendTest implements FabricClientGameTest {
 		});
 		context.waitTicks(30);
 		visit.on(p -> Errands.talk(p, Rounds.find(GuestKind.KETTLE)));
-		context.waitTicks(60);
+		context.waitTicks(20);
+		for (int i = 0; i < 12 && context.computeOnClient(mc -> mc.gui.screen().children().stream().noneMatch(AbstractButton.class::isInstance)); i++) {
+			context.getInput().pressKey(InputConstants.KEY_SPACE);
+			context.waitTicks(5);
+		}
 		visit.photo("mend_ask");
-		for (int i = 0; i < Mending.THINGS.size(); i++) {
+		WoodlandLifeTest.press(context, "option.woodland.mend");
+		context.waitTicks(10);
+		ValleyVisit.check(visit.server(p -> Valley.of(p).many("mended/")) == 1, "the row under the first greeting mends one");
+		for (int i = 1; i < Mending.THINGS.size(); i++) {
 			context.runOnClient(mc -> ClientPlayNetworking.send(new Ask("mend", "kettle", 1)));
 			context.waitTicks(5);
 		}
 		context.waitTicks(50);
 		visit.photo("mend_done");
 		context.setScreen(() -> null);
+		visit.on(p -> {
+			for (int i = 0; i < 60; i++) {
+				Talk.pick(p, GuestKind.WHORL);
+			}
+		});
+		ValleyVisit.check(visit.server(p -> Valley.of(p).count("heard/whorl.five_10") > 0), "somebody speaks of the mended cracks");
 		ValleyVisit.check(visit.server(p -> Mending.THINGS.stream().allMatch(t -> p.getInventory().countItem(Furniture.of(t).asItem()) == 1)), "twelve goes make twelve different things");
 		visit.on(p -> {
 			for (int i = 0; i < Mending.THINGS.size(); i++) {
@@ -124,6 +142,16 @@ public final class WoodlandMendTest implements FabricClientGameTest {
 		visit.photo("mend_bell");
 		context.setScreen(() -> null);
 		ValleyVisit.check(visit.server(p -> BellTune.of(Valley.of(p.level()))).equals("0-2431-0"), "the bell keeps its tune");
+		for (int i = 0; i < 100 && visit.server(p -> BellTune.sings()); i++) {
+			context.waitTicks(2);
+		}
+		visit.command("time set 5990");
+		context.waitTicks(10);
+		ValleyVisit.check(!visit.server(p -> BellTune.sings()), "a little before noon it is quiet");
+		for (int i = 0; i < 200 && !visit.server(p -> BellTune.sings()); i++) {
+			context.waitTicks(2);
+		}
+		ValleyVisit.check(visit.server(p -> BellTune.sings()), "at noon it sings by itself");
 	}
 
 	private static void dive(final ClientGameTestContext context, final ValleyVisit visit) {

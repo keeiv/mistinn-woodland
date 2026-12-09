@@ -76,7 +76,7 @@ public final class WoodlandLifeTest implements FabricClientGameTest {
 	}
 
 	/** Moves the pointer to a row and clicks it. */
-	private static void press(final ClientGameTestContext context, final String words) {
+	static void press(final ClientGameTestContext context, final String words) {
 		double[] at = context.computeOnClient(mc -> {
 			AbstractButton row = mc.gui.screen().children().stream().filter(AbstractButton.class::isInstance).map(AbstractButton.class::cast)
 				.filter(b -> b.getMessage().equals(Component.translatable(words))).findFirst().orElseThrow();

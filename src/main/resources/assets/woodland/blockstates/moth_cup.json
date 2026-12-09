@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "woodland:block/moth_cup"
+    },
+    "facing=east": {
+      "model": "woodland:block/moth_cup",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "woodland:block/moth_cup",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "woodland:block/moth_cup",
+      "y": 270
+    }
+  }
+}

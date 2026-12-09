@@ -1,6 +1,7 @@
 package life.shizune.woodland.nature;
 
 import java.util.List;
+import life.shizune.woodland.guest.Contest;
 import life.shizune.woodland.guest.Story;
 import life.shizune.woodland.item.SpeciesItem;
 import life.shizune.woodland.net.Show;
@@ -39,6 +40,7 @@ public final class Naming {
 		if (species != null) {
 			Valley.change(player, l -> l.with("met/" + species.id()));
 			player.sendSystemMessage(Component.translatable(unnamed(player.level(), species) ? "message.woodland.caught.unnamed" : "message.woodland.caught", name), true);
+			Contest.caught(player, species);
 		}
 		if (stack.is(WoodlandItems.DRIFT_BOTTLE)) {
 			Valley.change(player, l -> l.with("bottleday", Almanac.day(player.level()) + 1));

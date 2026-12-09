@@ -219,6 +219,9 @@ Three presses on a patch of loose earth bring up a piece of something old. Take 
 
 Some things only come at night, around dawn or in the rain. The notebook says which.
 
+**Waterside Day and Grass Day**<br>
+On the fifth day of every season, from six in the morning to six in the evening: in summer and winter Longreed holds Waterside Day (fishing), in spring and autumn Frond holds Grass Day (catching small creatures). Whatever you catch that day is written down by itself; your three finest different ones are added up, and the harder to come by, the better. At six the notebook is read out against three neighbours who took part too. Everybody who came is thanked with chestnuts, and the best takes home a Reed Cup or a Moth Cup. Miss the reading and it is read to you when you are back.
+
 ## The guests
 
 ![The eight guests standing in a row](images/guests.png)

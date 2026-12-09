@@ -9,7 +9,13 @@ import life.shizune.woodland.world.Zone;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.fog.FogData;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
@@ -32,6 +38,12 @@ public final class Mist {
 	private static final Vector3fc NIGHT = new Vector3f(0.075F, 0.105F, 0.18F);
 
 	private static float end = -1.0F;
+	/** How far into a roofed room one is, from nought outside to one inside. */
+	private static float roofed;
+	/** How high a ceiling may be and still keep the fog out. */
+	private static final int ROOF = 6;
+	/** How far one sees with the fog gone, as it thins on coming in. */
+	private static final float INDOORS = 160.0F;
 
 	private Mist() {
 	}
@@ -86,7 +98,25 @@ public final class Mist {
 		want = valley.has(Valley.RUNG) ? want + Math.min(30.0F, 5.0F * Valley.parts(valley)) * inside : Math.min(want, SILENT);
 		// it draws back like a sheet, over a few seconds
 		end = end < 0.0F ? want : end + (want - end) * 0.012F;
-		fog.environmentalStart = Math.min(fog.environmentalStart, end * 0.25F);
-		close(fog, end);
+		// under a roof there is no fog in the room: it thins over a moment on coming in, and gathers again on going out
+		roofed += ((roofed(mc.level, camera.position()) ? 1.0F : 0.0F) - roofed) * 0.06F;
+		if (roofed > 0.99F) {
+			return;
+		}
+		float seen = Mth.lerp(roofed, end, INDOORS);
+		fog.environmentalStart = Math.min(fog.environmentalStart, seen * 0.25F);
+		close(fog, seen);
+	}
+
+	/** Whether something solid, not leaves, is over the eyes within a few blocks: a ceiling, not a tree. */
+	public static boolean roofed(final Level level, final Vec3 eyes) {
+		BlockPos.MutableBlockPos at = BlockPos.containing(eyes).mutable();
+		for (int up = 1; up <= ROOF; up++) {
+			BlockState over = level.getBlockState(at.move(Direction.UP));
+			if (!over.is(BlockTags.LEAVES) && over.isFaceSturdy(level, at, Direction.DOWN)) {
+				return true;
+			}
+		}
+		return false;
 	}
 }

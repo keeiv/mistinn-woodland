@@ -1,8 +1,11 @@
 package life.shizune.woodland.client;
 
 import life.shizune.woodland.guest.ValleyFolk;
+import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.registry.WoodlandSounds;
+import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -12,7 +15,8 @@ import net.minecraft.util.RandomSource;
 
 /**
  * On some clear nights, very late, a bell far out over the sea rings three times, slowly, and stops. Nothing says
- * whose it is. Patter, who keeps time with everything, does not keep time with this.
+ * whose it is. Patter, who keeps time with everything, does not keep time with this. On the first night the lighthouse
+ * out there is lit again, it rings early in the evening, as if answering the valley's own bell.
  */
 public final class FarBell {
 	/** One night in seven, at this hour, three strokes this many ticks apart. */
@@ -21,6 +25,9 @@ public final class FarBell {
 	private static final int APART = 60;
 	private static final int STROKES = 3;
 	private static final double HEARD = 16.0;
+	/** The first night the lighthouse is lit, it rings early, once, as if in answer; this mark says it has. */
+	private static final double ANSWER = 20.5;
+	public static final String ANSWERED = "farbell";
 
 	/** The night it last rang, and how far through its strokes it is. */
 	private static int rang = -1;
@@ -45,6 +52,10 @@ public final class FarBell {
 		int day = Almanac.day(mc.level);
 		double hour = Almanac.hour(mc.level);
 		if (day != rang && tonight(day) && hour >= HOUR && hour < HOUR + 0.5 && !mc.level.isRaining()) {
+			start(mc, day);
+		} else if (day != rang && FarLight.lit(mc) && hour >= ANSWER && hour < ANSWER + 1.0 && !Valley.of(mc.player).has(ANSWERED)) {
+			// the first night the lighthouse is lit again, early in the evening, the far bell answers the valley's
+			ClientPlayNetworking.send(new Ask("farbell", "", 1));
 			start(mc, day);
 		}
 	}

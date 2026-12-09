@@ -12,12 +12,15 @@ import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.Homestead;
 import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.guest.Talk;
+import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
 
 /** Everybody has everyday things to say in their own voice, said once nothing more particular fits, in every language. */
 public class WoodlandVoiceTest implements FabricClientGameTest {
@@ -88,6 +91,16 @@ public class WoodlandVoiceTest implements FabricClientGameTest {
 				}
 				return true;
 			}), "and everybody has words for it");
+			// what somebody has in hand is noticed
+			String held = visit.server(p -> {
+				// not heard lately (the part before marked everything heard)
+				Valley.change(p, l -> l.with("friend/longreed", 3).with("heard/longreed.hold", 0));
+				p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(WoodlandItems.REED_ROD));
+				String said = Talk.pick(p, GuestKind.LONGREED);
+				p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+				return String.valueOf(said);
+			});
+			ValleyVisit.check(held.equals("talk.woodland.longreed.hold"), "Longreed notices the rod in hand: " + held);
 			// news of how things stand is not kept back for the morning: a debt on the house comes up on a later talk too
 			String owed = visit.server(p -> {
 				Valley.change(p.level().getServer(), l -> l.with(Homestead.OWED, 40));

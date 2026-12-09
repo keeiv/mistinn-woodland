@@ -4,8 +4,12 @@ import java.util.List;
 import life.shizune.woodland.client.Greetings;
 import life.shizune.woodland.client.film.OpeningFilm;
 import life.shizune.woodland.client.notebook.NotebookScreen;
+import life.shizune.woodland.guest.GuestEntity;
 import life.shizune.woodland.guest.GuestKind;
+import life.shizune.woodland.guest.Questions;
+import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.guest.ValleyFolk;
+import life.shizune.woodland.state.Valley;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.Minecraft;
@@ -65,6 +69,17 @@ public class WoodlandChineseTest implements FabricClientGameTest {
 				context.getInput().setCursorPos(point[0], point[1]);
 				context.waitTicks(5);
 				visit.photo("zh_people_card");
+				context.setScreen(() -> null);
+				// a neighbour's question, and its two answers
+				visit.on(p -> {
+					GuestEntity frond = Rounds.find(GuestKind.FROND);
+					p.connection.teleport(frond.getX() + 2.0, frond.getY(), frond.getZ(), 90.0F, 5.0F);
+					Valley.change(p, l -> l.with("friend/frond", 5));
+				});
+				context.waitTicks(10);
+				ValleyVisit.check(visit.server(p -> Questions.askNow(p, Rounds.find(GuestKind.FROND))), "Frond asks");
+				context.waitTicks(160);
+				visit.photo("zh_question");
 				context.setScreen(() -> null);
 			}
 		} finally {

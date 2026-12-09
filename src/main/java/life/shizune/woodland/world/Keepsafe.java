@@ -96,7 +96,11 @@ public final class Keepsafe {
 			player.setHealth(player.getMaxHealth());
 		}
 		if (player.getY() < PIT && !player.isSpectator()) {
-			player.teleportTo(Places.ARRIVAL.getX() + 0.5, Places.ARRIVAL.getY(), Places.ARRIVAL.getZ() + 0.5);
+			if (Isles.here(player.level())) {
+				Isles.aboard(player);
+			} else {
+				player.teleportTo(Places.ARRIVAL.getX() + 0.5, Places.ARRIVAL.getY(), Places.ARRIVAL.getZ() + 0.5);
+			}
 		}
 	}
 

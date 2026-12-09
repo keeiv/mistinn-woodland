@@ -26,6 +26,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class VegetableBlock extends VegetationBlock {
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
 	public static final int RIPE = 3;
+	/** Out of how many chances it grows a little when dry: about half an hour from one picking to the next, half that when watered. */
+	private static final int SLOW = 14;
 	private static final VoxelShape[] SHAPES = Block.boxes(RIPE, age -> Block.column(12.0, 0.0, 5 + age * 3));
 
 	private final String crop;
@@ -54,7 +56,7 @@ public final class VegetableBlock extends VegetationBlock {
 	@Override
 	protected void randomTick(final BlockState state, final ServerLevel level, final BlockPos pos, final RandomSource random) {
 		boolean watered = state.getValue(FlowerBlock.WATERED) || level.isRainingAt(pos.above());
-		if (random.nextInt(watered ? 2 : 4) == 0) {
+		if (random.nextInt(watered ? SLOW / 2 : SLOW) == 0) {
 			level.setBlockAndUpdate(pos, state.setValue(AGE, state.getValue(AGE) + 1).setValue(FlowerBlock.WATERED, watered && random.nextBoolean()));
 		}
 	}

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -166,8 +167,10 @@ public final class Music {
 					return;
 				}
 				level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.8, player.getZ(), 24, 0.4, 0.6, 0.4, 0.02);
-				player.connection.teleport(DOOR.x, DOOR.y, DOOR.z, 180.0F, 0.0F);
-				level.sendParticles(ParticleTypes.CLOUD, DOOR.x, DOOR.y + 0.8, DOOR.z, 24, 0.4, 0.6, 0.4, 0.02);
+				player.stopRiding();
+				ServerLevel valley = level.getServer().overworld();
+				player.teleportTo(valley, DOOR.x, DOOR.y, DOOR.z, Set.of(), 180.0F, 0.0F, true);
+				valley.sendParticles(ParticleTypes.CLOUD, DOOR.x, DOOR.y + 0.8, DOOR.z, 24, 0.4, 0.6, 0.4, 0.02);
 			}
 		}
 	}

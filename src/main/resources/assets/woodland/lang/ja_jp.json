@@ -973,7 +973,7 @@
   "piece.woodland.title": "『ことばを森へ』",
   "piece.woodland.home": "『おかえり』",
   "talk.woodland.piece": "「この曲、あげる！ %sっていうの！」拍子を、手のひらにたたいてくれた。「殻の蓄音機があったら、壁に聞かせてあげて！」",
-  "message.woodland.piece": "殻の蓄音機が、%sをかけた。",
+  "message.woodland.piece": "殻の蓄音機に、%sをかけた。家の中で聞こえる。",
   "message.woodland.piece.none": "殻の蓄音機が止まった。家が、ひとりで口ずさむ。",
   "step.woodland.piece9": "アマネの曲を、ぜんぶもらった。",
   "block.woodland.shell_gramophone": "殻の蓄音機",

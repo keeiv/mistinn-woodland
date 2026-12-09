@@ -6,7 +6,7 @@ import net.minecraft.util.RandomSource;
 
 /** The colours a flower of the valley can have. Three can be bought; the rest have to be grown. */
 public enum Hue {
-	WHITE(2), RED(2), YELLOW(2), BLUE(12), PINK(6), ORANGE(6), PURPLE(16), NIGHT(45);
+	WHITE(2), RED(2), YELLOW(2), BLUE(8), PINK(5), ORANGE(5), PURPLE(10), NIGHT(18);
 
 	/** Out of how many tries two alike bring forth something new. */
 	private static final int SPORT = 6;

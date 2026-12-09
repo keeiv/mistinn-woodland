@@ -15,6 +15,7 @@ import life.shizune.woodland.world.Zone;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -166,14 +167,38 @@ public final class Lanterns {
 		return level.getBlockState(high).is(BlockTags.LOGS) ? Shaking.foot(level, high) : null;
 	}
 
-	/** Where in a tree it rests: on the leaves over the top of the trunk. */
+	/**
+	 * Where in a tree it rests: caught against the side of the crown, as low as the leaves go, in a gap with open air
+	 * under it, so that it can be seen from the ground; on top of the crown only when no side of it is open.
+	 */
 	private static Vec3 crown(final Level level, final BlockPos foot) {
-		BlockPos top = Shaking.top(level, foot);
-		BlockPos over = top;
+		BlockPos best = null;
+		for (BlockPos leaf : Shaking.crown(level, foot)) {
+			for (Direction side : Direction.Plane.HORIZONTAL) {
+				BlockPos gap = leaf.relative(side);
+				if (hangs(level, gap) && (best == null || gap.getY() < best.getY())) {
+					best = gap;
+				}
+			}
+		}
+		if (best != null) {
+			return Vec3.atBottomCenterOf(best).add(0.0, -0.4, 0.0);
+		}
+		BlockPos over = Shaking.top(level, foot);
 		for (int up = 0; up < 6 && !level.getBlockState(over.above()).isAir(); up++) {
 			over = over.above();
 		}
 		return Vec3.atBottomCenterOf(over).add(0.6, 0.9, 0.3);
+	}
+
+	/** Whether a lantern can hang in this gap and be seen from below: air there and for a few blocks under it. */
+	private static boolean hangs(final Level level, final BlockPos gap) {
+		for (int down = 0; down < 4; down++) {
+			if (!level.getBlockState(gap.below(down)).isAir()) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private static Display.BlockDisplay show(final ServerLevel level, final Vec3 at) {

@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Random;
 import life.shizune.woodland.nature.Species;
+import life.shizune.woodland.net.Show;
 import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandSounds;
 import life.shizune.woodland.state.Ledger;
@@ -154,8 +155,8 @@ public final class Contest {
 			}
 			return next;
 		});
-		player.sendSystemMessage(Component.translatable("message.woodland.contest.noted", Component.translatable("guest.woodland." + kind.host.id()),
-			Component.translatable("item.woodland." + species.id()), after), false);
+		Show.notice(player, Component.translatable("message.woodland.contest.noted", Component.translatable("guest.woodland." + kind.host.id()),
+			Component.translatable("item.woodland." + species.id()), after));
 	}
 
 	/** Tells of the day in the morning, and reads out the notebook from six on, or whenever somebody comes back. */
@@ -166,7 +167,7 @@ public final class Contest {
 		Kind kind = today(level);
 		if (kind != null && Almanac.hour(level) >= OPENS - 1.0 && Almanac.hour(level) < READ && person.count("contest/told") != today) {
 			Valley.change(player, l -> l.with("contest/told", today));
-			player.sendSystemMessage(Component.translatable("message.woodland.contest.today." + kind.id(), Component.translatable("guest.woodland." + kind.host.id())), false);
+			Show.notice(player, Component.translatable("message.woodland.contest.today." + kind.id(), Component.translatable("guest.woodland." + kind.host.id())));
 		}
 		// whether it rained while the notebook was open: only then may the others have caught what comes out in the rain
 		if (open(level) != null && level.isRaining() && person.count("contest/wet") != today) {
@@ -194,10 +195,10 @@ public final class Contest {
 			.with("contestwins", l.count("contestwins") + (won ? 1 : 0)).with("cups/" + kind.id(), l.count("cups/" + kind.id()) + (won ? 1 : 0)));
 		Component host = Component.translatable("guest.woodland." + kind.host.id());
 		int thanks = THANKS[Math.min(place, THANKS.length) - 1];
-		player.sendSystemMessage(Component.translatable("message.woodland.contest.result", host, mine, place, entries.size(), thanks), false);
+		Show.notice(player, Component.translatable("message.woodland.contest.result", host, mine, place, entries.size(), thanks));
 		if (won) {
 			Story.give(player, new ItemStack(Furniture.of(kind.cup).asItem()));
-			player.sendSystemMessage(Component.translatable("message.woodland.contest.cup", host, Component.translatable(Furniture.of(kind.cup).getDescriptionId())), false);
+			Show.notice(player, Component.translatable("message.woodland.contest.cup", host, Component.translatable(Furniture.of(kind.cup).getDescriptionId())));
 		} else {
 			Entry first = entries.getFirst();
 			GuestKind best = Objects.requireNonNull(first.guest());
@@ -207,7 +208,7 @@ public final class Contest {
 			for (int i = 0; i < BEST; i++) {
 				said[2 + i] = Component.translatable("item.woodland." + first.caught().get(i).id());
 			}
-			player.sendSystemMessage(Component.translatable("message.woodland.contest.best", said), false);
+			Show.notice(player, Component.translatable("message.woodland.contest.best", said));
 		}
 		Valley.pay(player, thanks);
 		Errands.befriend(player, kind.host, 2);

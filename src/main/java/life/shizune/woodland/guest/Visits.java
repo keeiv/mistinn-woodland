@@ -10,6 +10,7 @@ import life.shizune.woodland.home.LampBlock;
 import life.shizune.woodland.home.SeatBlock;
 import life.shizune.woodland.home.StorageBlock;
 import life.shizune.woodland.home.StoveBlock;
+import life.shizune.woodland.net.Show;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
@@ -52,7 +53,7 @@ final class Visits {
 				if (kind != null) {
 					Valley.change(server, l -> l.with("visitday", today));
 					Component news = Component.translatable("message.woodland.visit", Component.translatable("guest.woodland." + kind.id()));
-					server.getPlayerList().getPlayers().forEach(p -> p.sendSystemMessage(news));
+					server.getPlayerList().getPlayers().forEach(p -> Show.notice(p, news));
 				}
 			}
 		});

@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Locale;
 import life.shizune.woodland.Woodland;
 import life.shizune.woodland.guest.Story;
+import life.shizune.woodland.net.Show;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Season;
 import life.shizune.woodland.time.Turning;
@@ -99,7 +100,7 @@ public final class Groundcover {
 		if (seen != season.ordinal() + 1 && Valley.of(player.level()).has(Valley.RUNG)) {
 			Valley.change(player, l -> l.with("season", season.ordinal() + 1));
 			if (seen != 0) {
-				player.sendSystemMessage(Component.translatable("message.woodland.season." + season.name().toLowerCase(Locale.ROOT)));
+				Show.notice(player, Component.translatable("message.woodland.season." + season.name().toLowerCase(Locale.ROOT)));
 			}
 		}
 	}

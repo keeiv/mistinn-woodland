@@ -4,6 +4,7 @@ import com.mojang.math.Transformation;
 import java.util.List;
 import java.util.Random;
 import life.shizune.woodland.home.LampBlock;
+import life.shizune.woodland.net.Show;
 import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.registry.WoodlandItems;
 import life.shizune.woodland.registry.WoodlandSounds;
@@ -272,6 +273,6 @@ public final class Lanterns {
 		Shaking.drop(level, player, foot, new ItemStack(WoodlandItems.PRESENT));
 		level.playSound(null, foot.above(2), WoodlandSounds.PAGE, SoundSource.PLAYERS, 0.9F, 1.1F);
 		Component note = Component.translatable("message.woodland.lantern.note" + (1 + level.getRandom().nextInt(NOTES)));
-		player.sendSystemMessage(Component.translatable("message.woodland.lantern.down", note));
+		Show.notice(player, Component.translatable("message.woodland.lantern.down", note));
 	}
 }

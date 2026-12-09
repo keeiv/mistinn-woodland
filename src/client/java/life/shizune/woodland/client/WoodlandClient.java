@@ -91,6 +91,7 @@ public final class WoodlandClient implements ClientModInitializer {
 			mc.execute(Poses::clear);
 			mc.execute(OpeningFilm::forget);
 			mc.execute(Greetings::clear);
+			mc.execute(Notices::clear);
 			mc.execute(Drawings::clear);
 			Turning.look(null);
 		});
@@ -145,6 +146,7 @@ public final class WoodlandClient implements ClientModInitializer {
 			case Show.BREW -> mc.gui.setScreen(new BrewScreen());
 			case Show.SPARK -> Sparks.open(mc, show.options());
 			case Show.MISTLING -> mc.gui.setScreen(new MistlingScreen());
+			case Show.NOTICE -> show.lines().forEach(Notices::add);
 			case Show.TALE -> {
 				if (!OpeningFilm.takes(show)) {
 					Hud.tell(show);

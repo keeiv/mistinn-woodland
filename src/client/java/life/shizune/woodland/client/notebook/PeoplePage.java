@@ -121,7 +121,7 @@ final class PeoplePage extends Page {
 		lines.add(Component.translatable("screen.woodland.people.phrase", Component.translatable("guest.woodland." + kind.id() + ".phrase")).withStyle(ChatFormatting.GREEN));
 		lines.add(person.count("friend/" + kind.id()) >= KNOWN
 			? Component.translatable("screen.woodland.people.likes", new ItemStack(Goods.item("woodland:" + kind.favourite)).getHoverName()).withStyle(ChatFormatting.YELLOW)
-			: Component.translatable("screen.woodland.people.likes.unknown").withStyle(ChatFormatting.DARK_GRAY));
+			: Component.translatable("screen.woodland.people.likes.unknown").withStyle(ChatFormatting.GRAY));
 		return lines;
 	}
 }

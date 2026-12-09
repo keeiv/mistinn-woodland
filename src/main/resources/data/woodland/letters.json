@@ -126,5 +126,9 @@
   "longreed_bubble": {
     "when": "isles:1",
     "gift": "woodland:sea_glass*2"
+  },
+  "nightpost_inn": {
+    "when": "parts:2",
+    "gift": "woodland:sea_glass*2"
   }
 }

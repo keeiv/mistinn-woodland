@@ -92,7 +92,7 @@ public final class Talk {
 	}
 
 	/** Whether one condition holds. */
-	static boolean fits(final String condition, final ServerPlayer player, final GuestKind kind) {
+	public static boolean fits(final String condition, final ServerPlayer player, final GuestKind kind) {
 		int colon = condition.indexOf(':');
 		String what = colon < 0 ? condition : condition.substring(0, colon);
 		String value = colon < 0 ? "" : condition.substring(colon + 1);

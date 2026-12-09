@@ -25,6 +25,9 @@ Find something nobody can name → write it down → the word goes back to the f
 | 過路客等到說過話才走 / Passers-by wait until you have spoken | 同一個原因。/ The same reason. |
 | 住下來是你開口問的，住了就不會搬走 / Somebody stays because you asked, and never moves out | 鄰居不是抽籤抽來的，也不會因為你很久沒來就不見。/ Neighbours are not drawn by lot, and none is gone because you were away. |
 | 走過的痕跡沒有獎勵 / Footprints have no prize | 記得做過的事就好，不是待辦清單。/ They remember what you did. They are not a list of things to do. |
+| 比賽有固定的日子，但每一季都有 / The contests keep a day, but come every season | 這是少數照日曆來的事，所以錯過了只是等下一季，杯子每次都給；對手只抓那天真的抓得到的，晴天不會輸給雨天才有的東西。/ One of the few things on a calendar, so missing it only means waiting a season, and there is a cup every time; the others catch only what could be caught that day, so a dry day is never lost to something that comes out in the rain. |
+| 山谷誌只看露天的地方 / The Valley Journal looks only out of doors | 家裡是自己的事；那一頁不管你哪天回來都會送到。/ What is inside a house is its own business, and the page reaches you whenever you come back. |
+| 今天的小事由日子決定 / The small things of a day follow from the day | 所以蝸卷說得出明天；它們小到錯過也無妨。/ So Whorl can tell tomorrow's, and they are small enough to miss. |
 | 故事模式只拿得走自己放的方塊 / In Story you take away only what you placed | 山谷是別人的家。/ The valley is other people's home. |
 
 ## 故事 / The story

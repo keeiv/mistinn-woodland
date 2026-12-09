@@ -219,12 +219,13 @@ public final class Contest {
 
 	/**
 	 * Three neighbours who took part, each with three different catches of the season drawn by the day: honest
-	 * catches, any of which somebody could have made that day (what comes out only in the rain only if it rained), and so
+	 * catches, any of which somebody could have made that day in the parts of the valley open by then (what comes out only
+	 * in the rain only if it rained), and so
 	 * they can be beaten by looking for the rarer ones.
 	 */
 	private static List<Entry> rivals(final Ledger valley, final Kind kind, final Season season, final int at, final boolean wet) {
 		List<Species> pool = Species.all().stream()
-			.filter(s -> s.kind() == kind.caught && s.zone() != null && s.inSeason(season) && (wet || !s.rain())
+			.filter(s -> s.kind() == kind.caught && s.zone() != null && s.zone().ordinal() < Valley.parts(valley) && s.inSeason(season) && (wet || !s.rain())
 				&& (Almanac.within(s.hours(), 10.0) || Almanac.within(s.hours(), 15.0)))
 			.toList();
 		Random random = new Random(at * 7919L + kind.ordinal() + 1L);

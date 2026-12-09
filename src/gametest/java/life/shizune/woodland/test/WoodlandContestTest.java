@@ -1,16 +1,19 @@
 package life.shizune.woodland.test;
 
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import life.shizune.woodland.client.notebook.NotebookScreen;
 import life.shizune.woodland.guest.Contest;
 import life.shizune.woodland.guest.GuestKind;
+import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.nature.Species;
 import life.shizune.woodland.registry.Furniture;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.time.Season;
+import life.shizune.woodland.world.Places;
 import life.shizune.woodland.world.Zone;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -70,6 +73,12 @@ public class WoodlandContestTest implements FabricClientGameTest {
 			context.waitTicks(10);
 			visit.photo("contest_notebook");
 			context.setScreen(() -> null);
+			visit.stand(Places.LANDING.getX() - 6.5, Places.LANDING.getY() + 1, Places.LANDING.getZ() - 7.5, -30.0F, 15.0F);
+			context.waitTicks(500);
+			visit.on(p -> ValleyVisit.check(Arrays.stream(GuestKind.values())
+				.filter(g -> g != GuestKind.LONGREED && Rounds.target(g, p.level()).closerThan(Places.LANDING, 12.0)).count() == Contest.BEST,
+				"three neighbours who take part spend the day at the landing"));
+			visit.photo("contest_landing");
 			int chestnuts = visit.server(p -> Valley.of(p).count(Valley.CHESTNUTS));
 			visit.command("time set " + EVENING);
 			context.waitTicks(140);

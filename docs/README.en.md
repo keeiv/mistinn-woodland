@@ -248,10 +248,12 @@ On the fifth day of every season, from six in the morning to six in the evening:
 - **Presents**: each takes one a day. Nobody turns up their nose, and the right present makes somebody very happy.
 - **Small wishes**: ask if there is anything they would like. They may want something found, a parcel taken round, an insect to look at, a piece of furniture about the place or a game of hide and seek. A wish waits for as long as you need, and you can always ask for another.
 - **Memories**: once you know each other, each guest tells you three things about the keeper. With the third they remember their note.
+- **Questions**: once you know each other a little, a guest now and then asks you something small, such as whether chestnuts are better roasted or boiled. They remember what you said, tell you a few days later what they did about it, and sometimes pass it on to another guest. The notebook's neighbours page keeps what you have told whom.
+- **Noticing you**: go a good while without seeing somebody and they say so. Hold something that matters to them and they mention it first.
 
 Friendship has no number, and it does not fade while you are away.
 
-The guests have days of their own. They call on each other at noon, come to the fire in the evening and sleep late at night. Stand near two who are talking and you can hear what they say. Once your cottage has more than one room, somebody drops in around noon and leaves something small.
+The guests have days of their own. They call on each other at noon, come to the fire in the evening and sleep late at night. Stand near two who are talking and you can hear what they say; travellers passing through join in. Standing about with nothing to do, they now and then stretch, clap or stop to think. Once your cottage has more than one room, somebody drops in around noon and leaves something small.
 
 Each has one day a year that is theirs. They tell you which when you know each other well enough. Bring a cake; a few days late is fine.
 

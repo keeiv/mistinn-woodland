@@ -1,6 +1,5 @@
 package life.shizune.woodland.guest;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
@@ -72,18 +71,15 @@ public final class Happenings {
 		if (random.nextInt(2) == 0) {
 			return null;
 		}
-		List<Kind> can = new ArrayList<>();
-		if (GuestKind.BURR.here(valley)) {
-			can.add(Kind.SALE);
-		}
-		if (Valley.parts(valley) > 1) {
-			can.add(Kind.LIVELY);
-		}
-		if (GuestKind.KETTLE.here(valley)) {
-			can.add(Kind.TASTING);
-		}
-		can.add(Kind.WINDY);
-		return can.isEmpty() ? null : can.get(random.nextInt(can.size()));
+		// drawn from all of them, so that who has come back since does not change what was foretold
+		Kind kind = Kind.values()[random.nextInt(Kind.values().length)];
+		boolean can = switch (kind) {
+			case SALE -> GuestKind.BURR.here(valley);
+			case LIVELY -> Valley.parts(valley) > 1;
+			case TASTING -> GuestKind.KETTLE.here(valley);
+			case WINDY -> true;
+		};
+		return can ? kind : null;
 	}
 
 	/** Whether the given happening ("sale", "lively", "tasting") is today's. */

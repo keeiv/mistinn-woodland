@@ -99,6 +99,8 @@ Code follows the **[Mistinn Code Style](CODE_STYLE.en.md)** shared by all Mistin
 
 The test window is hidden and silent unless you add `-Pvisible` or `-Ploud`. Pictures are saved in `build/run/clientGameTest/photos`.
 
+With `-Pshaders`, Sodium and Iris load too, in the builds the launcher installs. Put a shader pack in `build/run/clientGameTest/shaderpacks` and turn it on in `config/iris.properties`, and `-PonlyTest=WoodlandShadeTest` photographs the fog at the valley's edge, the hours, the lamps at night and an isle under it. The dedicated server test, `WoodlandServeTest`, needs `-Peula`, which says you agree to the [Minecraft EULA](https://aka.ms/MinecraftEULA).
+
 ## Checks
 
 Every pull request must pass Build, Server boot, Client boot, Art review, AI disclosure and Co-authors. `build` also runs:

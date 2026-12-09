@@ -99,6 +99,8 @@
 
 測試視窗預設隱藏且靜音，加上 `-Pvisible` 或 `-Ploud` 可以看見、聽見。照片存在 `build/run/clientGameTest/photos`。
 
+加上 `-Pshaders` 時，Sodium 與 Iris 會照啟動器裝的版本一起載入；把光影包放進 `build/run/clientGameTest/shaderpacks`、在 `config/iris.properties` 打開後，`-PonlyTest=WoodlandShadeTest` 會在光影下拍山谷邊緣的霧、各個時辰、夜裡的燈與小島。專用伺服器的測試 `WoodlandServeTest` 要加 `-Peula`，表示你同意 [Minecraft EULA](https://aka.ms/MinecraftEULA)。
+
 ## 檢查
 
 每個 PR 都要通過 Build、Server boot、Client boot、Art review、AI disclosure 與 Co-authors。`build` 會一併執行：

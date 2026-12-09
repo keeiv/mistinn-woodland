@@ -21,6 +21,7 @@ import life.shizune.woodland.world.Groundcover;
 import life.shizune.woodland.world.IsleGenerator;
 import life.shizune.woodland.world.Isles;
 import life.shizune.woodland.world.Keepsafe;
+import life.shizune.woodland.world.Nook;
 import life.shizune.woodland.world.Renewal;
 import life.shizune.woodland.world.ValleyBiomes;
 import life.shizune.woodland.world.ValleyGenerator;
@@ -56,6 +57,7 @@ public final class Woodland implements ModInitializer {
 		FogEdge.init();
 		Renewal.init();
 		Isles.init();
+		Nook.init();
 		Groundcover.init();
 		Nature.init();
 		Errands.init();

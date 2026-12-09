@@ -43,7 +43,9 @@
     "five_9": "known:inkdrop",
     "five_10": "once mended:1",
     "five_11": "once names:105",
-    "five_12": "friend:12"
+    "five_12": "friend:12",
+    "settled": "settled:1",
+    "settledall": "settled:4"
   },
   "burr": {
     "first": "once",
@@ -86,7 +88,8 @@
     "five_9": "friend:5",
     "five_10": "once mended:1",
     "five_11": "once belltune",
-    "five_12": "friend:12"
+    "five_12": "friend:12",
+    "settled": "settled:1"
   },
   "ringlet": {
     "first": "once",
@@ -129,7 +132,8 @@
     "five_9": "friend:5",
     "five_10": "once drawn",
     "five_11": "once isles:5",
-    "five_12": "friend:12"
+    "five_12": "friend:12",
+    "settled": "settled:1"
   },
   "longreed": {
     "first": "once",
@@ -173,7 +177,8 @@
     "five_9": "friend:5",
     "five_10": "once dived",
     "five_11": "once belltune",
-    "five_12": "friend:12"
+    "five_12": "friend:12",
+    "settled": "settled:1"
   },
   "frond": {
     "first": "once",
@@ -216,7 +221,8 @@
     "five_9": "friend:5",
     "five_10": "once mended:3",
     "five_11": "once drawn",
-    "five_12": "friend:12"
+    "five_12": "friend:12",
+    "settled": "settled:1"
   },
   "kettle": {
     "first": "once",
@@ -259,7 +265,9 @@
     "five_9": "friend:5",
     "five_10": "once mended:6",
     "five_11": "once dived",
-    "five_12": "friend:12"
+    "five_12": "friend:12",
+    "settled": "settled:1",
+    "settledall": "settled:4"
   },
   "nightpost": {
     "isle": "once isles:4",
@@ -302,7 +310,8 @@
     "five_9": "friend:5",
     "five_10": "once ownmail",
     "five_11": "once isles:8",
-    "five_12": "friend:12"
+    "five_12": "friend:12",
+    "settled": "settled:1"
   },
   "patter": {
     "isle": "once isles:2",
@@ -346,7 +355,8 @@
     "five_9": "friend:5",
     "five_10": "once belltune",
     "five_11": "once mended:1",
-    "five_12": "friend:12"
+    "five_12": "friend:12",
+    "settled": "settled:1"
   },
   "harmony": {
     "isle": "once isles:3",
@@ -384,6 +394,7 @@
     "five_9": "once belltune",
     "five_10": "once mended:1",
     "five_11": "once hall:3",
-    "five_12": "friend:12"
+    "five_12": "friend:12",
+    "settled": "settled:1"
   }
 }

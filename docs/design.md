@@ -23,6 +23,7 @@ Find something nobody can name → write it down → the word goes back to the f
 | 店靠來來去去的栗子長大 / The shop grows with what crosses the counter | 平常在做的事，過一陣子看得見。/ What you do every day shows, after a while. |
 | 特別的傍晚由你決定 / You choose the special evenings | 節日要是照日曆來，就會有人錯過。/ A festival on a calendar is one that somebody misses. |
 | 過路客等到說過話才走 / Passers-by wait until you have spoken | 同一個原因。/ The same reason. |
+| 住下來是你開口問的，住了就不會搬走 / Somebody stays because you asked, and never moves out | 鄰居不是抽籤抽來的，也不會因為你很久沒來就不見。/ Neighbours are not drawn by lot, and none is gone because you were away. |
 | 走過的痕跡沒有獎勵 / Footprints have no prize | 記得做過的事就好，不是待辦清單。/ They remember what you did. They are not a list of things to do. |
 | 故事模式只拿得走自己放的方塊 / In Story you take away only what you placed | 山谷是別人的家。/ The valley is other people's home. |
 

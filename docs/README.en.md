@@ -109,7 +109,7 @@ Now you have come back. Your name is sewn into the lining of your coat, and in y
 | The drifting isles | Take the raft out to small islands in the fog. There are twelve kinds, and whoever lands first may name one. There are things on the sea floor, too. |
 | The House of Shadows | Words go back to the forest; their shadows stay on these walls. It grows with the words. |
 | A mistling | A small piece of fog that goes about with you. It would like a sweet first. |
-| Passers-by | Four travellers take turns to stop by the fire, with things and tales from other valleys. They wait until you have spoken to them. |
+| Passers-by | Four travellers take turns to stop by the fire, with things and tales from other valleys. They wait until you have spoken to them. Once you have heard two of its tales, you can ask one to stay. |
 | Five evenings | Leaves, the Snow Bell, Sparks, Paper Boats and Singing. They happen when you want one, so there is nothing to miss. |
 | Letters | The guests write to you, and you can write to yourself: for tomorrow, next week, next month, a rainy day or some day. |
 | Music | Learn six short songs that make things happen when you play them on the flute, write the bell a tune, and put on the shell gramophone at home. |
@@ -247,6 +247,10 @@ Each has one day a year that is theirs. They tell you which when you know each o
 
 Press `G` to wave, bow, sit, dance and so on, ten gestures in all. Guests nearby answer.
 
+The four passers-by can be neighbours too. Ask one to stay and it builds a small house of its own in the valley. It is at home by day and by the fire in the evening, and its wares are always there. Nobody who stays ever moves out.
+
+![Pocket's stall under the cherry trees, and Skein's woollen house on the meadow](images/nooks.jpg)
+
 ## Night tea
 
 ![After dark the guests sit down round the fire](images/tea.jpg)
@@ -263,6 +267,8 @@ From a little after six until half past nine in the evening everybody is at the 
 It is always something not yet written down. The first tale does not wait for evening: you can hear it as soon as the first word is back.
 
 ## Your cottage
+
+![Inside the cottage: a bookcase, a harmonium, a shell gramophone and a stove, with a tea table in the middle](images/room.jpg)
 
 ![The cottage with all six parts built: white walls, a verdigris roof and a pink door, with Ringlet on the path](images/house.jpg)
 

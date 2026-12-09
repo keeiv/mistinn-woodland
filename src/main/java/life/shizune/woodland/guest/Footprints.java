@@ -97,6 +97,8 @@ public final class Footprints {
 		person(all, "visit", p -> Valley.of(p).count("visits") >= 1);
 		person(all, "stones", p -> Valley.of(p).many("stone/") >= STONES);
 		person(all, "caller1", p -> Valley.of(p).many("caller/") >= 1);
+		valley(all, "settled1", l -> l.many("settled/") >= 1);
+		valley(all, "settled4", l -> l.many("settled/") >= Caller.values().length);
 		person(all, "caller4", p -> Valley.of(p).many("caller/") >= Caller.values().length);
 		for (GuestKind kind : GuestKind.values()) {
 			if (kind != GuestKind.HARMONY) {

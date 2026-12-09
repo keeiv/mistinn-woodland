@@ -70,7 +70,7 @@ public final class Errands {
 					sell(player, ask.about(), many);
 				}
 			}
-			case "trade", "tale", "stars" -> Callers.answer(player, ask.what(), ask.about());
+			case "trade", "tale", "stars", "stay" -> Callers.answer(player, ask.what(), ask.about());
 			case "make" -> make(player, ask.about(), many);
 			case "creative" -> creative(player);
 			case "pay", "build", "restyle" -> {

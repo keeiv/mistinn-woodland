@@ -10,6 +10,7 @@ import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.Rounds;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.time.Almanac;
 import life.shizune.woodland.world.Blueprint;
 import life.shizune.woodland.world.Hall;
 import life.shizune.woodland.world.Isles;
@@ -135,6 +136,15 @@ final class MapPage extends Page {
 			g.fill(px - 2, py - 2, px + 2, py + 2, INK);
 			g.fill(px - 1, py - 1, px + 1, py + 1, 0xFF8FC7D8);
 		}
+		for (Caller caller : Caller.values()) {
+			if (caller.settled(valley)) {
+				BlockPos at = caller.place(Almanac.hour(mc.level));
+				int px = x + mapX(at.getX());
+				int py = top + mapZ(at.getZ());
+				g.fill(px - 2, py - 2, px + 2, py + 2, INK);
+				g.fill(px - 1, py - 1, px + 1, py + 1, 0xFF8FC7D8);
+			}
+		}
 		traveller(g, mc, x, top);
 		list(g, x + RIGHT, y, valley, parts, over, near);
 	}
@@ -202,6 +212,18 @@ final class MapPage extends Page {
 						row += 10;
 					}
 					g.text(font(), name, column, row, near.contains(kind) ? RUST : SOFT, false);
+					column += font().width(name) + 7;
+				}
+			}
+			for (Caller kind : Caller.values()) {
+				BlockPos at = kind.place(Almanac.hour(Minecraft.getInstance().level));
+				if (kind.settled(valley) && Zone.at(at.getX(), at.getZ()) == zone) {
+					Component name = Component.translatable("guest.woodland." + kind.id());
+					if (column > x + 6 && column + font().width(name) > x + WIDE) {
+						column = x + 6;
+						row += 10;
+					}
+					g.text(font(), name, column, row, SOFT, false);
 					column += font().width(name) + 7;
 				}
 			}

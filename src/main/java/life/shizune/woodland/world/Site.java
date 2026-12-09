@@ -60,6 +60,10 @@ public final class Site {
 		this.middle = middle;
 	}
 
+	public BlockPos middle() {
+		return this.middle;
+	}
+
 	/** Where the valley keeps the form that has been asked for. */
 	public String wanted() {
 		return this.id + "/want";

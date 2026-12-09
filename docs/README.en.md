@@ -353,6 +353,8 @@ Shell Strand, Bamboo Shade, Cap Hollow, The Steps, The Halt, Warm Spring, Flower
 - **The shell gramophone**: the first time each day you play along with Patter, you are given one of the valley's pieces to play at home.
 - **Hum stones** are small stones with a tune in them. Put several together and they play as a band.
 - **The easel**: paint a cloth, and hang it up or lay it on the floor.
+- **Shaking trees**: press a trunk with empty hands and leaves come down, sometimes with a branch, a little purse of chestnuts, or something that was caught up there. Each tree once a day.
+- **Paper lanterns**: some evenings a paper lantern drifts in over the fog and catches in a tree; the notebook says roughly where. It stays lit and waits. Shake that tree and it comes down with a present inside and a note from somewhere far off.
 - **The paint box**: touch it to a flower you have grown, or to leaves, and it keeps the colour without taking a petal. Touch it to furniture and the furniture is that colour. There are nine colours and forty-four things to paint, and paint stays on what you pick up.
 - **Bottles**: now and then the stream brings one, with a line from somebody far away on one side of the paper and how to make something on the other.
 - **The letterbox**: one letter a day at most, and it waits for as long as you like. When the box is empty you can write to yourself.

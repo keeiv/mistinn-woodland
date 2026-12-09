@@ -7,9 +7,11 @@ import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.NameDays;
 import life.shizune.woodland.guest.Story;
 import life.shizune.woodland.guest.Work;
+import life.shizune.woodland.nature.Lanterns;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Sky;
+import life.shizune.woodland.world.Zone;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
@@ -65,6 +67,9 @@ final class Goals {
 				goals.add(Component.translatable("goal.woodland.cake", Component.translatable("guest.woodland." + kind.id())));
 				break;
 			}
+		}
+		if (valley.count("lantern") == Lanterns.CAUGHT) {
+			goals.add(Component.translatable("goal.woodland.lantern", Component.translatable("place.woodland." + Zone.at(valley.count(Lanterns.X), valley.count(Lanterns.Z)).getSerializedName())));
 		}
 		Caller caller = Caller.here(valley);
 		if (caller != null) {

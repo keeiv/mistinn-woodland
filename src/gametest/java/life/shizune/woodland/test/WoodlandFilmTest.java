@@ -1,6 +1,7 @@
 package life.shizune.woodland.test;
 
 import java.util.List;
+import life.shizune.woodland.Woodland;
 import life.shizune.woodland.client.WoodlandClient;
 import life.shizune.woodland.client.film.OpeningFilm;
 import life.shizune.woodland.client.film.OpeningFilmScreen;
@@ -9,6 +10,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.CameraType;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.phys.Vec3;
 
 /** Somebody new to the valley sees the opening: the view goes through the valley and comes back to them; Esc cuts it short. */
 public class WoodlandFilmTest implements FabricClientGameTest {
@@ -23,13 +25,23 @@ public class WoodlandFilmTest implements FabricClientGameTest {
 			context.waitFor(mc -> OpeningFilm.current() != null, 400);
 			ValleyVisit.check(context.computeOnClient(mc -> mc.gui.screen() instanceof OpeningFilmScreen && mc.gui.hud.isHidden()),
 				"the opening plays over the world, the hud put away");
-			int[] at = {110, 220, 340, 470, 560};
-			String[] names = {"film_fog", "film_path", "film_hand", "film_bell", "film_back"};
+			Vec3 start = context.computeOnClient(mc -> mc.player.position());
+			int[] at = {110, 175, 205, 235, 340, 470, 535, 560};
+			String[] names = {"film_fog", "film_walk", "film_path", "film_walk_end", "film_hand", "film_bell", "film_back_early", "film_back"};
+			Vec3 stopped = start;
 			for (int i = 0; i < at.length; i++) {
 				int tick = at[i];
 				context.waitFor(mc -> OpeningFilm.current() == null || OpeningFilm.current().ticks() >= tick, 900);
 				visit.photo(names[i]);
+				if (tick == 340) {
+					stopped = context.computeOnClient(mc -> mc.player.position());
+				}
 			}
+			Vec3 walked = stopped;
+			Woodland.LOGGER.info("[woodland test] walked {} blocks up the path", String.format("%.1f", start.distanceTo(walked)));
+			ValleyVisit.check(start.distanceTo(walked) > 3.0, "they walk up the path in the opening, not stand at its foot");
+			ValleyVisit.check(context.computeOnClient(mc -> mc.player.position().distanceTo(walked) < 0.2 && mc.player.onGround()),
+				"and have stopped, on their feet, where the rest of it was laid");
 			context.waitFor(mc -> OpeningFilm.current() == null, 400);
 			context.waitTicks(5);
 			ValleyVisit.check(context.computeOnClient(mc -> mc.gui.screen() == null && !mc.gui.hud.isHidden()

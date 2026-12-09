@@ -43,6 +43,12 @@ public final class OpeningFilm {
 	private static final float FADE = 30.0F;
 	private static final float BARS_OUT = 50.0F;
 	private static final int EYES = 10;
+	/** When they walk up the path, and how far each tick: an unhurried pace, slower than the game's walk. */
+	private static final int WALK_FROM = 160;
+	private static final int WALK_TO = 240;
+	private static final double STRIDE = 0.12;
+	/** The shot of the hand at the pocket, in the full opening. */
+	private static final int POCKET = 2;
 
 	private static @Nullable OpeningFilm current;
 	/** The lines waiting for the world to load, and how long they have waited. */
@@ -58,6 +64,9 @@ public final class OpeningFilm {
 	/** The arrival's lines, each under one shot. */
 	final List<Component> lines;
 	private final Show told;
+	/** Where the player stood when it began, and the way they walk up the path: nothing, where the way is not clear. */
+	private final Vec3 start;
+	private final Vec3 walk;
 	/** How long this opening runs. */
 	public final int length;
 	private int ticks;
@@ -68,7 +77,9 @@ public final class OpeningFilm {
 		this.told = told;
 		this.lines = told.lines();
 		boolean late = told.about().equals(LATE);
-		this.shots = new ArrayList<>(late ? shortShots(mc) : shots(mc));
+		this.start = mc.player.position();
+		this.walk = way(mc, this.start, mc.player.getYRot());
+		this.shots = new ArrayList<>(late ? shortShots(mc, this.start, this.start.add(this.walk)) : shots(mc, this.start, this.start.add(this.walk)));
 		this.length = this.shots.getLast().to;
 		for (int i = 0; i < this.shots.size(); i++) {
 			this.shots.set(i, clear(mc, this.shots.get(i), i == this.shots.size() - 1));
@@ -124,53 +135,53 @@ public final class OpeningFilm {
 	 * The shots, laid on the valley as it is: the ground under each eye is looked up, so that a shot along the path never
 	 * goes through a hill, and the player is where the server has put them.
 	 */
-	private static List<Shot> shots(final Minecraft mc) {
-		Vec3 me = mc.player.position();
+	private static List<Shot> shots(final Minecraft mc, final Vec3 me, final Vec3 there) {
 		Vec3 fire = Vec3.atCenterOf(Places.FIRE);
 		Vec3 bell = Vec3.atCenterOf(Places.BELL).add(0.0, 0.2, 0.0);
 		float facing = mc.player.getYRot();
 		return List.of(
 			// down through the fog towards the fire
 			new Shot(0, 140, ground(mc, me.x + 6, me.z + 40, 26.0), ground(mc, me.x + 3, me.z + 17, 9.0), fire.add(0, -2, 0), fire.add(0, 1, 0), 60.0F, facing, 0.0F),
-			// up the path, behind them
-			path(mc, me, facing),
+			// up the path, behind them as they walk
+			path(mc, me, there, facing),
 			// beside them, the hand at the pocket
-			new Shot(270, 400, me.add(2.2, 1.6, -1.2), me.add(1.6, 1.4, -1.6), me.add(0.2, 0.9, 0.0), me.add(0.1, 1.0, 0.0), 45.0F, facing + 20.0F, 45.0F),
+			new Shot(270, 400, there.add(2.2, 1.6, -1.2), there.add(1.6, 1.4, -1.6), there.add(0.2, 0.9, 0.0), there.add(0.1, 1.0, 0.0), 45.0F, facing + 20.0F, 45.0F),
 			// the empty bell on the bent tree
 			new Shot(400, 520, bell.add(4.5, -1.6, 4.0), bell.add(-3.5, -1.4, 4.5), bell, bell.add(0.0, -0.2, 0.0), 50.0F, facing, -8.0F),
-			// back behind them, and the view is theirs again
-			new Shot(520, LENGTH, bell.add(-2.0, -0.6, 8.0), me.add(0.0, mc.player.getEyeHeight(), 0.0), bell, me.add(0.0, mc.player.getEyeHeight() - 0.15, -9.0), 70.0F, facing, 1.0F));
+			// back behind them, and the view is theirs again; from beside the bell rather than over the fire, whose smoke
+			// would fill the lens on the way
+			new Shot(520, LENGTH, bell.add(5.0, -0.6, 7.0), there.add(0.0, mc.player.getEyeHeight(), 0.0), bell, there.add(0.0, mc.player.getEyeHeight() - 0.15, -9.0), 70.0F, facing, 1.0F));
 	}
 
 	/**
 	 * The shorter opening, for somebody who comes to a valley whose bell already rings: down through the fog, up the path
 	 * behind them, and into their own eyes.
 	 */
-	private static List<Shot> shortShots(final Minecraft mc) {
-		Vec3 me = mc.player.position();
-		Vec3 chest = me.add(0.0, 1.3, 0.0);
+	private static List<Shot> shortShots(final Minecraft mc, final Vec3 me, final Vec3 there) {
+		Vec3 chest = there.add(0.0, 1.3, 0.0);
 		Vec3 fire = Vec3.atCenterOf(Places.FIRE);
 		float facing = mc.player.getYRot();
 		double eye = mc.player.getEyeHeight();
 		return List.of(
 			new Shot(0, 140, ground(mc, me.x + 6, me.z + 40, 26.0), ground(mc, me.x + 3, me.z + 17, 9.0), fire.add(0, -2, 0), fire.add(0, 1, 0), 60.0F, facing, 0.0F),
-			path(mc, me, facing),
-			new Shot(270, SHORT, ground(mc, me.x + 0.6, me.z + 5, 1.8), me.add(0.0, eye, 0.0), chest.add(-0.4, 0.4, -10.0), me.add(0.0, eye - 0.15, -9.0), 70.0F, facing, 1.0F));
+			path(mc, me, there, facing),
+			new Shot(270, SHORT, ground(mc, there.x + 0.6, there.z + 5, 1.8), there.add(0.0, eye, 0.0), chest.add(-0.4, 0.4, -10.0), there.add(0.0, eye - 0.15, -9.0), 70.0F, facing, 1.0F));
 	}
 
 	/**
-	 * Up the path behind them: from straight behind, or from a little to one side where a tree stands straight behind,
-	 * whichever way needs the view lifted least.
+	 * Up the path behind them as they walk: from straight behind, or from a little to one side where a tree stands
+	 * straight behind, whichever way needs the view lifted least. The view starts far behind where they set off and
+	 * comes in close behind where they stop.
 	 */
-	private static Shot path(final Minecraft mc, final Vec3 me, final float facing) {
-		Vec3 chest = me.add(0.0, 1.3, 0.0);
+	private static Shot path(final Minecraft mc, final Vec3 me, final Vec3 there, final float facing) {
+		Vec3 chest = there.add(0.0, 1.3, 0.0);
 		Shot best = null;
 		double least = Double.MAX_VALUE;
 		for (int turn : new int[] {0, 30, -30, 60, -60}) {
 			double r = Math.toRadians(turn);
 			Vec3 far = new Vec3(2.5 * Math.cos(r) - 24.0 * Math.sin(r), 0.0, 2.5 * Math.sin(r) + 24.0 * Math.cos(r));
 			Vec3 near = new Vec3(0.6 * Math.cos(r) - 5.0 * Math.sin(r), 0.0, 0.6 * Math.sin(r) + 5.0 * Math.cos(r));
-			Shot shot = new Shot(140, 270, ground(mc, me.x + far.x, me.z + far.z, 1.9), ground(mc, me.x + near.x, me.z + near.z, 1.8),
+			Shot shot = new Shot(140, 270, ground(mc, me.x + far.x, me.z + far.z, 1.9), ground(mc, there.x + near.x, there.z + near.z, 1.8),
 				chest.add(-1.0, 0.2, -12.0), chest.add(-0.4, 0.4, -10.0), 55.0F, facing, 4.0F);
 			Shot cleared = clear(mc, shot, false);
 			// a view that cannot see them is the worst of all; past that, the lower the better
@@ -178,7 +189,9 @@ public final class OpeningFilm {
 			for (int i = 0; i <= 8; i++) {
 				double t = i / 8.0;
 				Vec3 eye = cleared.eyeFrom.lerp(cleared.eyeTo, t);
-				if (seen(mc, eye, chest) < 1.0) {
+				// where they are on their way by then
+				float on = Mth.clamp((140.0F + 130.0F * (float) t - WALK_FROM) / (WALK_TO - WALK_FROM), 0.0F, 1.0F);
+				if (seen(mc, eye, me.lerp(there, on).add(0.0, 1.3, 0.0)) < 1.0) {
 					score += 10.0;
 				}
 				// leaves right before the lens fill the picture even when they do not hide them
@@ -228,6 +241,50 @@ public final class OpeningFilm {
 		return new Shot(shot.from, shot.to, shot.eyeFrom.add(up), last ? shot.eyeTo : shot.eyeTo.add(up), shot.lookFrom, shot.lookTo, shot.fov, shot.yaw, shot.pitch);
 	}
 
+	/**
+	 * The way they walk up the path, ahead of them as they face: as far as {@link #STRIDE} takes them in the walk, or as
+	 * far as the ground stays level and open, and nothing at all when that is too short to be a walk.
+	 */
+	private static Vec3 way(final Minecraft mc, final Vec3 me, final float facing) {
+		Vec3 ahead = Vec3.directionFromRotation(0.0F, facing);
+		int floor = Mth.floor(me.y);
+		double most = STRIDE * (WALK_TO - WALK_FROM);
+		double good = 0.0;
+		for (double d = 0.5; d <= most + 1.0; d += 0.5) {
+			Vec3 at = me.add(ahead.scale(d));
+			BlockPos feet = BlockPos.containing(at.x, floor, at.z);
+			boolean open = !blocked(mc, Vec3.atCenterOf(feet)) && !blocked(mc, Vec3.atCenterOf(feet.above()))
+				&& mc.level.getFluidState(feet).isEmpty() && mc.level.getFluidState(feet.below()).isEmpty();
+			if (!open || !mc.level.getBlockState(feet.below()).isSolid()) {
+				break;
+			}
+			good = d;
+		}
+		// a step short of where it stops being clear
+		double length = Math.min(most, good - 1.0);
+		return length < 3.0 ? Vec3.ZERO : ahead.scale(length);
+	}
+
+	/** Walks the player up the path, a stroll's pace, by the ordinary way of moving: the ground and its steps are theirs. */
+	private void stroll(final Minecraft mc) {
+		if (this.walk == Vec3.ZERO || this.ticks < WALK_FROM || this.ticks > WALK_TO + 1) {
+			return;
+		}
+		Vec3 left = this.start.add(this.walk).subtract(mc.player.position()).multiply(1.0, 0.0, 1.0);
+		Vec3 now = mc.player.getDeltaMovement();
+		Vec3 step = this.ticks > WALK_TO || left.length() < 0.15 ? Vec3.ZERO : left.normalize().scale(Math.min(STRIDE, left.length()));
+		mc.player.setDeltaMovement(step.x, now.y, step.z);
+		// once they have stopped, the rest of the opening is laid where they stand
+		if (this.ticks == WALK_TO + 1) {
+			Vec3 here = mc.player.position();
+			boolean late = this.told.about().equals(LATE);
+			List<Shot> again = late ? shortShots(mc, this.start, here) : shots(mc, this.start, here);
+			for (int i = 2; i < this.shots.size(); i++) {
+				this.shots.set(i, clear(mc, again.get(i), i == this.shots.size() - 1));
+			}
+		}
+	}
+
 	/** How far along the way from the eye to a point one sees before something is in the way, 0 to 1. */
 	private static double seen(final Minecraft mc, final Vec3 eye, final Vec3 point) {
 		HitResult hit = mc.level.clip(new ClipContext(eye, point, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
@@ -269,6 +326,7 @@ public final class OpeningFilm {
 			return;
 		}
 		film.ticks++;
+		film.stroll(mc);
 		// the last few ticks are seen from the player's own eyes, where the shot has come to: their body is not in the way
 		if (film.ticks >= film.length - EYES && mc.options.getCameraType() != CameraType.FIRST_PERSON) {
 			mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -363,6 +421,24 @@ public final class OpeningFilm {
 		// the head turns over the first second of each shot, from where the last one left it
 		float turn = Mth.clamp((time - shot.from) / 20.0F, 0.0F, 1.0F);
 		return new float[] {Mth.rotLerp(turn, before.yaw, shot.yaw), Mth.lerp(turn, before.pitch, shot.pitch)};
+	}
+
+	/**
+	 * How far the right hand is in the coat pocket, 0 to 1, where the bell's heart is: it goes in as the shot of the hand
+	 * begins, stays there through it, and comes out as the bell is seen. With it, a small pat, as one checks a thing is
+	 * still there.
+	 */
+	public float[] pocket(final float partial) {
+		if (this.shots.size() <= POCKET + 2) {
+			return new float[] {0.0F, 0.0F};
+		}
+		Shot shot = this.shots.get(POCKET);
+		float t = this.time(partial) - shot.from;
+		float in = Mth.clamp((t - 6.0F) / 18.0F, 0.0F, 1.0F);
+		float out = Mth.clamp((shot.to - shot.from + 16.0F - t) / 16.0F, 0.0F, 1.0F);
+		float share = Math.min(in, out);
+		float pat = t > 58.0F && t < 82.0F ? Mth.sin((t - 58.0F) / 24.0F * Mth.TWO_PI * 2.0F) * 0.5F + 0.5F : 0.0F;
+		return new float[] {share * share * (3.0F - 2.0F * share), pat * share};
 	}
 
 	/** How far the bars are in, 0 to 1: in at once, out over the last shot. */

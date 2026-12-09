@@ -67,6 +67,7 @@ public class WoodlandContestTest implements FabricClientGameTest {
 				ValleyVisit.check(Contest.score(p.level(), Valley.of(p)) == three, "a lesser fish changes nothing");
 			});
 			visit.on(p -> ValleyVisit.check(fair(Valley.of(p.level())), "on a dry day nobody can beat the finest three that could be caught"));
+			visit.on(p -> ValleyVisit.check(!Rounds.target(GuestKind.NIGHTPOST, p.level()).closerThan(Places.LANDING, 8.0), "the moth does not come down to the landing, as it sleeps by day"));
 			visit.on(p -> Valley.change(p, l -> {
 				Ledger known = l;
 				for (GuestKind kind : GuestKind.values()) {

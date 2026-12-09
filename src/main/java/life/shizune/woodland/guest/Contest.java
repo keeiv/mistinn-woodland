@@ -246,12 +246,12 @@ public final class Contest {
 
 	/**
 	 * The three neighbours who take part on the given day (stored one late), drawn by the day; never the one keeping the
-	 * notebook, nor Burr, who is in trade, nor Harmony, who keeps by the bell.
+	 * notebook, nor Burr, who is in trade, nor Harmony, who keeps by the bell, nor Nightpost, who sleeps through the day.
 	 */
 	static List<GuestKind> entrants(final Ledger valley, final Kind kind, final int at) {
 		List<GuestKind> guests = new ArrayList<>(List.of(GuestKind.values()));
 		Collections.shuffle(guests, new Random(at * 7919L + kind.ordinal()));
-		return guests.stream().filter(g -> g != kind.host && g != GuestKind.BURR && g != GuestKind.HARMONY && g.here(valley)).limit(BEST).toList();
+		return guests.stream().filter(g -> g != kind.host && g != GuestKind.BURR && g != GuestKind.HARMONY && g != GuestKind.NIGHTPOST && g.here(valley)).limit(BEST).toList();
 	}
 
 	/**

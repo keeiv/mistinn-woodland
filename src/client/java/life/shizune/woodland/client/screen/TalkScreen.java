@@ -36,8 +36,9 @@ public final class TalkScreen extends Screen {
 	private int resting;
 	/** Letters said since the voice last sounded. */
 	private int since;
-	/** Ticks the guest has been speaking, for their picture to bob. */
+	/** Ticks the guest has been speaking, for their picture to bob; and when its voice last sounded. */
 	private int speaking;
+	private int lastNote = -Voices.GAP;
 
 	public TalkScreen(final String guest, final List<Component> lines, final List<String> options) {
 		super(Component.translatable("guest.woodland." + guest));
@@ -101,8 +102,9 @@ public final class TalkScreen extends Screen {
 		// each letter passed is said, now and then aloud; a mark ends the step there, and the writing waits a beat
 		for (int i = from; i < (int) this.letters; i++) {
 			char c = words.charAt(i);
-			if (Voices.said(c) && ++this.since >= this.voice.every()) {
+			if (Voices.said(c) && ++this.since >= this.voice.every() && this.speaking - this.lastNote >= Voices.GAP) {
 				this.since = 0;
+				this.lastNote = this.speaking;
 				Voices.say(this.voice, c);
 			}
 			int rest = Voices.rest(c);

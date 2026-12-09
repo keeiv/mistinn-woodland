@@ -22,7 +22,7 @@ public class WoodlandFilmTest implements FabricClientGameTest {
 		ValleyVisit.check(System.getProperty("fabric.client.gametest") != null, "the other tests are spared the opening");
 		OpeningFilm.want(true);
 		try (ValleyVisit visit = new ValleyVisit(context, false)) {
-			context.waitFor(mc -> OpeningFilm.current() != null, 400);
+			context.waitFor(mc -> OpeningFilm.current() != null, 2400);
 			ValleyVisit.check(context.computeOnClient(mc -> mc.gui.screen() instanceof OpeningFilmScreen && mc.gui.hud.isHidden()),
 				"the opening plays over the world, the hud put away");
 			Vec3 start = context.computeOnClient(mc -> mc.player.position());
@@ -58,7 +58,7 @@ public class WoodlandFilmTest implements FabricClientGameTest {
 		}
 		// a valley that already rings (the free way of playing) has a shorter opening of its own
 		try (ValleyVisit visit = new ValleyVisit(context, true)) {
-			context.waitFor(mc -> OpeningFilm.current() != null, 400);
+			context.waitFor(mc -> OpeningFilm.current() != null, 2400);
 			ValleyVisit.check(context.computeOnClient(mc -> OpeningFilm.current().length < 400), "somebody coming to a valley that rings sees a shorter opening");
 			context.waitFor(mc -> OpeningFilm.current() == null || OpeningFilm.current().ticks() >= 200, 600);
 			visit.photo("film_late_path");

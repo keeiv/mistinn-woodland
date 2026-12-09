@@ -54,8 +54,13 @@ public final class OpeningFilm {
 	/** The lines waiting for the world to load, and how long they have waited. */
 	private static @Nullable Show pending;
 	private static int waited;
-	/** After this long the world has still not loaded, and the lines are told as usual. */
+	private static int overall;
+	/**
+	 * After this long with the world in view and still not loaded round the player, or this much longer in all, the
+	 * lines are told as usual instead.
+	 */
 	private static final int GIVE_UP = 600;
+	private static final int GIVE_UP_AT_ALL = 6000;
 	/** Set by the game tests that want to see it; other tests are spared it. */
 	private static boolean wanted = System.getProperty("fabric.client.gametest") == null;
 
@@ -118,6 +123,7 @@ public final class OpeningFilm {
 		}
 		pending = show;
 		waited = 0;
+		overall = 0;
 		return true;
 	}
 
@@ -305,9 +311,13 @@ public final class OpeningFilm {
 	public static void tick(final Minecraft mc) {
 		Show waiting = pending;
 		if (waiting != null && mc.player != null && mc.level != null) {
-			waited++;
-			boolean ready = mc.gui.screen() == null && mc.level.hasChunkAt(mc.player.blockPosition()) && mc.level.hasChunkAt(Places.BELL) && waited > 20;
-			if (ready || waited > GIVE_UP) {
+			// the loading screen can stay up a long while on a slow machine or a long view; only time with the world in
+			// view counts towards giving up, with a far longer limit over all for a screen that never goes
+			boolean clear = mc.gui.screen() == null;
+			waited += clear ? 1 : 0;
+			overall++;
+			boolean ready = clear && mc.level.hasChunkAt(mc.player.blockPosition()) && mc.level.hasChunkAt(Places.BELL) && waited > 20;
+			if (ready || waited > GIVE_UP || overall > GIVE_UP_AT_ALL) {
 				pending = null;
 				if (ready) {
 					begin(mc, waiting);

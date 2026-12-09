@@ -22,7 +22,7 @@ import net.minecraft.world.level.Level;
 public final class NameDays {
 	private static final int YEAR = Almanac.DAYS_IN_SEASON * 4;
 	/** How well somebody must know a guest to be told. */
-	private static final int KNOWN = 4;
+	public static final int KNOWN = 4;
 
 	private NameDays() {
 	}
@@ -36,7 +36,7 @@ public final class NameDays {
 	}
 
 	/** The day of the year, from nought. */
-	private static int of(final GuestKind kind) {
+	public static int of(final GuestKind kind) {
 		return kind.ordinal() * 3 + 2;
 	}
 

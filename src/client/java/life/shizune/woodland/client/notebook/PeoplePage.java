@@ -1,12 +1,16 @@
 package life.shizune.woodland.client.notebook;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.guest.Contest;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.NameDays;
 import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
+import life.shizune.woodland.time.Almanac;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -52,6 +56,38 @@ final class PeoplePage extends Page {
 			row += 15;
 		}
 		int right = heading(g, Component.translatable("screen.woodland.next"), x + RIGHT, y) + 1;
-		Goals.write(g, x + RIGHT, right, 6);
+		right = Goals.write(g, x + RIGHT, right, 3) + 2;
+		season(g, x + RIGHT, right, y + TALL - 18, valley, person);
+	}
+
+	/** The days still to come this season: the gathering, the journal, and whose name day falls in it; today in rust. */
+	private static void season(final GuiGraphicsExtractor g, final int x, final int y, final int bottom, final Ledger valley, final Ledger person) {
+		Minecraft mc = Minecraft.getInstance();
+		if (!valley.has(Valley.RUNG)) {
+			return;
+		}
+		int today = Almanac.dayOfSeason(mc.level);
+		int week = Math.floorDiv(Math.floorMod(Almanac.day(mc.level), Almanac.DAYS_IN_SEASON * 4), Almanac.DAYS_IN_SEASON);
+		List<Map.Entry<Integer, Component>> days = new ArrayList<>();
+		for (GuestKind kind : GuestKind.values()) {
+			if (kind.here(valley) && person.count("friend/" + kind.id()) >= NameDays.KNOWN && NameDays.of(kind) / Almanac.DAYS_IN_SEASON == week) {
+				days.add(Map.entry(NameDays.of(kind) % Almanac.DAYS_IN_SEASON + 1, Component.translatable("screen.woodland.season.nameday", Component.translatable("guest.woodland." + kind.id()))));
+			}
+		}
+		Contest.Kind contest = Contest.Kind.of(Almanac.season(mc.level));
+		if (contest.host.here(valley)) {
+			days.add(Map.entry(Contest.DAY, Component.translatable("screen.woodland.season.contest." + contest.id())));
+		}
+		days.add(Map.entry(Almanac.DAYS_IN_SEASON, Component.translatable("screen.woodland.season.journal")));
+		days.removeIf(day -> day.getKey() < today);
+		days.sort(Map.Entry.comparingByKey());
+		int row = heading(g, Component.translatable("screen.woodland.season"), x, y) + 1;
+		for (Map.Entry<Integer, Component> day : days) {
+			if (row + font().lineHeight > bottom) {
+				break;
+			}
+			int colour = day.getKey() == today ? RUST : SOFT;
+			row = write(g, Component.translatable("screen.woodland.season.day", day.getKey(), day.getValue()), x, row, WIDE, colour) + 1;
+		}
 	}
 }

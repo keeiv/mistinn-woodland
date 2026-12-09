@@ -57,7 +57,7 @@ public final class Contest {
 			return this == FISH ? "fish" : "insect";
 		}
 
-		static Kind of(final Season season) {
+		public static Kind of(final Season season) {
 			return season == Season.SUMMER || season == Season.WINTER ? FISH : INSECT;
 		}
 	}

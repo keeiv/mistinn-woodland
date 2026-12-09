@@ -371,7 +371,7 @@ final class IsleSights extends IsleWork {
 				if (Math.hypot(at.getX(), at.getZ()) + Math.abs(at.getY() - 4) * 0.8 < 2.4) {
 					boolean bears = nuts < 4 && this.dice.nextInt(4) == 0;
 					nuts += bears ? 1 : 0;
-					this.leaf(dx + at.getX(), ground + at.getY(), dz + at.getZ(), Plants.BURR_LEAVES.defaultBlockState().setValue(BurrLeavesBlock.NUTS, bears ? 2 : 0));
+					this.leaf(dx + at.getX(), ground + at.getY(), dz + at.getZ(), Plants.BURR_LEAVES.defaultBlockState().setValue(BurrLeavesBlock.NUTS, bears ? 1 : 0));
 				}
 			}
 		});

@@ -216,6 +216,9 @@ public final class Goods {
 		if (WoodlandItems.DISHES.containsValue(item)) {
 			return item == WoodlandItems.DISHES.get("picnic_box") ? 80 : 28;
 		}
+		if (item == WoodlandItems.SEA_GLASS || item == WoodlandItems.DRIFTWOOD || item == WoodlandItems.ISLE_BAMBOO) {
+			return 8;
+		}
 		return WoodlandItems.MATERIALS.contains(item) ? 4 : WoodlandItems.CROPS.containsValue(item) ? 8 : item == WoodlandItems.STAR_SHARD ? 15 : 0;
 	}
 

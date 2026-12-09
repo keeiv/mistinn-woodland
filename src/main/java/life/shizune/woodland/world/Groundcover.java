@@ -123,6 +123,9 @@ public final class Groundcover {
 	/** Takes up what the last season laid over a chunk, and lays the new one's. */
 	private static void turn(final ServerLevel level, final LevelChunk chunk, final Season season) {
 		chunk.setAttached(LIES, season.ordinal());
+		if (Isles.here(level) && Isle.at(chunk.getPos().getMiddleBlockX()).kind() == IsleKind.FROST) {
+			return;
+		}
 		for (int i = 0; i < 256; i++) {
 			int x = chunk.getPos().getMinBlockX() + (i & 15);
 			int z = chunk.getPos().getMinBlockZ() + (i >> 4);

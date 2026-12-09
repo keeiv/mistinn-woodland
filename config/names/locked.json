@@ -530,6 +530,7 @@
  ],
  "attachments": [
   "cover",
+  "own_letters",
   "person",
   "placed",
   "valley"
@@ -690,6 +691,7 @@
   "life.shizune.woodland.client.Drift",
   "life.shizune.woodland.client.Hud",
   "life.shizune.woodland.client.Mist",
+  "life.shizune.woodland.client.OverlayRoom",
   "life.shizune.woodland.client.Poses",
   "life.shizune.woodland.client.Sparks",
   "life.shizune.woodland.client.Umbrellas",
@@ -739,6 +741,7 @@
   "life.shizune.woodland.client.screen.ShopScreen",
   "life.shizune.woodland.client.screen.TalkScreen",
   "life.shizune.woodland.client.screen.TuneScreen",
+  "life.shizune.woodland.client.screen.WriteScreen",
   "life.shizune.woodland.client.title.ChoiceCard",
   "life.shizune.woodland.client.title.ClockSelectScreen",
   "life.shizune.woodland.client.title.Greeter",
@@ -784,6 +787,7 @@
   "life.shizune.woodland.guest.NameDays",
   "life.shizune.woodland.guest.NightTea",
   "life.shizune.woodland.guest.Overheard",
+  "life.shizune.woodland.guest.OwnLetter",
   "life.shizune.woodland.guest.Pastime",
   "life.shizune.woodland.guest.Post",
   "life.shizune.woodland.guest.Rounds",

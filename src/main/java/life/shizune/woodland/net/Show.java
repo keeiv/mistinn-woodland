@@ -42,6 +42,8 @@ public record Show(String what, String about, List<Component> lines, List<String
 	public static final String MISTLING = "mistling";
 	/** The bell on a raft has been touched. */
 	public static final String ISLES = "isles";
+	/** Paper at the letterbox. */
+	public static final String WRITE = "write";
 	/** The easel: about is the drawing to go on with, its cells and then its title. */
 	public static final String EASEL = "easel";
 	/** Somebody makes a gesture: about is which, the option whose it is. */

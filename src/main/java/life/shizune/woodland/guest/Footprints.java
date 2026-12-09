@@ -60,6 +60,7 @@ public final class Footprints {
 		for (int many : new int[] {1, 10, 25, 50}) {
 			valley(all, "word" + many, l -> l.many("name/") >= many);
 		}
+		person(all, "ownread1", p -> Valley.of(p).count("ownread") > 0);
 		valley(all, "word84", l -> l.many("name/") >= Species.all().size());
 		for (int i = 1; i < Zone.values().length; i++) {
 			int parts = i + 1;
@@ -79,7 +80,7 @@ public final class Footprints {
 		valley(all, "hall1", l -> Hall.stage(l) >= 1);
 		valley(all, "hall3", l -> Hall.stage(l) >= 3);
 		counted(all, "letter", "letters", 1, 10);
-		person(all, "letters", p -> Valley.of(p).count("letters") >= Post.letters().size());
+		person(all, "letters", p -> Valley.of(p).many("letter/") >= Post.letters().size());
 		counted(all, "bottle", "bottles", 1, 10);
 		counted(all, "planted", "planted", 1, 10);
 		counted(all, "errand", "errands", 1, 10, 50);

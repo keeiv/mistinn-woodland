@@ -50,7 +50,9 @@
     "curtains": "curtains",
     "cabins": "cabins:3",
     "paint_1": "painted",
-    "contest": "contest"
+    "contest": "contest",
+    "journal": "journal",
+    "journal5": "bells:5"
   },
   "burr": {
     "first": "once",

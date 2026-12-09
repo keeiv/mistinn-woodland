@@ -5,6 +5,7 @@ import java.util.List;
 import life.shizune.woodland.guest.Caller;
 import life.shizune.woodland.guest.Contest;
 import life.shizune.woodland.guest.GuestKind;
+import life.shizune.woodland.guest.Journal;
 import life.shizune.woodland.guest.NameDays;
 import life.shizune.woodland.guest.Story;
 import life.shizune.woodland.guest.Work;
@@ -53,6 +54,11 @@ final class Goals {
 		Work work = Work.next(valley);
 		if (work != null && GuestKind.RINGLET.here(valley)) {
 			goals.add(Component.translatable("goal.woodland.work", Component.translatable("work.woodland." + work.id())));
+		}
+		int bells = valley.count("journal/bells");
+		if (valley.count("journal/n") > 0 && bells < 5) {
+			String tip = Journal.TIPS[Math.clamp(valley.count("journal/tip") - 1, 0, Journal.TIPS.length - 1)];
+			goals.add(Component.translatable("goal.woodland.journal", bells, Component.translatable("goal.woodland.journal." + tip)));
 		}
 		goals.add(Component.translatable("goal.woodland.tea"));
 		return goals;

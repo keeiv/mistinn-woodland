@@ -4,7 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.client.screen.Lines;
 import life.shizune.woodland.guest.Contest;
+import life.shizune.woodland.guest.Goods;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.NameDays;
 import life.shizune.woodland.net.Ask;
@@ -12,15 +14,21 @@ import life.shizune.woodland.state.Ledger;
 import life.shizune.woodland.state.Valley;
 import life.shizune.woodland.time.Almanac;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.permissions.Permissions;
+import net.minecraft.world.item.ItemStack;
 
 /** Everybody who lives here, and what there is to do next. */
 final class PeoplePage extends Page {
+	/** How wide a neighbour's card is, and how good a friend one must be to know what it loves. */
+	private static final int CARD = 180;
+	private static final int KNOWN = 9;
+
 	@Override
 	List<AbstractWidget> widgets(final int x, final int y) {
 		Minecraft mc = Minecraft.getInstance();
@@ -44,6 +52,9 @@ final class PeoplePage extends Page {
 		for (GuestKind kind : GuestKind.values()) {
 			boolean here = kind.here(valley);
 			g.text(font(), here ? Component.translatable("guest.woodland." + kind.id()) : Component.literal("……"), x, row, here ? INK : FAINT, false);
+			if (here && mouseX >= x && mouseX < x + 140 && mouseY >= row - 3 && mouseY < row + 12) {
+				g.setComponentTooltipForNextFrame(font(), card(kind, person), mouseX, mouseY);
+			}
 			if (here) {
 				g.text(font(), "♣".repeat(Math.min(6, person.count("friend/" + kind.id()) / 3)), x + 72, row, GREEN, false);
 				if (NameDays.open(mc.level, person, kind)) {
@@ -55,6 +66,7 @@ final class PeoplePage extends Page {
 			}
 			row += 15;
 		}
+		g.text(font(), Component.translatable("screen.woodland.people.hint"), x, row + 2, FAINT, false);
 		int right = heading(g, Component.translatable("screen.woodland.next"), x + RIGHT, y) + 1;
 		right = Goals.write(g, x + RIGHT, right, 3) + 2;
 		season(g, x + RIGHT, right, y + TALL - 18, valley, person);
@@ -93,5 +105,23 @@ final class PeoplePage extends Page {
 			int colour = day.getKey() == today ? RUST : SOFT;
 			row = write(g, Component.translatable("screen.woodland.season.day", day.getKey(), day.getValue()), x, row, WIDE, colour) + 1;
 		}
+	}
+
+	/**
+	 * Who a neighbour is, as a card: its name and trade, a few words about it, what it is always saying, and what it
+	 * loves most, which is only found out once one has become a good friend.
+	 */
+	static List<Component> card(final GuestKind kind, final Ledger person) {
+		List<Component> lines = new ArrayList<>();
+		lines.add(Component.translatable("guest.woodland." + kind.id()).withStyle(ChatFormatting.GOLD)
+			.append(Component.literal("  ")).append(Component.translatable("guest.woodland." + kind.id() + ".trade").withStyle(ChatFormatting.GRAY)));
+		for (String line : Lines.of(font(), Component.translatable("guest.woodland." + kind.id() + ".about"), CARD)) {
+			lines.add(Component.literal(line));
+		}
+		lines.add(Component.translatable("screen.woodland.people.phrase", Component.translatable("guest.woodland." + kind.id() + ".phrase")).withStyle(ChatFormatting.GREEN));
+		lines.add(person.count("friend/" + kind.id()) >= KNOWN
+			? Component.translatable("screen.woodland.people.likes", new ItemStack(Goods.item("woodland:" + kind.favourite)).getHoverName()).withStyle(ChatFormatting.YELLOW)
+			: Component.translatable("screen.woodland.people.likes.unknown").withStyle(ChatFormatting.DARK_GRAY));
+		return lines;
 	}
 }

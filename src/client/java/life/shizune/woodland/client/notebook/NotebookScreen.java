@@ -3,10 +3,12 @@ package life.shizune.woodland.client.notebook;
 import java.util.List;
 import java.util.Locale;
 import life.shizune.woodland.client.WoodlandClient;
+import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.net.Ask;
 import life.shizune.woodland.registry.WoodlandSounds;
 import life.shizune.woodland.state.Valley;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
@@ -66,6 +68,11 @@ public final class NotebookScreen extends Screen {
 	/** Every tab, for tests that want to see the whole book. */
 	public static List<Tab> tabs() {
 		return List.of(Tab.values());
+	}
+
+	/** A neighbour's card as the people page shows it, for the game test. */
+	public static List<Component> card(final GuestKind kind) {
+		return PeoplePage.card(kind, Valley.of(Minecraft.getInstance().player));
 	}
 
 	private int left() {

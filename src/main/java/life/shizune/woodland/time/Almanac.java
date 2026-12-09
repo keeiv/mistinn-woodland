@@ -86,7 +86,7 @@ public final class Almanac {
 		return valley.has(Valley.OWN_CLOCK) ? Season.values()[valley.count("season") & 3] : Season.values()[Math.floorMod(Math.floorDiv(day(level), DAYS_IN_SEASON), 4)];
 	}
 
-	/** The day of the season, from one; by the wall clock, the day of the month. */
+	/** The day of the season, from one; with the wall clock too a season keeps its round of seven days, and only its name follows the month. */
 	public static int dayOfSeason(final Level level) {
 		return Math.floorMod(day(level), DAYS_IN_SEASON) + 1;
 	}

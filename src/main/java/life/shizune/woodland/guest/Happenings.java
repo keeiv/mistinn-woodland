@@ -21,8 +21,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * 今天的小事. On about one day in two something small is different from the morning on, and everybody is told at six:
- * Burr has a corner of the stall cheaper, one part of the valley is busier with fish and small creatures, or Kettle
- * hands round a taste of something at the fire. What falls on a day follows from the day alone, so the notebook knows it
+ * Burr has a corner of the stall cheaper, one part of the valley is busier with fish and small creatures, Kettle
+ * hands round a taste of something at the fire, or the wind has blown in twice as many things to pick up. What falls on a day follows from the day alone, so the notebook knows it
  * as well as the valley does; the same thing never comes two days running, and a contest day is left to the contest.
  */
 public final class Happenings {
@@ -33,7 +33,7 @@ public final class Happenings {
 
 	/** The small things that can happen. */
 	public enum Kind {
-		SALE, LIVELY, TASTING;
+		SALE, LIVELY, TASTING, WINDY;
 
 		public String id() {
 			return this.name().toLowerCase(Locale.ROOT);
@@ -82,6 +82,7 @@ public final class Happenings {
 		if (GuestKind.KETTLE.here(valley)) {
 			can.add(Kind.TASTING);
 		}
+		can.add(Kind.WINDY);
 		return can.isEmpty() ? null : can.get(random.nextInt(can.size()));
 	}
 
@@ -98,6 +99,11 @@ public final class Happenings {
 		}
 		int open = Math.min(Valley.parts(Valley.of(level)), Zone.values().length);
 		return Zone.values()[new Random(Almanac.day(level) * 3571L).nextInt(open)];
+	}
+
+	/** How many times the usual number of things lie about to be picked up today. */
+	public static int blown(final Level level) {
+		return today(level) == Kind.WINDY ? 2 : 1;
 	}
 
 	/** What a ware costs today. */

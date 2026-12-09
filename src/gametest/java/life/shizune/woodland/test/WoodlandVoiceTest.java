@@ -3,6 +3,8 @@ package life.shizune.woodland.test;
 import java.util.ArrayList;
 import java.util.List;
 import life.shizune.woodland.Woodland;
+import life.shizune.woodland.client.screen.TalkScreen;
+import life.shizune.woodland.client.screen.Voices;
 import life.shizune.woodland.guest.Errands;
 import life.shizune.woodland.guest.GuestKind;
 import life.shizune.woodland.guest.Rounds;
@@ -12,6 +14,7 @@ import life.shizune.woodland.time.Almanac;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.locale.Language;
+import net.minecraft.network.chat.Component;
 
 /** Everybody has everyday things to say in their own voice, said once nothing more particular fits, in every language. */
 public class WoodlandVoiceTest implements FabricClientGameTest {
@@ -46,11 +49,34 @@ public class WoodlandVoiceTest implements FabricClientGameTest {
 				}
 				return true;
 			}), "seven things each");
+			ValleyVisit.check(java.util.Arrays.stream(GuestKind.values()).map(k -> Voices.of(k.id())).map(v -> v.sound().value().location() + "@" + v.pitch()).distinct().count()
+				== GuestKind.values().length, "everybody sounds like themselves");
+			int plain = ticksToWrite(context, "嗯嗯嗯嗯嗯嗯嗯嗯");
+			int marked = ticksToWrite(context, "嗯。嗯。嗯。嗯。");
+			Woodland.LOGGER.info("[woodland test] written in {} and {} ticks", plain, marked);
+			ValleyVisit.check(marked >= plain + 6, "a full stop makes the words wait a beat");
 			visit.stand(GuestKind.BURR.place.getX() + 0.5, GuestKind.BURR.place.getY(), GuestKind.BURR.place.getZ() + 3.5, 180.0F, 10.0F);
 			context.waitTicks(60);
 			visit.on(p -> Errands.talk(p, Rounds.find(GuestKind.BURR)));
 			context.waitTicks(80);
 			visit.photo("voice_burr");
+			context.setScreen(() -> null);
+			visit.stand(GuestKind.KETTLE.place.getX() + 0.5, GuestKind.KETTLE.place.getY(), GuestKind.KETTLE.place.getZ() + 3.5, 180.0F, 10.0F);
+			visit.on(p -> Errands.talk(p, Rounds.find(GuestKind.KETTLE)));
+			context.waitTicks(20);
+			visit.photo("voice_kettle_speaking");
 		}
+	}
+
+	/** How many ticks a talk screen takes to write out one line. */
+	private static int ticksToWrite(final ClientGameTestContext context, final String line) {
+		context.setScreen(() -> new TalkScreen("burr", List.of(Component.literal(line)), List.of()));
+		int ticks = 0;
+		while (!context.computeOnClient(mc -> mc.gui.screen() instanceof TalkScreen talk && talk.written()) && ticks < 200) {
+			context.waitTick();
+			ticks++;
+		}
+		context.setScreen(() -> null);
+		return ticks;
 	}
 }

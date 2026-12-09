@@ -7,8 +7,12 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /** Somebody speaks: their name, their words written out a letter at a time, and at the end what can be answered. */
 public final class TalkScreen extends Screen {
@@ -16,18 +20,32 @@ public final class TalkScreen extends Screen {
 	private static final int H = 74;
 	private static final int OPTION_W = 150;
 	private static final float LETTERS_A_TICK = 1.6F;
+	private static final int ART_W = 200;
+	private static final int ART_H = 215;
+	private static final int PICTURE_W = 70;
+	private static final int PICTURE_H = 75;
 
 	private final String guest;
 	private final List<Component> lines;
 	private final List<String> options;
+	private final Voices.Voice voice;
+	private final @Nullable Identifier picture;
 	private int line;
 	private float letters;
+	/** Ticks the writing waits, after a full stop or a comma. */
+	private int resting;
+	/** Letters said since the voice last sounded. */
+	private int since;
+	/** Ticks the guest has been speaking, for their picture to bob. */
+	private int speaking;
 
 	public TalkScreen(final String guest, final List<Component> lines, final List<String> options) {
 		super(Component.translatable("guest.woodland." + guest));
 		this.guest = guest;
 		this.lines = lines;
 		this.options = options;
+		this.voice = Voices.of(guest);
+		this.picture = Voices.picture(guest);
 	}
 
 	private int panelWidth() {
@@ -62,17 +80,40 @@ public final class TalkScreen extends Screen {
 		return this.lines.get(this.line).getString();
 	}
 
-	private boolean written() {
+	/** Whether the line is all written out. */
+	public boolean written() {
 		return this.letters >= this.words().length();
 	}
 
 	@Override
 	public void tick() {
-		if (!this.written()) {
-			this.letters += LETTERS_A_TICK;
-			if (this.written()) {
-				this.rebuildWidgets();
+		if (this.written()) {
+			return;
+		}
+		if (this.resting > 0) {
+			this.resting--;
+			return;
+		}
+		this.speaking++;
+		String words = this.words();
+		int from = (int) this.letters;
+		this.letters = Math.min(this.letters + LETTERS_A_TICK, words.length());
+		// each letter passed is said, now and then aloud; a mark ends the step there, and the writing waits a beat
+		for (int i = from; i < (int) this.letters; i++) {
+			char c = words.charAt(i);
+			if (Voices.said(c) && ++this.since >= this.voice.every()) {
+				this.since = 0;
+				Voices.say(this.voice, c);
 			}
+			int rest = Voices.rest(c);
+			if (rest > 0 && i + 1 < words.length() && Voices.rest(words.charAt(i + 1)) == 0) {
+				this.letters = i + 1;
+				this.resting = rest;
+				break;
+			}
+		}
+		if (this.written()) {
+			this.rebuildWidgets();
 		}
 	}
 
@@ -84,6 +125,8 @@ public final class TalkScreen extends Screen {
 		} else if (this.line < this.lines.size() - 1) {
 			this.line++;
 			this.letters = 0.0F;
+			this.resting = 0;
+			this.since = this.voice.every() - 1;
 			this.rebuildWidgets();
 		}
 	}
@@ -117,10 +160,18 @@ public final class TalkScreen extends Screen {
 		int y = this.top();
 		int w = this.panelWidth();
 		Panel.draw(g, x, y, w, H);
+		int tagX = x + 10;
+		if (this.picture != null) {
+			// the guest stands on the box's edge while it speaks, and hops a little with its words
+			float hop = !this.written() && this.resting == 0 ? Math.abs(Mth.sin((this.speaking + a) * 0.9F)) * 2.0F : 0.0F;
+			int top = y - PICTURE_H + 6 - Math.round(hop);
+			g.blit(RenderPipelines.GUI_TEXTURED, this.picture, x + 4, top, 0.0F, 0.0F, PICTURE_W, PICTURE_H, ART_W, ART_H, ART_W, ART_H);
+			tagX = x + 8 + PICTURE_W;
+		}
 		int tag = this.font.width(this.title) + 16;
-		g.fill(x + 10, y - 9, x + 10 + tag, y + 6, 0xFF1B3A35);
-		g.outline(x + 10, y - 9, tag, 15, 0xFF7FBFA0);
-		g.text(this.font, this.title, x + 18, y - 5, Panel.AMBER, false);
+		g.fill(tagX, y - 9, tagX + tag, y + 6, 0xFF1B3A35);
+		g.outline(tagX, y - 9, tag, 15, 0xFF7FBFA0);
+		g.text(this.font, this.title, tagX + 8, y - 5, Panel.AMBER, false);
 		// broken into lines whole, so that no word jumps down as it is written
 		int left = (int) this.letters;
 		int row = y + 15;
